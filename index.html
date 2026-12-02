@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <title>🟢 BOARD</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wLk4G3yhElFrzc4d6TnM90PQ3eY06NlvVSfbgiEBMZ0=' 'sha256-2bHQyRdPHBovWPM+rMVf3Fim7Vx+ZH8InbYR6AdLy3c=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <meta name="theme-color" content="#FFFFFF">
@@ -150,10 +150,6 @@ h1.page-title { margin: 0; font-size: 16px; font-weight: 800; text-transform: up
 .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,.2); flex: none; }
 .brand-main { display: flex; align-items: center; gap: 8px; }
 .brand-beta { font-size: 9px; font-weight: 800; letter-spacing: 2.4px; line-height: 1; color: var(--stp); padding-left: 19px; }
-.lg-left .brand-row { display: flex; align-items: center; gap: 18px; }
-.lg-left .brand-name { height: 70px; padding-left: 18px; font-size: 34px; border-left-color: rgba(255,255,255,.25); color: #fff; }
-.lg-left .brand-dot { width: 16px; height: 16px; }
-.lg-left .brand-name { gap: 6px; } .lg-left .brand-main { gap: 12px; } .lg-left .brand-beta { font-size: 13px; letter-spacing: 3.2px; padding-left: 28px; }
 .skeleton .brand-row { display: flex; align-items: center; gap: 14px; }
 .skeleton .brand-name { height: 50px; font-size: 26px; }
 .topbar .brand-name { display: none; }
@@ -177,9 +173,12 @@ h1.page-title { margin: 0; font-size: 16px; font-weight: 800; text-transform: up
 .topbar { height: 56px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 0.5px solid var(--color-border-tertiary); }
 .topbar .spacer { flex: 1; }
 .topbar .brand-logo { display: none; }
-.sync { font-size: 11px; font-weight: 600; color: var(--color-text-secondary); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.sync .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-text-success); flex: none; transition: background .2s; }
-.sync.saving .dot, .sync.slow .dot { background: var(--color-text-warning); } .sync.error .dot, .sync.offline .dot { background: var(--color-text-danger); }
+.sync { font-size: 12px; font-weight: 700; color: var(--color-text-success); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 5px 11px 5px 9px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--color-text-success) 10%, transparent); border: 0.5px solid color-mix(in srgb, var(--color-text-success) 30%, transparent); transition: background .2s, color .2s, border-color .2s; }
+.sync > .ti { font-size: 15px; }
+.sync.saving, .sync.slow { color: var(--color-text-warning); background: color-mix(in srgb, var(--color-text-warning) 12%, transparent); border-color: color-mix(in srgb, var(--color-text-warning) 35%, transparent); }
+.sync.error, .sync.offline, .sync.none { background: color-mix(in srgb, var(--color-text-danger) 10%, transparent); border-color: color-mix(in srgb, var(--color-text-danger) 35%, transparent); }
+.sync-spin, .cvs-spin { display: inline-block; animation: cv-spin .9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .sync-spin, .cvs-spin { animation: none; } }
 .sync.error, .sync.offline { color: var(--color-text-danger); }
 .sync-short { display: none; }
 .content-wrap { position: relative; flex: 1; min-height: 0; }
@@ -244,6 +243,8 @@ table.tv { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
 .cell-inp.num { text-align: right; font-variant-numeric: tabular-nums; }
 .cell-txt { display: block; padding: 6px 7px; overflow: hidden; text-overflow: ellipsis; }
 .cell-txt.nm-txt { font-weight: 600; }
+/* 2.1.0: project names look the same on every table (My projects used a different weight from the Project board) */
+.tv .cell-txt.nm-txt, .tv .cell-inp.nm-inp { font-weight: 700; font-family: inherit; font-size: 13px; letter-spacing: normal; }
 .cell-btn { border: 0; background: transparent; border-radius: 8px; padding: 4px 6px; min-height: 30px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; max-width: 100%; font-size: 12px; font-weight: 600; }
 .cell-btn:hover { background: var(--color-background-tertiary); }
 .pct-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 2px; }
@@ -501,23 +502,50 @@ button.lab-cell:hover { filter: brightness(.94); }
 .rp-key { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--color-text-secondary); padding: 6px 2px 0; }
 .rp-key i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-text-danger); display: inline-block; }
 
-/* ---------- login (split screen) ---------- */
-.login { position: fixed; inset: 0; display: grid; grid-template-columns: 1fr 1fr; background: #F7F3EB; overflow: auto; }
-.lg-left { background: #1A1A1E; color: #fff; display: flex; flex-direction: column; padding: 44px 56px 40px; min-height: 100%; }
-.lg-left .brand-logo { height: 92px; } .lg-left .brand-logo img { height: 92px; }
-.lg-left .brand-logo .wordmark { font-size: 18px; color: #fff; }
-.lg-hero { margin: auto 0; font-size: clamp(32px, 4vw, 58px); font-weight: 900; line-height: 1.08; letter-spacing: -.5px; padding: 40px 0; }
-.lg-hero em { display: block; font-style: italic; font-weight: 800; color: var(--stp); }
-.lg-foot { font: 500 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(255,255,255,.45); }
-.lg-right { display: flex; align-items: center; justify-content: center; padding: 40px 28px; background: #F7F3EB; }
-.lg-form { width: min(410px, 100%); display: flex; flex-direction: column; gap: 14px; }
-.lg-form h2 { margin: 0; font-size: 32px; font-weight: 900; letter-spacing: -.4px; }
-.lg-form p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--color-text-secondary); }
-.lg-form .inp { background: #fff; height: 46px; border-radius: 10px; }
-.lg-form .inp:focus { border-color: var(--stp); outline: 0; }
-.lg-form .lbl { font-size: 10px; }
+/* ---------- login (2.1.2: space. One dark look whatever the theme: a slow pink starfield, the Sunday Treat logo and BOARD,
+   the sign-in card in the middle, the slogan and version underneath) ---------- */
+.login { position: fixed; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #0D0810; color: #F5F2FF; color-scheme: dark; }
+.lg-sky { position: fixed; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.lg-glow { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; opacity: .55; }
+.lg-glow.g1 { width: 46vmax; height: 46vmax; left: -12vmax; top: -14vmax; background: radial-gradient(circle, rgba(255,80,190,.38), transparent 65%); }
+.lg-glow.g2 { width: 40vmax; height: 40vmax; right: -14vmax; bottom: -16vmax; background: radial-gradient(circle, rgba(255,80,190,.35), transparent 65%); }
+.lg-col { position: relative; z-index: 1; box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center;
+  padding: 48px max(20px, env(safe-area-inset-right, 0px)) calc(40px + var(--safe-b, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
+.lg-col .brand-row { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.lg-col .brand-logo, .lg-col .brand-logo img { height: clamp(56px, 5.4vw, 72px); }
+.lg-col .brand-logo .wordmark { font-size: 18px; color: #fff; }
+.lg-col .brand-name { height: clamp(52px, 5vw, 66px); padding-left: 22px; font-size: clamp(30px, 3.2vw, 42px); color: #fff; border-left-color: rgba(255,255,255,.25); }
+.lg-col .brand-main { gap: 12px; } .lg-col .brand-dot { width: 15px; height: 15px; box-shadow: 0 0 12px #22C55E; }
+.lg-form { box-sizing: border-box; width: min(400px, 100%); display: flex; flex-direction: column; gap: 14px; text-align: center; padding: 28px 28px 22px; border-radius: 22px;
+  background: rgba(26,10,22,.62); border: 1px solid rgba(255,255,255,.14); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,80,190,.12), 0 0 60px rgba(255,80,190,.22); }
+.lg-form h2 { margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -.4px; line-height: 1.05; color: #fff; }
+.lg-form p { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(245,242,255,.66); }
+.lg-form .field { text-align: left; }
+.lg-form .lbl { font-size: 10px; color: rgba(245,242,255,.66); }
+.lg-form .inp { height: 46px; border-radius: 10px; background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.18); }
+.lg-form .inp:focus { border-color: #FF50BE; outline: 0; }
+.lg-form .lg-or { color: rgba(245,242,255,.66); }
+.lg-form .lg-check { justify-content: center; color: rgba(245,242,255,.66); font-size: 12.5px; }
+.lg-check input { accent-color: #FF50BE; width: 16px; height: 16px; }
+.lg-form .lg-notice { text-align: left; color: #fff; }
+.lg-form .lg-msg { color: rgba(245,242,255,.66); } .lg-form .lg-msg.err { color: #FF8A9A; }
+.lg-form .lg-msg:empty { display: none; }
+.lg-form .btn-primary { height: 48px; font-size: 14px; border-radius: 999px; background: #FF50BE; border-color: #FF50BE; color: #fff; }
+.lg-form .love { font-size: 12px; color: rgba(245,242,255,.66); }
+.lg-form .lg-gwait { color: #fff; }
+.lg-hero { font-family: var(--font-head); font-size: clamp(20px, 2.5vw, 32px); font-weight: 900; line-height: 1.05; letter-spacing: -.5px; max-width: 24ch; text-wrap: balance; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+.lg-hero em { font-style: italic; font-weight: 800; color: #FF50BE; text-shadow: 0 0 28px rgba(255,80,190,.55); }
+.lg-foot { font: 500 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(245,242,255,.5); display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.lg-foot .pg-pill { margin-left: 0; }
+.lg-google { display: flex; flex-direction: column; gap: 14px; } .lg-google.busy { opacity: .5; pointer-events: none; }
+.lg-gbtn { min-height: 44px; display: flex; justify-content: center; }
+.lg-or { display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--color-text-secondary); }
+.lg-or::before, .lg-or::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .25; }
+.lg-pass { display: flex; flex-direction: column; gap: 14px; } .lg-pass[hidden], .lg-or[hidden], #lgBtn[hidden] { display: none; }
+.lg-gwait { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 600; } .lg-gwait[hidden] { display: none; }
+.pp-g { font-size: 11px; color: var(--color-text-secondary); margin-top: 4px; display: flex; align-items: center; gap: 4px; } .pp-g .ti { color: #16A34A; }
 .lg-check { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 500; cursor: pointer; }
-.lg-check input { accent-color: var(--stp); width: 16px; height: 16px; }
 #updGate { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 16px; background: color-mix(in srgb, var(--black, #151518) 82%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 #updGate .upd-card { width: 100%; max-width: 440px; background: var(--color-background-primary, #fff); color: var(--color-text-primary); border-radius: 16px; padding: 28px 26px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
 #updGate .brand-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 18px; }
@@ -538,16 +566,8 @@ button.lab-cell:hover { filter: brightness(.94); }
 
 .lg-notice { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; margin: 0 0 14px; border-radius: 10px; border: 1px solid var(--color-text-danger); background: color-mix(in srgb, var(--color-text-danger) 9%, transparent); color: var(--color-text-primary); font-size: 13.5px; line-height: 1.5; } .lg-notice .ti { font-size: 20px; color: var(--color-text-danger); flex: 0 0 auto; margin-top: 1px; }
 .lg-msg { font-size: 12.5px; min-height: 18px; color: var(--color-text-secondary); } .lg-msg.err { color: var(--color-text-danger); font-weight: 600; }
-.lg-form .btn-primary { height: 48px; font-size: 14px; border-radius: 10px; }
-.lg-right .love { margin-top: 6px; }
 @media (max-width: 860px) {
-  /* 1.1.0: a plain top-to-bottom flow, sized to the visible screen (dvh), so the form is never pushed off by the browser bars */
-  .login { display: flex; flex-direction: column; grid-template-columns: none; height: 100vh; height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-  .lg-left { flex: none; padding: 20px 22px 14px; min-height: 0; } .lg-left .brand-logo, .lg-left .brand-logo img { height: 52px; }
-  .lg-left .brand-name { height: 44px; font-size: 22px; padding-left: 12px; }
-  .lg-hero { margin: 0; padding: 14px 0 4px; font-size: clamp(24px, 8vw, 30px); } .lg-foot { display: none; }
-  .lg-right { flex: 1 0 auto; align-items: flex-start; padding: 22px 22px calc(32px + var(--safe-b)); }
-  .lg-form .inp { font-size: 16px; }
+  .lg-form .inp { font-size: 16px; } .lg-col { gap: 22px; padding-top: 36px; }
 }
 
 /* ---------- misc ---------- */
@@ -569,6 +589,7 @@ input[type=color] { width: 40px; height: 32px; padding: 2px; border: 0.5px solid
 .skeleton { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; color: var(--color-text-secondary); font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; font-size: 11px; gap: 14px; }
 .skeleton .brand-logo { height: 64px; } .skeleton .brand-logo img { height: 64px; }
 .skeleton .brand-logo .wordmark { text-align: center; font-size: 14px; }
+.sk-stuck { max-width: 360px; padding: 0 16px; text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 13px; line-height: 1.5; opacity: 0; animation: sk-stuck .3s 10s forwards; } @keyframes sk-stuck { to { opacity: 1; } }
 .mine-head { display: flex; align-items: center; gap: 12px; padding: 14px 20px 0; flex-wrap: wrap; }
 .sub-tbl { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 720px; }
 .sub-tbl th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--color-text-secondary); padding: 10px 12px; border-bottom: 0.5px solid var(--color-border-tertiary); white-space: nowrap; }
@@ -712,6 +733,7 @@ input[type=color] { width: 40px; height: 32px; padding: 2px; border: 0.5px solid
 @media (max-width: 860px) { .wl-hero { padding: 22px 20px 20px; } .wl-body { padding: 18px 20px 22px; } }
 
 /* ---------- release notes (0.9.1) ---------- */
+.rn-prev { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 0.5px solid var(--color-border-tertiary); }
 .rn-list { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; max-height: min(58vh, 540px); padding-right: 4px; }   /* 1.5.0: the whole line scrolls, the title and buttons stay put */
 .rn-ver { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .rn-ver::after { content: ''; flex: 1; height: 0.5px; background: var(--color-border-tertiary); }
@@ -805,11 +827,18 @@ input[type=color] { width: 40px; height: 32px; padding: 2px; border: 0.5px solid
   .pill-lock { display: none; }
 }
 @media (min-width: 861px) { .only-m { display: none !important; } }
+/* 2.1.0: a folding phone opened out (and a small tablet) is 600 to 860 wide. The phone layout stays, but the toolbar goes back to one tidy row instead of stacking full width. */
+@media (min-width: 600px) and (max-width: 860px) {
+  .toolbar .search { flex: 1 1 220px; order: 0; }
+  .toolbar .sel-sm, .toolbar .seg { flex: 0 1 auto; max-width: 220px; }
+  .toolbar .btn-primary { flex: 0 0 auto; }
+}
 @media print { .side, .tabbar, .toolbar { display: none; } }
 
 
 /* ---------- 1.1.0 ---------- */
-.spin { display: inline-block; width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: bspin .7s linear infinite; vertical-align: -2px; margin-right: 8px; }
+.spin { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(255,80,190,0), #FFC2EA 30%, #FF8AD6 55%, #FF50BE 80%, #C4208F); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); animation: bspin .7s linear infinite; vertical-align: -2px; margin-right: 8px; }
+.btn-primary .spin { background: conic-gradient(from 0deg, rgba(255,255,255,0), rgba(255,255,255,.6) 50%, #fff); }
 @keyframes bspin { to { transform: rotate(360deg); } }
 .btn.is-busy { pointer-events: none; opacity: .9; }
 .adding { position: absolute; inset: 0; z-index: 5; background: var(--color-background-primary); border-radius: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 28px; text-align: center; }
@@ -833,8 +862,6 @@ input[type=color] { width: 40px; height: 32px; padding: 2px; border: 0.5px solid
 [data-theme="dark"] .tl-bh { background: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 4px, rgba(255,255,255,.02) 4px 8px); }
 [data-theme="dark"] .tl-cell.d.hol { background: rgba(255,255,255,.07); }
 [data-theme="dark"] .legend i.hol { background: repeating-linear-gradient(135deg, rgba(255,255,255,.35) 0 2px, rgba(255,255,255,.1) 2px 4px); }
-[data-theme="dark"] .login, [data-theme="dark"] .lg-right { background: #151518; }
-[data-theme="dark"] .lg-form .inp { background: #1D1D21; }
 [data-theme="dark"] .palm { filter: drop-shadow(0 0 1px #000); }
 [data-theme="dark"] .scrim { background: rgba(0,0,0,.62); }
 
@@ -843,7 +870,7 @@ input[type=color] { width: 40px; height: 32px; padding: 2px; border: 0.5px solid
 @keyframes st-wash { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
 .adding.work .av { background: var(--stp); color: #fff; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; width: var(--s); height: var(--s); }
 .adding.work .av { position: relative; }
-.adding.work:not(.done) .av::after { content: ''; position: absolute; inset: -10px; border: 3px solid transparent; border-top-color: var(--stp); border-radius: 50%; animation: bspin 1s linear infinite; }
+.adding.work:not(.done) .av::after { content: ''; position: absolute; inset: -10px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(255,80,190,0) 0deg, #FFC2EA 90deg, #FF8AD6 170deg, #FF50BE 250deg, #C4208F 330deg, rgba(196,32,143,0) 360deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); animation: bspin 1s linear infinite; }   /* 2.1.0: the canvas bar's mixed pinks */
 .modal.work { width: min(380px, calc(100vw - 24px)); }
 .modal.work .work-spacer { min-height: 190px; }
 .nm-ed { flex: none; width: 26px; height: 30px; opacity: .4; }
@@ -1021,8 +1048,13 @@ h1, h2, h3, h4, .btn, .lbl, .big, .stage-title, .page-title, .brand-name, .brand
 .cv-sub { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 4px; font-size: 12px; color: var(--color-text-secondary); }
 .cv-sub .cv-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; background: var(--color-background-tertiary); border-radius: var(--r-sm); padding: 1px 7px; color: var(--color-text-primary); }
 .cv-tools { margin-left: auto; display: flex; align-items: center; gap: 4px; flex: none; }
-.cv-sync { font-size: 11px; color: var(--color-text-secondary); min-width: 54px; text-align: right; }
-.cv-sync.err { color: var(--color-text-danger); font-weight: 700; }
+.cv-sync { font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; border-radius: var(--r-pill); }
+.cv-sync.on { padding: 4px 10px 4px 8px; border: 0.5px solid transparent; }
+.cv-sync .ti { font-size: 14px; }
+.cv-sync.saved { color: var(--color-text-success); background: color-mix(in srgb, var(--color-text-success) 10%, transparent); border-color: color-mix(in srgb, var(--color-text-success) 30%, transparent); transition: opacity .6s; }
+.cv-sync.saved.soft { opacity: .65; }
+.cv-sync.saving, .cv-sync.check { color: var(--color-text-warning); background: color-mix(in srgb, var(--color-text-warning) 12%, transparent); border-color: color-mix(in srgb, var(--color-text-warning) 35%, transparent); }
+.cv-sync.err { color: var(--color-text-danger); background: color-mix(in srgb, var(--color-text-danger) 10%, transparent); border-color: color-mix(in srgb, var(--color-text-danger) 35%, transparent); }
 .cv-shelf { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 10px; flex: none; align-items: center; }
 .cv-shelf .lbl { margin-right: 4px; }
 .cv-q { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-pill); padding: 5px 12px; font-size: 12px; font-weight: 700; text-decoration: none; border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); color: var(--color-text-primary); }
@@ -1068,6 +1100,8 @@ h1, h2, h3, h4, .btn, .lbl, .big, .stage-title, .page-title, .brand-name, .brand
 .cv-txt { min-height: 36px; height: 36px; resize: none; overflow: hidden; padding-top: 8px; line-height: 1.45; }
 .cv-link { display: flex; gap: 4px; align-items: center; }
 .cv-link .icon-btn { width: 34px; height: 34px; color: var(--stp); }
+.cv-link-rt { align-items: flex-start; }
+.cv-link-rt > .cv-rt { flex: 1; min-width: 0; }
 .cv-auto { padding: 8px 2px; font-size: 13px; }
 .cv-auto .muted, .cv-na-v { color: var(--color-text-secondary); }
 .cv-seg { display: inline-flex; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--r-pill); padding: 2px; background: var(--color-background-secondary); margin-top: 2px; }
@@ -1131,6 +1165,12 @@ h1, h2, h3, h4, .btn, .lbl, .big, .stage-title, .page-title, .brand-name, .brand
 .cv-tools2 { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-left: 12px; }
 .cv-tools2 .row1 { display: flex; align-items: center; gap: 4px; }
 .cv-shelf { position: relative; }
+.cv-qw { display: inline-flex; align-items: center; gap: 0; }
+.cv-qed { border: 0; background: transparent; color: var(--color-text-secondary); width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; margin-left: -2px; transition: opacity .15s, background .15s; }
+.cv-qed i { font-size: 13px; }
+.cv-qw:hover .cv-qed, .cv-qed:focus-visible { opacity: 1; }
+.cv-qed:hover { background: var(--color-background-tertiary); color: var(--stp); }
+@media (hover: none) { .cv-qed { opacity: .75; } }
 .cv-q.add { border-style: dashed; border-color: #FF50BE; color: #C4208F; background: #fff; cursor: pointer; }
 .cv-q.add:hover { background: #FFE8F7; }
 .cv-q .ext { font-size: 12px; opacity: .6; margin-left: 2px; }
@@ -1138,6 +1178,18 @@ h1, h2, h3, h4, .btn, .lbl, .big, .stage-title, .page-title, .brand-name, .brand
 .cv-pop h5 { margin: 0; font-family: var(--font-head); font-size: 14px; text-transform: none; letter-spacing: 0; }
 .cv-pop p { margin: 0; font-size: 12px; color: var(--color-text-secondary); line-height: 1.4; }
 .cv-pop .acts { display: flex; justify-content: flex-end; gap: 6px; }
+.cv-rb { align-items: center; }
+.cv-rbf { display: inline-flex; flex: none; }
+.cv-rbf .av + .av { margin-left: -8px; box-shadow: 0 0 0 2px var(--color-background-secondary); }
+.cv-rbt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.cv-rbl { white-space: nowrap; }
+.cv-rbw { font-size: 11px; font-weight: 600; color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-rbw.none { font-style: italic; }
+.cv-rb.on .cv-rbw { color: var(--st); opacity: .8; }
+.cv-find-h { position: relative; }
+.cv-find-h .inp { min-height: 32px; width: 210px; font-size: 12.5px; border-radius: var(--r-pill); padding-left: 30px; }
+.cv-find-h i { position: absolute; left: 10px; top: 8px; color: var(--color-text-secondary); font-size: 15px; pointer-events: none; }
+@media (max-width: 860px) { .cv-find-h .inp { width: 150px; } .cv-rbw { display: none; } }
 .cv-leads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 0 18px 12px; flex: none; position: relative; }
 .cv-lead { border: 0.5px solid var(--color-border-tertiary); border-top: 3px solid var(--sc); border-radius: var(--r-md); background: var(--sb); padding: 7px 10px; display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer; min-width: 0; font: inherit; color: inherit; }
 .cv-lead.on { box-shadow: 0 0 0 2px var(--sc); background: #fff; }
@@ -1176,7 +1228,8 @@ h1, h2, h3, h4, .btn, .lbl, .big, .stage-title, .page-title, .brand-name, .brand
 .cv-build .it[data-st="done"] { opacity: 1; background: var(--sb); border-left-color: var(--sc); color: var(--st); }
 .cv-build .it[data-st="busy"] .ic { animation: cv-spin .9s linear infinite; }
 .cv-build .prog { height: 5px; border-radius: 5px; background: var(--color-background-tertiary); overflow: hidden; }
-.cv-build .prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FF50BE, #7B4FD0); transition: width .45s ease; }
+.cv-build .prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FFC2EA, #FF50BE, #C4208F, #FF8AD6, #FFC2EA) 0 0 / 200% 100%; animation: pk-flow 1.6s linear infinite; transition: width .45s ease; }
+@keyframes pk-flow { to { background-position: -200% 0; } }
 .cv-new-in .cv-lead, .cv-new-in .cv-rb { animation: cv-in .4s ease both; }
 .cv-new-in .cv-lead:nth-child(2), .cv-new-in .cv-rb:nth-of-type(2) { animation-delay: .06s; } .cv-new-in .cv-lead:nth-child(3), .cv-new-in .cv-rb:nth-of-type(3) { animation-delay: .12s; } .cv-new-in .cv-lead:nth-child(4), .cv-new-in .cv-rb:nth-of-type(4) { animation-delay: .18s; } .cv-new-in .cv-lead:nth-child(5), .cv-new-in .cv-rb:nth-of-type(5) { animation-delay: .24s; }
 .cv-spin { display: inline-block; animation: cv-spin .8s linear infinite; }
@@ -1190,11 +1243,24 @@ h1, h2, h3, h4, .btn, .lbl, .big, .stage-title, .page-title, .brand-name, .brand
 /* ---------- 1.7.3: canvas loading. A bar across the top while it opens or checks for changes, a status line that tells you what is happening, and a caption while it builds. ---------- */
 .modal.cv::after { content: ''; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: linear-gradient(90deg, transparent 0, #FF50BE 30%, #7B4FD0 70%, transparent 100%) 0 0 / 40% 100% no-repeat; opacity: 0; pointer-events: none; z-index: 5; transition: opacity .25s ease; }
 .modal.cv.cv-busy::after { opacity: 1; animation: cv-sweep 1.2s ease-in-out infinite; }
+.cv-find-st { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 40px 20px; text-align: center; color: var(--color-text-secondary); }
+.cv-find-st p { margin: 0; max-width: 340px; font-size: 13px; line-height: 1.55; }
+.cv-fs-art { position: relative; width: 120px; height: 100px; display: flex; align-items: center; justify-content: center; }
+.cv-fs-doc { font-size: 72px; opacity: .25; }
+.cv-fs-lens { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #FF50BE; color: #fff; font-size: 22px; box-shadow: 0 6px 20px rgba(255,80,190,.4); animation: cv-lens 2.4s ease-in-out infinite; }
+@keyframes cv-lens { 0% { transform: translate(-30px, -18px); } 25% { transform: translate(28px, -14px); } 50% { transform: translate(24px, 18px); } 75% { transform: translate(-26px, 14px); } 100% { transform: translate(-30px, -18px); } }
+@media (prefers-reduced-motion: reduce) { .cv-fs-lens { animation: none; } }
 .cv-cap { display: flex; align-items: center; gap: 10px; padding: 14px 18px 0; font-size: 13px; font-weight: 700; color: var(--color-text-secondary); }
 .cv-cap .dot { width: 9px; height: 9px; border-radius: 50%; background: #FF50BE; animation: cv-pulse 1s ease-in-out infinite; flex: none; }
 .cv-cap .tx { transition: opacity .2s ease; }
 .cv-cap .sub { font-weight: 500; font-size: 12px; opacity: .8; }
 .cv-sk { padding-top: 12px; }
+.cv-skw { display: grid; grid-template-columns: 200px 1fr; gap: 18px; padding: 6px 18px 18px; }
+.cv-skp { display: flex; flex-direction: column; gap: 10px; }
+.cv-skp .blk { display: block; height: 46px; border-radius: var(--r-md); background: var(--color-background-tertiary); animation: cv-pulse 1.4s ease-in-out infinite; }
+.cv-skp .blk:nth-child(2) { animation-delay: .1s; } .cv-skp .blk:nth-child(3) { animation-delay: .2s; } .cv-skp .blk:nth-child(4) { animation-delay: .3s; } .cv-skp .blk:nth-child(5) { animation-delay: .4s; }
+@media (max-width: 860px) { .cv-skw { grid-template-columns: 1fr; } .cv-skw .railsk { flex-direction: row; } .cv-skw .railsk i { flex: 1; } }
+
 .cv-bcap { margin: 4px 0 0; font-size: 12px; font-weight: 700; color: var(--color-text-secondary); text-align: center; }
 @keyframes cv-sweep { 0% { background-position: -50% 0; } 100% { background-position: 150% 0; } }
 @media (prefers-reduced-motion: reduce) { .modal.cv.cv-busy::after { animation: none; background-size: 100% 100%; } .cv-cap .dot { animation: none; } }
@@ -1274,7 +1340,7 @@ html[data-rfx] .ld .ldc, html[data-rfx] .ld .ldc path, html[data-rfx] .ld-ring .
 .ld-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .ld-ring circle { fill: none; stroke-width: 5; }
 .ld-ring .bg { stroke: var(--color-background-tertiary); }
-.ld-ring .fg { stroke: var(--stp); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .45s ease; }
+.ld-ring .fg { stroke: url(#ldPk); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .45s ease; }
 .ld-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; text-align: left; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; }
 .ld-steps li { display: flex; align-items: center; gap: 10px; color: var(--color-text-secondary); opacity: .55; transition: opacity .25s ease, color .25s ease; }
 .ld-steps li[data-st="busy"] { opacity: 1; color: var(--color-text-primary); }
@@ -1619,7 +1685,7 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
 </style>
 </head>
 <body>
-<div id="app"><div class="skeleton"><div>Loading BOARD</div></div></div>
+<div id="app"><div class="skeleton"><div>Loading BOARD</div><div class="sk-stuck">Still loading? Reload the page. If it never loads, index.html was changed after it was built: upload it again exactly as supplied.</div></div></div>
 <script>
 (function () {
 'use strict';
@@ -1631,12 +1697,12 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
    index.html and the backend are identical in every environment. Which environment this is comes from the backend (env in its replies).
    config.json may also carry "env" (leave it out for live). It only decides which saved-state keys this browser uses, and it is checked against the backend. ---- */
 let API = '';
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.1.2';
 /* 1.0.0: the launch welcome shows once to each person on their first sign-in at this version. Patch builds (1.0.1 and so on) do not repeat it.
    Change this number when you want a big welcome like this again. */
 const WELCOME_VER = '1.9.0';
-const NEED_VER = '1.7.4';   /* the backend must be at least this version */
-const MIN_SCHEMA = 21;   /* the backend must report at least this, or BOARD warns that changes may not save */
+const NEED_VER = '2.1.0';   /* the backend must be at least this version */
+const MIN_SCHEMA = 22;   /* the backend must report at least this, or BOARD warns that changes may not save */
 const LOVE = 'Built with love by Mr Flollop for the Sunday Treat team \u{1F9E1}';
 const SLOGAN = 'If it’s not on the board, it doesn’t exist.';
 /* Sunday Treat logo files, kept in the repo next to index.html. If a file will not load, BOARD tries once more, then shows a text wordmark. */
@@ -1924,7 +1990,10 @@ function applyTheme(dark) {
   try { if (S._festReady) applyFest(); } catch (e) {}   /* 1.9.1: snow, bats and so on are drawn to suit the theme */
 }
 /* 0.8.0: the logo tries a second time before it gives up, so one slow load no longer leaves the text wordmark behind */
-const logoHTML = light => { const f = light || isDark() ? LOGO_LIGHT : LOGO_DARK; return `<span class="brand-logo"><img src="${f}?v=${APP_VERSION}" alt="Sunday Treat" data-f="${f}"${light ? '' : ' data-auto="1"'} onload="this.parentNode.classList.remove('no-logo')" onerror="stLogoFail(this)"><span class="wordmark">Sunday<br>Treat</span></span>`; };
+const logoHTML = light => { const f = light || isDark() ? LOGO_LIGHT : LOGO_DARK; return `<span class="brand-logo"><img src="${f}?v=${APP_VERSION}" alt="Sunday Treat" data-f="${f}"${light ? '' : ' data-auto="1"'}><span class="wordmark">Sunday<br>Treat</span></span>`; };
+/* 2.1.0: no inline handlers, so the page's security policy can refuse any inline script. Load and error are caught here instead. */
+document.addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('brand-logo')) t.parentNode.classList.remove('no-logo'); }, true);
+document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('brand-logo')) window.stLogoFail(t); }, true);
 window.stLogoFail = img => {
   if (!img.dataset.r) { img.dataset.r = '1'; setTimeout(() => { img.src = img.dataset.f + '?r=' + Date.now(); }, 1500); }
   else img.parentNode.classList.add('no-logo');
@@ -2067,9 +2136,10 @@ function hyperspace(host, opts) {
   requestAnimationFrame(frame);
 }
 /* 1.5.0: turns the dark backdrop behind a pop-up into the hyperspace jump. The backdrop already closes the pop-up when clicked, so that is the click-away. */
-function warpScrim() {
+function warpScrim(head) {
   const sc = $('#modalScrim'); if (!sc || rfxOn()) return;
   sc.classList.add('hs'); hyperspace(sc, { jump: true });
+  /* 2.1.1: just the notes window, centred on the hyperspace. No logo or big version above it. */
   /* 1.5.2: no instruction text any more. Clicking outside the box still closes it. */
 }
 
@@ -2182,7 +2252,9 @@ async function apiPublic(key) {
 }
 
 /* ---------------- connection status ---------------- */
-const SYNC_TXT = { saved: ['Connected to sheet', 'Connected'], saving: ['Saving', 'Saving'], error: ['Not saved', 'Not saved'], offline: ['Cannot reach sheet', 'Offline'], slow: ['Slow connection, still working', 'Slow'], none: ['Not connected to a sheet', 'Offline'] };
+/* 2.1.0: a clearer status pill, with an icon and the time of the last save */
+const SYNC_IC = { saved: 'ti-cloud-check', saving: 'ti-loader-2 sync-spin', slow: 'ti-loader-2 sync-spin', error: 'ti-alert-triangle', offline: 'ti-cloud-off', none: 'ti-cloud-off' };
+const SYNC_TXT = { saved: ['Connected to sheet', 'Connected'], saving: ['Saving your change', 'Saving'], error: ['Not saved', 'Not saved'], offline: ['Cannot reach sheet', 'Offline'], slow: ['Slow connection, still working', 'Slow'], none: ['Not connected to a sheet', 'Offline'] };
 function setSync(state) {
   const was = S.syncState; S.syncState = state; if (state === 'saved') S.lastSync = new Date();
   const el = $('#sync'); if (!el) return;
@@ -2190,7 +2262,9 @@ function setSync(state) {
   el.className = 'sync ' + state;
   const hh = S.lastSync ? String(S.lastSync.getHours()).padStart(2, '0') + ':' + String(S.lastSync.getMinutes()).padStart(2, '0') : '';
   el.title = state === 'saved' && hh ? `Connected to the BOARD. Database sheet. Last synced ${hh}` : t[0];
-  el.innerHTML = `<span class="dot"></span><span class="sync-long">${t[0]}</span><span class="sync-short">${t[1]}</span>`;
+  const long = state === 'saved' && S.savedAt ? `All saved, ${String(S.savedAt.getHours()).padStart(2, '0')}:${String(S.savedAt.getMinutes()).padStart(2, '0')}` : t[0];
+  el.innerHTML = `<i class="ti ${SYNC_IC[state] || SYNC_IC.saved}" aria-hidden="true"></i><span class="sync-long">${long}</span><span class="sync-short">${state === 'saved' && S.savedAt ? 'Saved' : t[1]}</span>`;
+  el.setAttribute('role', 'status');
   if ((state === 'offline') !== (was === 'offline')) renderHealthBar();
 }
 
@@ -2206,7 +2280,7 @@ function write(action, params) {
     return res;
   });
   chain = p.catch(() => {});
-  p.then(() => { if (--inflight === 0) setSync('saved'); }, err => { inflight--; setSync(/reach|too long/i.test(err.message) ? 'offline' : 'error'); toast(err.message || 'Save failed', 'err'); refreshSoon(300 + Math.random() * 700); });
+  p.then(() => { S.savedAt = new Date(); if (--inflight === 0) setSync('saved'); }, err => { inflight--; setSync(/reach|too long/i.test(err.message) ? 'offline' : 'error'); toast(err.message || 'Save failed', 'err'); refreshSoon(300 + Math.random() * 700); });
   return p;
 }
 /* one refresh at a time, a moment after it is asked for, so ten people reacting to one change do not all hit the server in the same second */
@@ -2250,7 +2324,7 @@ function renderHealthBar() {
   const lostTxt = lost ? `Not saved: ${esc(uniq(notSaved).join(', '))}.` : '';
   const oddTxt = odd ? `${badRows.length} row${badRows.length === 1 ? '' : 's'} in the sheet ${badRows.length === 1 ? 'has' : 'have'} an id BOARD does not accept (${esc(uniq(badRows).join(', '))}), so ${badRows.length === 1 ? 'it is' : 'they are'} hidden. Ids can only use letters, numbers, - and _.` : '';
   const list = isAdmin() && h && h.problems.length ? `<ul>${h.problems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-  const fix = bad || lost ? (isAdmin() ? (old ? 'Update Code.gs and run upgradeTo130().' : 'Oli has been emailed. Run upgradeTo130() in the script editor to fix it.') : 'Some changes may not save. Oli has been told.') : '';
+  const fix = bad || lost ? (isAdmin() ? (old ? 'Update Code.gs and run upgradeTo212().' : 'Oli has been emailed. Run upgradeTo212() in the script editor to fix it.') : 'Some changes may not save. Oli has been told.') : '';
   bar.innerHTML = `<i class="ti ${off && !bad && !lost && !odd && !stale ? 'ti-wifi-off' : stale && !bad ? 'ti-refresh' : 'ti-alert-triangle'}"></i><div><div>${offTxt} ${staleTxt} ${why} ${lostTxt} ${oddTxt} ${fix}</div>${list}</div><span class="sp"></span>${stale ? '<button class="btn btn-sm" data-act="reload">Reload</button>' : ''}${lost ? '<button class="btn btn-sm" data-act="healthok">Dismiss</button>' : ''}`;
 }
 let refreshing = false;
@@ -2543,23 +2617,29 @@ async function showLogin(msg, kind) {
   closeModal(); closePop();
   $('#app').innerHTML = `
     <div class="login">
-      <div class="lg-left">${brandRow(true)}
-        <div class="lg-hero">If it’s not on the board,<em>it doesn’t exist.</em></div>
-        <div class="lg-foot">Project board · v${APP_VERSION}${pgTag()}</div>
-      </div>
-      <div class="lg-right"><form class="lg-form" id="loginForm" autocomplete="on">
-        ${pgBig()}<h2>Sign in</h2>
+      <canvas class="lg-sky" id="lgSky" aria-hidden="true"></canvas><div class="lg-glow g1"></div><div class="lg-glow g2"></div>
+      <div class="lg-col">${brandRow(true)}
+      <form class="lg-form" id="loginForm" autocomplete="on">
+        <h2>Sign in</h2>
         ${kind === 'notice' && msg ? `<div class="lg-notice"><i class="ti ti-alert-circle"></i><div><b>Please sign in again</b><br>${esc(msg)}</div></div>` : ''}
         <p id="lgNote">Sign in with your full name and your own passcode.</p>
+        <div class="lg-google" id="lgGoogle" hidden><div class="lg-gbtn" id="lgGBtn"></div><div class="lg-or" id="lgOr"><span>or use your passcode</span></div></div>
+        <div class="lg-pass" id="lgPassBox">
         <div class="field"><span class="lbl">Full name</span><input class="inp" id="lgUser" name="username" autocomplete="username" autocapitalize="words" spellcheck="false"></div>
         <div class="field"><span class="lbl">Passcode</span><input class="inp" id="lgPass" name="password" type="password" autocomplete="current-password"></div>
-        <label class="lg-check"><input type="checkbox" id="lgRem">Remember me on this device (not on shared computers)</label>
+        </div>
+        <label class="lg-check" title="Not on shared computers"><input type="checkbox" id="lgRem">Remember me on this device</label>
         <div class="lg-msg${kind === 'info' || kind === 'notice' ? '' : ' err'}" id="lgErr">${kind === 'notice' ? '' : esc(msg || '')}</div>
         <button class="btn btn-primary btn-lg" type="submit" id="lgBtn">Sign in</button>
+        <div class="lg-gwait" id="lgGWait" hidden><span class="spin"></span>Signing you in with Google</div>
         <div class="tagline tagline-i love">${LOVE}</div>
-      </form></div>
+      </form>
+      <div class="lg-hero">If it’s not on the board, <em>it doesn’t exist.</em></div>
+      <div class="lg-foot">Project board · v${APP_VERSION}${pgTag()}</div>
+      </div>
     </div>`;
   setTitle('\u{1F7E2} BOARD');
+  lgSky();
   $('#loginForm').addEventListener('submit', async e => {
     e.preventDefault(); if (!$('#lgUser').value.trim() || !$('#lgPass').value) { const m0 = $('#lgErr'); m0.className = 'lg-msg err'; m0.textContent = 'Enter your full name and passcode'; return; }
     const b = $('#lgBtn'); b.disabled = true; const m = $('#lgErr'); m.className = 'lg-msg'; m.textContent = '';
@@ -2572,9 +2652,91 @@ async function showLogin(msg, kind) {
   try {
     const r = await fetch(API + (API.includes('?') ? '&' : '?') + 'action=ping').then(x => x.json());
     confirmEnv(r && r.env, true);   /* 1.6.2 */
-    if (r && Number(r.schema_version || 0) < MIN_SCHEMA && $('#lgNote')) $('#lgNote').innerHTML = `<b>The backend needs updating.</b> It is on ${esc(r.server_version || 'an old version')} and this BOARD needs ${NEED_VER}. Oli: update Code.gs and run upgradeTo130().`;
+    if (r && Number(r.schema_version || 0) < MIN_SCHEMA && $('#lgNote')) $('#lgNote').innerHTML = `<b>The backend needs updating.</b> It is on ${esc(r.server_version || 'an old version')} and this BOARD needs ${NEED_VER}. Oli: update Code.gs and run upgradeTo212().`;
     else if (r && vcmp(r.server_version, APP_VERSION) > 0 && !forceUpdate(r.server_version) && $('#lgNote')) $('#lgNote').innerHTML = `<b>This is an old copy of BOARD.</b> Version ${esc(r.server_version)} is out. Reload the page before signing in.`;
+    else if (r) googleSetup(r);
   } catch (e) {}
+}
+/* 2.1.2: the sign-in starfield. Drifts slowly left with the odd shooting star. Stops by itself when the sign-in screen goes,
+   and stays still for people who ask for less motion. */
+function lgSky() {
+  const c = $('#lgSky'); if (!c || !c.getContext) return;
+  const x = c.getContext('2d'); if (!x) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cols = ['255,255,255', '255,255,255', '255,255,255', '255,194,234', '255,138,214'];
+  let w = 0, h = 0, stars = [], shoot = null, last = 0;
+  const size = () => {
+    if (!c.isConnected) { removeEventListener('resize', size); return; }
+    const dpr = Math.min(2, devicePixelRatio || 1); w = innerWidth; h = innerHeight;
+    c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({ length: Math.min(700, Math.round(w * h / 2600)) }, () => ({ x: Math.random() * w, y: Math.random() * h, z: Math.random() * .9 + .1, tw: Math.random() * 6.28, c: cols[Math.random() * cols.length | 0] }));
+    if (still) draw(0);
+  };
+  const draw = dt => {
+    x.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      if (dt) { s.x -= s.z * dt * 0.006; s.tw += dt * 0.002; if (s.x < -2) { s.x = w + 2; s.y = Math.random() * h; } }
+      x.fillStyle = `rgba(${s.c},${(0.35 + 0.65 * s.z) * (0.75 + 0.25 * Math.sin(s.tw))})`; x.beginPath(); x.arc(s.x, s.y, s.z * 1.5, 0, 6.28); x.fill();
+    }
+  };
+  const frame = t => {
+    if (!c.isConnected) { removeEventListener('resize', size); return; }
+    const dt = Math.min(50, t - last); last = t;
+    if (!document.hidden) {
+      draw(dt);
+      if (!shoot && Math.random() < dt / 7000) shoot = { x: Math.random() * w * .8 + w * .2, y: Math.random() * h * .4, l: 0 };
+      if (shoot) {
+        shoot.l += dt; const p = shoot.l / 900, sx = shoot.x - p * 420, sy = shoot.y + p * 160;
+        const g = x.createLinearGradient(sx, sy, sx + 120, sy - 46); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,80,190,0)');
+        x.strokeStyle = g; x.lineWidth = 1.6; x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx + 120, sy - 46); x.stroke();
+        if (p >= 1) shoot = null;
+      }
+    }
+    requestAnimationFrame(frame);
+  };
+  size(); addEventListener('resize', size);
+  if (!still) requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
+}
+/* 2.1.0: Sign in with Google. The backend says whether it is on (a client ID is set) and whether passcodes still work.
+   Google's own button is used, loaded from accounts.google.com only when it is switched on. The backend checks the token with Google
+   and matches the work email to a person in People. Passcodes stay as a fallback until Oli turns them off. */
+let gsiLoad = null;
+function gsiScript() {
+  if (window.google && google.accounts && google.accounts.id) return Promise.resolve();
+  if (gsiLoad) return gsiLoad;
+  gsiLoad = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = ok; sc.onerror = () => { gsiLoad = null; no(new Error('Google sign-in could not load')); }; document.head.appendChild(sc); });
+  return gsiLoad;
+}
+function lgPasscodes(on) {
+  const box = $('#lgPassBox'), btn = $('#lgBtn'), or = $('#lgOr'), note = $('#lgNote');
+  if (box) box.hidden = !on; if (btn) btn.hidden = !on; if (or) or.hidden = !on;
+  if (note && !on) note.textContent = 'Use your Sunday Treat Google account.';
+}
+async function googleSetup(r) {
+  const cid = String(r.google_client_id || '');
+  if (!cid) return;   /* not switched on: the passcode form is all there is */
+  const wrap = $('#lgGoogle'), slot = $('#lgGBtn'); if (!wrap || !slot) return;
+  if (r.passcodes_on === false) lgPasscodes(false);
+  else if ($('#lgNote')) $('#lgNote').textContent = 'Sign in with your Sunday Treat Google account, or with your full name and passcode.';
+  try { await gsiScript(); } catch (e) {
+    if (r.passcodes_on === false) { lgPasscodes(true); $('#lgNote').textContent = 'Google sign-in could not load here (a blocker or network may be stopping it). Ask Oli if passcodes are off and you cannot get in.'; }
+    return;
+  }
+  if (!$('#lgGBtn')) return;   /* the sign-in screen has gone */
+  google.accounts.id.initialize({ client_id: cid, callback: googleDone, hd: r.google_domain || 'sundaytreat.com', ux_mode: 'popup', auto_select: false, cancel_on_tap_outside: true, context: 'signin' });
+  const w = Math.max(220, Math.min(400, Math.round(slot.getBoundingClientRect().width) || 360));
+  google.accounts.id.renderButton(slot, { type: 'standard', theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', logo_alignment: 'center', width: w });
+  wrap.hidden = false;
+}
+async function googleDone(resp) {
+  const m = $('#lgErr'), wait = $('#lgGWait'), g = $('#lgGoogle');
+  if (!m) return;
+  m.className = 'lg-msg'; m.textContent = ''; if (wait) wait.hidden = false; if (g) g.classList.add('busy');
+  try {
+    const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'login_google', credential: resp && resp.credential, cv: APP_VERSION }) }).catch(() => { throw new Error('Cannot reach the server'); });
+    const d = await res.json(); confirmEnv(d && d.env); if (!d.ok) throw new Error(d.error || 'Could not sign in');
+    S.token = d.token; tokenSet(d.token, $('#lgRem').checked); await loadApp();
+  } catch (err) { m.className = 'lg-msg err'; m.textContent = err.message; if (wait) wait.hidden = true; if (g) g.classList.remove('busy'); }
 }
 async function fetchLogin(user, pass) {
   const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'login', user, pass, cv: APP_VERSION }) }).catch(() => { throw new Error('Cannot reach the server'); });
@@ -2597,7 +2759,8 @@ async function loadApp() {
   cvWarmMine();
   const after = () => whatsNew();
   /* 1.9.1: the out of beta celebration (once per person per browser), then the tour. Otherwise the hyperspace arrival for a new version, then what is new. */
-  if (launchDue()) launchOpen(); else if (arrivalDue()) arrival(after); else after();
+  /* 2.1.0: a new version goes straight to the full-screen release notes (hyperspace, the version, then the notes), one moment instead of two. */
+  if (launchDue()) launchOpen(); else after();
 }
 
 /* ---------------- update gate, "what is new" and release notes (0.8.0, 0.9.1) ----------------
@@ -2656,6 +2819,26 @@ function forceUpdate(v, tries) {
    The page only ever shows the CURRENT release line (APP_VERSION 1.4.x shows 1.4, and so on), so this list can keep growing without the page getting longer. */
 const FIX_MAX = 160;
 const WHATS_NEW = [
+  ['2.1.2', [
+    ['A new sign-in screen: BOARD in space, with Sign in with Google in the middle.'],
+    ['Google sign-in now finds you even if BOARD had your work email slightly wrong, and saves the right one.']
+  ]],
+  ['2.1.1', [
+    ['Release notes are just the notes window now, centred over hyperspace, with BOARD 2.0 underneath to scroll back through.'],
+    ['Opening a project with no canvas now says it is looking for one, instead of looking like it is building one.'],
+    ['Switching sections in a canvas no longer redraws the whole canvas.'],
+    ['The button that opened a canvas in Google Sheets is gone.'],
+    ['Sign in with Google only. Passcodes are off.']
+  ]],
+  ['2.1.0', [
+    ['ti-rocket', 'Release notes, full screen', 'Every update now arrives in hyperspace with the notes on top, and the Release notes button takes you straight back there.', []],
+    ['ti-brand-google', 'Sign in with Google', 'Use your Sunday Treat Google account to sign in. No more passcodes to remember.', []],
+    ['ti-layout-list', 'Canvases, sorted', 'Every section is split into clear categories, so the brief, the paperwork, the crew and the delivery each have their place.', []],
+    ['ti-cloud-check', 'You can see it saving', 'A clearer saving status, top right and inside every canvas, even in full screen.', []],
+    ['ti-link', 'Links that behave', 'Every link in a canvas opens with one click, and quick links can be changed or removed once they are set.', []],
+    ['ti-bolt', 'Faster all round', 'Canvases open, save and add lines faster, and BOARD asks the sheet for far less while it sits open.', []],
+    ['ti-sparkles', 'Smaller things', 'Serious headshots are back as the default, with faces in canvases too. Add row works in every section. The canvas archive only shows canvases that exist. Loading screens are smoother and pinker. Search is easier to find.', []]
+  ]],
   ['2.0.0', [
     ['ti-rocket', 'BOARD 2.0', 'BOARD moves from testing in the Playground to the version everyone uses day to day: project canvases, festive modes, real headshots, FUN photos, dark mode and everything else that has shipped since 1.0, all in one go. Headshots are fixed on the main build too, matched to your full name from the Team photos folder.', ['Oli']]
   ]],
@@ -2861,23 +3044,28 @@ function notesBlock(line, seen) {
   return (fixes.length ? `<div class="rn-ver lbl">Fixes and tweaks</div><div class="rn-fixes">${fixes.map(fix).join('')}</div>` : '') +
     main.map(g => label(g, fixes.length) + rows(g)).join('');
 }
+/* 2.1.1: the release line before this one (2.0 under 2.1), underneath and in the same scroll, so the last big release is never lost */
+function prevLineBlock(line) {
+  const prev = WHATS_NEW.map(g => lineOf(g[0])).find(l => vcmp(l + '.0', line + '.0') < 0);
+  return prev ? `<div class="rn-prev"><div class="rn-ver lbl">Before that: BOARD ${esc(prev)}</div>${notesBlock(prev, null)}</div>` : '';
+}
 /* shown once per new build on this browser: the whole of the current release line, with anything new since you last looked tagged New */
-function notesModal(seen, closeLabel, warp) {
+function notesModal(seen, closeLabel, warp, head) {
   const line = lineOf(APP_VERSION);
   if (!WHATS_NEW.some(g => lineOf(g[0]) === line)) return false;
   const hasFixes = lineGroups(line).fixes.length > 0;
   openModal(`<h3>What's new in BOARD<span class="rn-vpill">v${esc(APP_VERSION)}</span>${pgTag()}</h3>
-    <div class="rn-list">${notesBlock(line, seen)}</div>
+    <div class="rn-list">${notesBlock(line, seen)}${prevLineBlock(line)}</div>
     <div class="actions"><button class="btn btn-plain" data-act="feedback"><i class="ti ti-message-circle"></i>Send feedback</button><button class="btn btn-primary" data-act="closemodal">${closeLabel}</button></div>`, warp ? 'wide hs-in' : 'wide');
-  if (warp) warpScrim();   /* 1.5.0: the pink hyperspace jump behind the pop-up. Clicking anywhere outside the box closes it. */
+  if (warp) warpScrim(head);   /* 1.5.0: the pink hyperspace jump behind the pop-up. Clicking anywhere outside the box closes it. 2.1.0: with the version flying in above it. */
   return true;
 }
 function whatsNew() {
   if (!S.me || S.readonly) return;
   const seen = store.get('board_seen') || sstore.get('board_seen');
   if (seen && vcmp(seen, APP_VERSION) >= 0) return;
-  store.set('board_seen', APP_VERSION); sstore.set('board_seen', APP_VERSION);
-  notesModal(seen, 'Got it', true);
+  store.set('board_seen', APP_VERSION); sstore.set('board_seen', APP_VERSION); store.set('board_arrived', APP_VERSION);
+  notesModal(seen, 'Got it', true, 'BOARD has been updated');
 }
 /* 1.0.0: the launch welcome. Shown once to each person the first time they sign in on WELCOME_VER (once per browser they use).
    It stands in for "What is new" that time, so nobody gets two pop-ups. */
@@ -2892,7 +3080,7 @@ function welcome() {
   return true;
 }
 /* 1.3.0: the Release notes button shows the same page as the pop-up: the current release line only. */
-ACT.releasenotes = () => { closePop(); notesModal(null, 'Close'); };
+ACT.releasenotes = () => { closePop(); notesModal(null, 'Close', true, 'Release notes'); };   /* 2.1.0: the same full-screen hyperspace view as an update */
 
 /* ---------------- boot ---------------- */
 async function boot() {
@@ -4187,7 +4375,9 @@ function budDetailHTML(d) {
    project code, built from Amy Scott's Board Tracker. Clicking a project's title opens it. The side-panel icon still opens the details drawer.
    ================================================================ */
 const CV_SECS = [['client', 'Client services', 'Account Lead'], ['creative', 'Creative', 'Creative Lead'], ['production', 'Production', 'Producer'], ['post', 'Post production', 'Editor']];
-const CV_GROUPS = ['Planning', 'Crew', 'On the day', 'Wrap'];
+const CV_GROUPS = ['Dates and location', 'Budget and paperwork', 'What we need', 'Cast and usage', 'Crew', 'Before the day', 'On the day', 'Wrap'];   /* 2.1.0: Planning split into four */
+/* 2.1.0: a line that lives in another section but is shown here too sits in the category it belongs to, not under a heading of its own */
+const CV_MIRROR_GROUP = { creative: { e_deliverables: 'The idea' }, production: { c_usage_agreed: 'Budget and paperwork', e_deliverables: 'Budget and paperwork', c_attendance_cap: 'On the day' }, post: { e_deliverables: 'Brief' } };
 const CV_QUICK = [['budget', 'Budget', 'ti-report-money'], ['t_project_estimate', 'Estimate', 'ti-file-invoice'], ['e_edit_gantt', 'Gantt', 'ti-timeline'], ['c_project_deck', 'Deck', 'ti-presentation'], ['p_call_sheet', 'Call sheet', 'ti-clipboard-list'], ['e_latest_frame_io_link', 'Frame.io', 'ti-movie']];
 const CV_CREW_ST = ['Confirmed', 'Pencilled', 'Missing'];
 S.canvas = { id: '', data: null, rail: '', q: '', noteNew: {}, adding: null, detOpen: false, back: null, busy: false, poll: null, loadErr: '' };
@@ -4207,17 +4397,29 @@ function cvCount(sec) {
   return [rows.filter(cvDone).length, rows.length];
 }
 function cvStatus(txt, err) {
-  const e = $('#cvSync'); if (e) { e.textContent = txt || ''; e.classList.toggle('err', !!err); }
+  /* 2.1.0: the canvas has its own clear saving pill, so you can see it saving even in full screen */
+  const e = $('#cvSync');
+  if (e) {
+    const st = err ? 'err' : txt === 'Saving' ? 'saving' : txt === 'Checking for changes' ? 'check' : txt === 'Saved' ? 'saved' : '';
+    const ic = { err: 'ti-alert-triangle', saving: 'ti-loader-2 cvs-spin', check: 'ti-refresh cvs-spin', saved: 'ti-cloud-check' }[st];
+    const label = st === 'saved' && S.savedAt ? `Saved ${String(S.savedAt.getHours()).padStart(2, '0')}:${String(S.savedAt.getMinutes()).padStart(2, '0')}` : st === 'saving' ? 'Saving' : st === 'check' ? 'Checking' : (txt || '');
+    e.className = 'cv-sync' + (st ? ' on ' + st : '') + (err ? ' err' : '');
+    e.innerHTML = st ? `<i class="ti ${ic}" aria-hidden="true"></i><span>${esc(label)}</span>` : '';
+    e.setAttribute('role', 'status'); e.title = err ? 'This change did not save. It will be tried again.' : '';
+    if (st === 'saved') { clearTimeout(cvStatus.t); cvStatus.t = setTimeout(() => { const x = $('#cvSync'); if (x && x.classList.contains('saved')) x.classList.add('soft'); }, 4000); }
+  }
   const m = $('#modal.cv'); if (m) m.classList.toggle('cv-busy', txt === 'Checking for changes' || txt === 'Saving');   /* 1.7.3: bar across the top while it works */
 }
 /* 1.7.3: while the canvas opens, say what is happening. The first open after a quiet spell can take a few seconds. */
-const CV_MSGS = ['Opening the canvas', 'Reading the project line', 'Checking each section', 'Nearly there'];
-function cvCapStart(id) {
-  let i = 0, t0 = Date.now();
+const CV_MSGS = ['Opening the canvas', 'Reading the project line', 'Getting each section', 'Nearly there'];
+/* 2.1.1: when the board does not know of a canvas for this project, BOARD is searching, not opening, and says so */
+const CV_FIND = ['Looking for this project\u2019s canvas', 'Checking the canvases sheet', 'Still looking'];
+function cvCapStart(id, find) {
+  let i = 0, t0 = Date.now(); const MSGS = find ? CV_FIND : CV_MSGS;
   const tick = () => {
     const el = $('#cvCap'); if (!el || !el.isConnected || S.canvas.id !== id) { clearInterval(iv); return; }
-    i = Math.min(i + 1, CV_MSGS.length - 1);
-    const tx = $('.tx', el); if (tx) tx.textContent = CV_MSGS[i];
+    i = Math.min(i + 1, MSGS.length - 1);
+    const tx = $('.tx', el); if (tx) tx.textContent = MSGS[i];
     const sub = $('.sub', el); if (sub) sub.textContent = Date.now() - t0 > 6000 ? 'The first open after a quiet spell is slower.' : '';
   };
   const iv = setInterval(tick, 1500);
@@ -4249,10 +4451,10 @@ async function openCanvas(id) {
   const c = S.canvas; c.id = id; c.data = null; c.q = ''; c.adding = null; c.noteNew = {}; c.loadErr = ''; c.detOpen = false; c.linkPop = null; c.tk = null;
   if (!c.rail || !CV_SECS.some(s => s[0] === c.rail)) c.rail = cvDefaultRail(p);
   openModal(`<div class="cv-head2"><div class="cv-eyebrow"><i class="ti ti-layout-list"></i>Project canvas</div><div class="cv-hc"><span class="k">Project</span><span class="v">${esc(p.name)}</span></div><div class="cv-hc"><span class="k">Client</span><span class="v">${esc(p.client)}</span></div></div>
-    <div class="cv-cap" id="cvCap" role="status" aria-live="polite"><span class="dot"></span><span class="tx">${CV_MSGS[0]}</span><span class="sub"></span></div>
-    ${cvTkHTML()}`, 'cv' + (c.full ? ' cv-full' : ''));
+    <div class="cv-cap" id="cvCap" role="status" aria-live="polite"><span class="dot"></span><span class="tx">${p.canvas ? CV_MSGS[0] : CV_FIND[0]}</span><span class="sub"></span></div>
+    ${p.canvas ? cvTkHTML() : cvFindHTML()}`, 'cv' + (c.full ? ' cv-full' : ''));
   const hit = cvCache[id], mm = $('#modal.cv');
-  if (mm && !(hit && hit.data && Date.now() - hit.at < CV_FRESH)) { mm.classList.add('cv-busy'); cvCapStart(id); c.tk = cvTkRun(mm); }
+  if (mm && !(hit && hit.data && Date.now() - hit.at < CV_FRESH)) { mm.classList.add('cv-busy'); cvCapStart(id, !p.canvas); c.tk = cvTkRun(mm); }
   if (hit && hit.data && Date.now() - hit.at < CV_FRESH) {
     /* seen recently: show it straight away, then check for changes in the background */
     const d = hit.data; if (d.rows) d.rows.forEach(r => { r._base = r.value; r._pend = 0; });
@@ -4306,10 +4508,9 @@ function cvHead(d, p, tools) {
     <div class="cv-hc"><span class="k">Project</span><span class="v">${esc(p ? p.name : '')}</span></div>
     <div class="cv-hc"><span class="k">Client</span><span class="v">${esc(p ? p.client : '')}</span></div>
     ${d.code ? `<div class="cv-hc"><span class="k">Project code</span><span class="v code">${esc(d.code)}<button class="cv-copy" data-act="cv-copy" title="Copy the project code"><i class="ti ti-copy"></i></button></span></div>` : ''}${money}
-    <div class="cv-tools2"><div class="row1"><span class="cv-sync" id="cvSync"></span>
+    <div class="cv-tools2"><div class="row1">${d.exists ? `<div class="cv-find cv-find-h"><i class="ti ti-search"></i><input class="inp" id="cvQ" data-inp="cv-q" type="search" placeholder="Search this canvas" aria-label="Search this canvas" value="${esc(S.canvas.q || '')}"></div>` : ''}<span class="cv-sync" id="cvSync"></span>
       <button class="icon-btn" data-act="cv-full" title="Full screen"><i class="ti ${full ? 'ti-arrows-minimize' : 'ti-arrows-maximize'}"></i></button>
       <button class="icon-btn" data-act="cv-drawer" title="Open Project settings (the side panel)"><i class="ti ti-layout-sidebar-right"></i></button>
-      ${d.url ? `<a class="icon-btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" title="Open this canvas in Google Sheets"><i class="ti ti-table"></i></a>` : ''}
       <button class="icon-btn" data-act="closemodal" title="Close"><i class="ti ti-x"></i></button></div></div></div>`;
 }
 function cvDraw(first) {
@@ -4344,27 +4545,34 @@ function cvShelf() {
   const c = S.canvas, p = cvProject(), ro = !canEdit(), pop = c.linkPop;
   const quick = CV_QUICK.concat([['d_slack_canvas', 'Slack', 'ti-brand-slack']]);
   const ext = '<i class="ti ti-arrow-up-right ext"></i>';
+  /* 2.1.0: a quick link that is set can be changed or removed: a small pencil beside it */
+  const edPill = (html, k, label) => ro ? html : `<span class="cv-qw">${html}<button type="button" class="cv-qed" data-act="cv-qadd" data-k="${esc(k)}" data-l="${esc(label)}" data-edit="1" title="Change or remove the ${esc(label)} link" aria-label="Change the ${esc(label)} link"><i class="ti ti-pencil"></i></button></span>`;
   const addPill = (k, label, ic) => ro ? `<span class="cv-q off" title="No link yet"><i class="ti ${ic}"></i>${label}</span>`
     : `<button type="button" class="cv-q add" data-act="cv-qadd" data-k="${esc(CV_QADD[k] || k)}" data-l="${esc(label)}" title="Add the ${esc(label)} link"><i class="ti ti-plus"></i>${label}</button>`;
   box.innerHTML = '<span class="lbl">Quick links</span>' + quick.map(([k, label, ic]) => {
     if (k === 'budget') {
       const br = cvBudgetRow(p), u = cvUrl((cvRow('p_budget_sheet') || {}).value);
       if (br) return `<button class="cv-q on" data-act="cv-budget" title="Open the read only budget"><i class="ti ${ic}"></i>${label}</button>`;
-      if (u) return `<a class="cv-q on" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><i class="ti ${ic}"></i>${label}${ext}</a>`;
+      if (u) return edPill(`<a class="cv-q on" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><i class="ti ${ic}"></i>${label}${ext}</a>`, 'p_budget_sheet', label);
       return cvRow('p_budget_sheet') && !cvRow('p_budget_sheet').na ? addPill(k, label, ic) : `<span class="cv-q off" title="No budget tab was found for this project code"><i class="ti ${ic}"></i>${label}</span>`;
     }
     const r = cvRow(k), u = cvUrl(r && r.value);
-    if (u) return `<a class="cv-q on" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><i class="ti ${ic}"></i>${label}${ext}</a>`;
+    if (u) return edPill(`<a class="cv-q on" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><i class="ti ${ic}"></i>${label}${ext}</a>`, k, label);
     return r && !r.na ? addPill(k, label, ic) : `<span class="cv-q off" title="Not needed on this project"><i class="ti ${ic}"></i>${label}</span>`;
-  }).join('') + `<button class="btn btn-plain btn-sm" style="margin-left:auto" data-act="cv-det"><i class="ti ti-pencil"></i>Edit details</button>` +
-  (pop ? `<div class="cv-pop" role="dialog" aria-label="Add a ${esc(pop.l)} link"><h5>Add a ${esc(pop.l)} link</h5><p>Paste the link. BOARD saves it on this project's canvas, so everyone sees it here.</p>
-    <input class="inp" id="cvLinkIn" placeholder="Paste the ${esc(pop.l)} link" autocomplete="off"><div class="acts"><button class="btn btn-plain btn-sm" data-act="cv-qx">Cancel</button><button class="btn btn-primary btn-sm" data-act="cv-qsave">Save link</button></div></div>` : '');
+  }).join('') +
+  (pop ? `<div class="cv-pop" role="dialog" aria-label="${pop.edit ? 'Change' : 'Add'} the ${esc(pop.l)} link"><h5>${pop.edit ? 'Change' : 'Add'} the ${esc(pop.l)} link</h5><p>${pop.edit ? 'Paste a new link, or remove it.' : 'Paste the link.'} BOARD saves it on this project's canvas, so everyone sees it here.</p>
+    ${pop.k === 'd_slack_canvas' && cvRow('d_slack_channel') ? `<input class="inp" id="cvSlackCh" placeholder="Slack channel name, for example #acme-launch" value="${esc((cvRow('d_slack_channel') || {}).value || '')}" autocomplete="off" style="margin-bottom:6px">` : ''}
+    <input class="inp" id="cvLinkIn" placeholder="Paste the ${esc(pop.l)} link" autocomplete="off" value="${pop.edit ? esc((cvRow(pop.k) || {}).value || '') : ''}"><div class="acts">${pop.edit ? '<button class="btn btn-plain btn-sm" data-act="cv-qdel" style="margin-right:auto;color:var(--color-text-danger)"><i class="ti ti-trash"></i>Remove</button>' : ''}<button class="btn btn-plain btn-sm" data-act="cv-qx">Cancel</button><button class="btn btn-primary btn-sm" data-act="cv-qsave">Save link</button></div></div>` : '');
 }
-ACT['cv-qadd'] = el => { S.canvas.linkPop = { k: el.dataset.k, l: el.dataset.l }; cvShelf(); const i = $('#cvLinkIn'); if (i) i.focus(); };
+ACT['cv-qadd'] = el => { S.canvas.linkPop = { k: el.dataset.k, l: el.dataset.l, edit: !!el.dataset.edit }; cvShelf(); const i = $('#cvLinkIn'); if (i) { i.focus(); i.select(); } };
+ACT['cv-qdel'] = () => { const pop = S.canvas.linkPop; if (!pop) return; S.canvas.linkPop = null; cvSave(pop.k, { value: '' }); cvRowRefresh(pop.k); cvShelf(); };
 ACT['cv-qx'] = () => { S.canvas.linkPop = null; cvShelf(); };
 ACT['cv-qsave'] = () => {
   const pop = S.canvas.linkPop, i = $('#cvLinkIn'); if (!pop || !i) return;
   const v = i.value.trim();
+  const ch = $('#cvSlackCh'), chr = cvRow('d_slack_channel');
+  if (ch && chr && ch.value.trim() !== String(chr.value || '').trim()) { cvSave('d_slack_channel', { value: ch.value.trim() }); }
+  if (!v && pop.edit) return ACT['cv-qdel']();
   if (!/^https?:\/\/\S+$/i.test(v)) { toast('Paste a full link that starts with https://', 'err'); i.focus(); return; }
   S.canvas.linkPop = null; cvSave(pop.k, { value: v }); cvRowRefresh(pop.k); cvShelf();
 };
@@ -4384,24 +4592,23 @@ ACT['cv-budget'] = () => {
 ACT.cvback = () => { const id = S.canvasBack; S.canvasBack = null; if (id) openCanvas(id); else closeModal(); };
 /* 1.7.2: the leads strip. Each lead is read from the canvas details block, which copies the project line. Two of the details are typed here. */
 const CV_LEAD = { client: 'd_account_lead', creative: 'd_creative_lead', production: 'd_producer', post: 'd_editor' };
-function cvDetails() {
-  const box = $('#cvDet'); if (!box) return;
-  const c = S.canvas, ro = !canEdit(), g = k => (cvRow(k) || {}).value || '', active = c.q ? '' : c.rail;
-  const cards = CV_SECS.map(([k, label, role]) => {
-    const v = g(CV_LEAD[k]), first = String(v).split(',')[0].trim(), ini = first.split(/\s+/).filter(Boolean).map(w => w.charAt(0)).join('').slice(0, 2).toUpperCase();
-    return `<button type="button" class="cv-lead cv-sec-${k} ${active === k ? 'on' : ''}" data-act="cv-rail" data-s="${k}" title="${esc(role)}: ${esc(v || 'not set')}"><span class="ini ${v ? '' : 'none'}">${v ? esc(ini) : '?'}</span><span class="tx"><b>${esc(label)}</b><span class="${v ? '' : 'none'}">${v ? esc(v) : 'Not set'}</span></span></button>`;
-  }).join('');
-  const edit = c.detOpen ? `<div class="cv-leadedit">${['d_slack_channel'].map(k => { const r = cvRow(k); return r ? `<div class="field"><span class="lbl">${esc(r.label)}</span><input class="inp" data-chg="cv-val" data-k="${k}" value="${esc(r.value)}" ${ro ? 'disabled' : ''}></div>` : ''; }).join('')}
-    <span class="muted" style="font-size:11.5px;grid-column:1/-1">The other leads, the budget and the profit margin come from the project line. Change them in Project settings.</span></div>` : '';
-  box.innerHTML = `<div class="cv-leads">${cards}${edit}</div>`;
-}
+/* 2.1.0: the four section cards along the top are gone (they repeated the list on the left). Each lead now shows, with their headshot, in that list. The Slack channel is edited from the Slack quick link. */
+function cvDetails() { const box = $('#cvDet'); if (box) box.innerHTML = ''; }
+const cvLeadPeople = k => String((cvRow(CV_LEAD[k]) || {}).value || '').split(',').map(x => x.trim()).filter(Boolean).map(n => ({ n, p: S.people.find(x => norm(x.name) === norm(n)) || personByFirst(firstName(n)) }));
 ACT['cv-det'] = () => { S.canvas.detOpen = !S.canvas.detOpen; cvDetails(); };
 function cvRail() {
   const box = $('#cvRail'); if (!box) return; const c = S.canvas;
-  box.innerHTML = `<div class="cv-find"><i class="ti ti-search"></i><input class="inp" id="cvQ" data-inp="cv-q" placeholder="Search this canvas" value="${esc(c.q)}"></div>` +
-    CV_SECS.map(([k, label]) => { const [f, t] = cvCount(k); return `<button class="cv-rb cv-sec-${k} ${!c.q && c.rail === k ? 'on' : ''} ${t && f === t ? 'done' : ''}" data-act="cv-rail" data-s="${k}"><span class="sq"></span><span>${label}</span><span class="n">${f}/${t}</span></button>`; }).join('');
+  box.innerHTML = CV_SECS.map(([k, label, role]) => {
+      const [f, t] = cvCount(k), lp = cvLeadPeople(k), who = lp.map(x => x.p ? x.p.name : x.n).join(', ');
+      const face = lp.length ? lp.slice(0, 2).map(x => x.p ? av(x.p.id, 'av-sm') : `<span class="av av-sm av-empty" title="${esc(x.n)}">${esc(x.n.split(/\s+/).map(w => w.charAt(0)).join('').slice(0, 2).toUpperCase())}</span>`).join('') : `<span class="av av-sm av-empty" title="No ${esc(role)} yet">?</span>`;
+      return `<button class="cv-rb cv-sec-${k} ${!c.q && c.rail === k ? 'on' : ''} ${t && f === t ? 'done' : ''}" data-act="cv-rail" data-s="${k}" title="${esc(role)}: ${esc(who || 'not set')}"><span class="cv-rbf">${face}</span><span class="cv-rbt"><span class="cv-rbl">${label}</span><span class="cv-rbw${who ? '' : ' none'}">${esc(who || role + ' not set')}</span></span><span class="n">${f}/${t}</span></button>`;
+    }).join('');
 }
-ACT['cv-rail'] = el => { S.canvas.rail = el.dataset.s; S.canvas.q = ''; S.canvas.adding = null; cvRail(); cvPane(); cvDetails(); const p = $('#cvPane'); if (p) p.scrollTop = 0; };
+/* 2.1.1: switching section only swaps the right-hand pane. The left list is not rebuilt (that re-drew every headshot and could replay the entrance animation). */
+ACT['cv-rail'] = el => { S.canvas.rail = el.dataset.s; S.canvas.q = ''; { const qi = $('#cvQ'); if (qi) qi.value = ''; } S.canvas.adding = null;
+  $$('#cvRail .cv-rb').forEach(b => b.classList.toggle('on', b.dataset.s === S.canvas.rail)); cvPane(); const p = $('#cvPane'); if (p) p.scrollTop = 0; };
+/* 2.1.0: Cmd+F (Ctrl+F) inside a canvas jumps to its search box */
+document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === 'f' || e.key === 'F')) { const qi = $('#modal.cv #cvQ'); if (qi) { e.preventDefault(); qi.focus(); qi.select(); } } });
 INP['cv-q'] = el => { S.canvas.q = el.value; cvPane(); const b = $$('.cv-rb, .cv-lead'); b.forEach(x => x.classList.toggle('on', !S.canvas.q && x.dataset.s === S.canvas.rail)); };
 /* 1.7.4: text boxes hold light formatting as plain text: **bold** and *italic*. The sheet keeps the markers, the page shows the formatting. */
 const cvRich = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -4425,7 +4632,7 @@ const cvAlso = (r, sec) => { const a = String(r.also || '').split(',').map(x => 
 const cvSecName = k => (CV_SECS.find(x => x[0] === k) || [])[1] || k;
 const cvNoteEd = (key, i, text, ro) => `<div class="cv-rt cv-rt-note${ro ? ' ro' : ''}" contenteditable="${ro ? 'false' : 'true'}" role="textbox" aria-multiline="true" aria-label="Note" data-ph="Write a note" data-rt="note" data-k="${esc(key)}" data-i="${i}">${cvRich(text)}</div>`;
 function cvRowHTML(r, ro) {
-  const c = S.canvas, k = esc(r.key), mir = !c.q && c.rail && r.section !== c.rail ? cvAlso(r, c.rail) : '', rro = ro || mir === 'ro', d = rro ? 'disabled' : '', u = cvUrl(r.value), empty = String(r.value || '').trim() === '';
+  const c = S.canvas, k = esc(r.key), mir = !c.q && c.rail && r.section !== c.rail ? cvAlso(r, c.rail) : '', rro = ro || mir === 'ro' || !!r._tmp, d = rro ? 'disabled' : '', u = cvUrl(r.value), empty = String(r.value || '').trim() === '';
   const notes = r.notes || [], composing = !!c.noteNew[r.key];
   let ctl;
   switch (r.kind) {
@@ -4442,8 +4649,11 @@ function cvRowHTML(r, ro) {
       ctl = `<div class="cv-contact"><label><span class="cv-mini">Name and job title</span><input class="inp" data-chg="cv-val" data-k="${k}" value="${esc(r.value)}" placeholder="Missing" ${d}></label><label><span class="cv-mini">Role in the project</span><input class="inp" data-chg="cv-status" data-k="${k}" value="${esc(r.status)}" placeholder="Missing" maxlength="200" ${d}></label></div>`; break;
     case 'link':
       ctl = `<div class="cv-link"><input class="inp" data-chg="cv-val" data-k="${k}" value="${esc(r.value)}" placeholder="Missing" ${d}>${u ? `<a class="icon-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Open the link"><i class="ti ti-external-link"></i></a>` : ''}</div>`; break;
-    default:
-      ctl = `<div class="cv-rt${rro ? ' ro' : ''}" contenteditable="${rro ? 'false' : 'true'}" role="textbox" aria-multiline="true" aria-label="${esc(r.label)}" data-ph="Missing" data-rt="val" data-k="${k}">${cvRich(r.value)}</div>`;
+    default: {
+      /* 2.1.0: a text line holding a web link gets the same open button as a link line */
+      const rt = `<div class="cv-rt${rro ? ' ro' : ''}" contenteditable="${rro ? 'false' : 'true'}" role="textbox" aria-multiline="true" aria-label="${esc(r.label)}" data-ph="Missing" data-rt="val" data-k="${k}">${cvRich(r.value)}</div>`;
+      ctl = u ? `<div class="cv-link cv-link-rt">${rt}<a class="icon-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Open the link"><i class="ti ti-external-link"></i></a></div>` : rt;
+    }
   }
   const tags = (r.internal ? `<span class="cv-tag cv-int" title="Internal only. This is never shared with a freelancer."><i class="ti ti-lock"></i>Internal</span>` : '') + (r.added ? '<span class="cv-tag cv-add">Added</span>' : '');
   const tip = r.by ? `Last edited by ${(S.people.find(x => x.id === r.by) || {}).name || r.by}${r.at ? ', ' + r.at : ''}` : '';
@@ -4466,7 +4676,7 @@ function cvNaHTML(rows, ro) {
 function cvAddForm(sec, grp) {
   const a = S.canvas.adding; if (!a || a.section !== sec || (a.group || '') !== (grp || '')) return '';
   const crew = grp === 'Crew';
-  return `<div class="cv-addform"><input class="inp" id="cvAddIn" placeholder="${crew ? 'Role, for example Drone operator' : 'Name of the new row'}" maxlength="80">${crew ? '' : `<select class="sel" id="cvAddKind"><option value="text">Text</option><option value="link">Link</option><option value="yn">Yes or no</option></select>`}<button class="btn btn-primary btn-sm" data-act="cv-add">Add row</button><button class="btn btn-plain btn-sm" data-act="cv-addx">Cancel</button></div>`;
+  return `<div class="cv-addform"><input class="inp" id="cvAddIn" placeholder="${crew ? 'Role, for example Drone operator' : 'Name of the new row'}" maxlength="80">${crew ? '' : `<select class="sel" id="cvAddKind"><option value="text">Text</option><option value="link">Link</option><option value="yn">Yes or no</option></select>`}${!crew && a.pick ? (() => { const gs = uniq(cvRows().filter(r => r.section === sec && r.group && r.group !== 'Crew' && r.group !== 'Contacts').map(r => r.group)); return gs.length > 1 ? `<select class="sel" id="cvAddGrp" title="Category" data-chg="cv-addgrp">${gs.map(g => `<option ${g === grp ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select>` : ''; })() : ''}<button class="btn btn-primary btn-sm" data-act="cv-add">Add row</button><button class="btn btn-plain btn-sm" data-act="cv-addx">Cancel</button></div>`;
 }
 function cvPane() {
   const box = $('#cvPane'); if (!box) return;
@@ -4483,23 +4693,27 @@ function cvPane() {
   const mirrors = cvRows().filter(r => r.section !== k && CV_SECS.some(x => x[0] === r.section) && !r.na && cvAlso(r, k));
   const [f, t] = cvCount(k);
   let body = '';
-  /* lines that live in another tab but are shown here too (deliverables, usage, attendance cap) */
-  if (mirrors.length) body += `<div class="cv-grp"><span class="lbl">Shared from other tabs</span></div>` + mirrors.map(r => cvRowHTML(r, ro)).join('');
-  if (rows.some(r => r.group)) {
-    const extra = uniq(rows.map(r => r.group).filter(Boolean));
-    const order = k === 'production' ? CV_GROUPS.concat(extra.filter(g => !CV_GROUPS.includes(g))) : extra;
+  /* 2.1.0: lines that live in another section (deliverables, usage, attendance cap) sit in the right category here, with the small "shared with" line underneath. No "Shared from other tabs" heading. */
+  const mg = CV_MIRROR_GROUP[k] || {};
+  const grpOf = r => r.section === k ? (r.group || '') : (mg[r.key] || '');
+  const all = rows.concat(mirrors.filter(r => !rows.includes(r)));
+  const groups = uniq(rows.map(r => r.group).filter(Boolean));
+  if (groups.length) {
+    const order = k === 'production' ? CV_GROUPS.concat(groups.filter(g => !CV_GROUPS.includes(g))) : groups;
     order.forEach(g => {
-      const gr = rows.filter(r => r.group === g);
+      const gr = all.filter(r => r.section !== k && grpOf(r) === g).concat(rows.filter(r => r.group === g));
       if (!gr.length && g !== 'Crew') return;
       const btn = ro ? '' : g === 'Crew' ? `<button class="btn btn-ghost btn-sm" data-act="cv-addopen" data-s="production" data-g="Crew"><i class="ti ti-plus"></i>Add crew role</button>`
-        : g === 'Contacts' ? `<button class="btn btn-ghost btn-sm" data-act="cv-addcontact"><i class="ti ti-plus"></i>Add contact</button>` : '';
+        : g === 'Contacts' ? `<button class="btn btn-ghost btn-sm" data-act="cv-addcontact"><i class="ti ti-plus"></i>Add contact</button>`
+        : `<button class="btn btn-plain btn-sm cv-grpadd" data-act="cv-addopen" data-s="${k}" data-g="${esc(g)}" title="Add a row to ${esc(g)}"><i class="ti ti-plus"></i>Add row</button>`;
       body += `<div class="cv-grp"><span class="lbl">${esc(g)}</span>${btn}</div>` + gr.map(r => cvRowHTML(r, ro)).join('') + cvAddForm(k, g);
     });
-    const loose = rows.filter(r => !r.group);
-    if (loose.length) body += `<div class="cv-grp"><span class="lbl">Other</span></div>` + loose.map(r => cvRowHTML(r, ro)).join('') + cvAddForm(k, '');
-  } else body += rows.map(r => cvRowHTML(r, ro)).join('') + cvAddForm(k, '');
+    /* a mirrored line with no category here, and any line without a category, go at the end */
+    const loose = all.filter(r => !grpOf(r) || (r.section !== k && !order.includes(grpOf(r))));
+    if (loose.length || (S.canvas.adding && S.canvas.adding.section === k && !S.canvas.adding.group)) body += `<div class="cv-grp"><span class="lbl">Other</span></div>` + loose.map(r => cvRowHTML(r, ro)).join('') + cvAddForm(k, '');
+  } else body += all.map(r => cvRowHTML(r, ro)).join('') + cvAddForm(k, '');
   box.className = 'cv-pane cv-sec-' + k;
-  box.innerHTML = `<div class="cv-ph2"><h4>${esc(sec[1])}</h4><span class="cnt">${f} of ${t}</span><span class="bar"><i style="width:${t ? Math.round(f / t * 100) : 0}%"></i></span>${ro ? '' : `<button class="btn btn-plain btn-sm" data-act="cv-addopen" data-s="${k}" data-g=""><i class="ti ti-plus"></i>Add row</button>`}</div>${body}${cvNaHTML(na, ro)}`;
+  box.innerHTML = `<div class="cv-ph2"><h4>${esc(sec[1])}</h4><span class="cnt">${f} of ${t}</span><span class="bar"><i style="width:${t ? Math.round(f / t * 100) : 0}%"></i></span>${ro ? '' : `<button class="btn btn-plain btn-sm" data-act="cv-addopen" data-s="${k}" data-g="" data-top="1"><i class="ti ti-plus"></i>Add row</button>`}</div>${body}${cvNaHTML(na, ro)}`;
   const ai = $('#cvAddIn'); if (ai) ai.focus();
 }
 function cvGrow(el) { el.style.height = 'auto'; el.style.height = Math.max(36, el.scrollHeight + 2) + 'px'; }
@@ -4599,17 +4813,39 @@ ACT['cv-na'] = async el => {
   r.na = on; cvPane(); cvRail();
   write('canvas_na', { id: S.canvas.id, key: k, na: on }).catch(() => { r.na = !on; cvPane(); cvRail(); });
 };
-ACT['cv-addopen'] = el => { S.canvas.adding = { section: el.dataset.s, group: el.dataset.g || '' }; cvPane(); };
+ACT['cv-addopen'] = el => {
+  /* 2.1.0: the Add row at the top did nothing in a section with categories (its form only appeared under uncategorised lines). It now opens in the first category, where the category can be changed. */
+  const s = el.dataset.s; let g = el.dataset.g || '';
+  if (el.dataset.top) { const gs = uniq(cvRows().filter(r => r.section === s && r.group && r.group !== 'Crew' && r.group !== 'Contacts').map(r => r.group)); g = gs[0] || ''; }
+  S.canvas.adding = { section: s, group: g, pick: !!el.dataset.top }; cvPane();
+  const f = $('.cv-addform'); if (f) f.scrollIntoView({ block: 'center' });
+};
 ACT['cv-addx'] = () => { S.canvas.adding = null; cvPane(); };
+/* 2.1.0: changing the category in the Add row form moves the form there, keeping what was typed */
+INP['cv-addgrp'] = el => { const a = S.canvas.adding; if (!a) return; const typed = ($('#cvAddIn') || {}).value || '', kind = ($('#cvAddKind') || {}).value; a.group = el.value; cvPane(); const i = $('#cvAddIn'); if (i) { i.value = typed; i.focus(); } const kk = $('#cvAddKind'); if (kk && kind) kk.value = kind; };
+/* 2.1.0: a new row shows straight away and saves in the background. It can be filled in once the sheet has it (a second or two). */
+let cvTmpN = 0;
 ACT['cv-add'] = async () => {
   const a = S.canvas.adding, inp = $('#cvAddIn'); if (!a || !inp) return;
   const label = inp.value.trim(); if (!label) { inp.focus(); return; }
   const kind = a.group === 'Crew' ? 'crew' : ($('#cvAddKind') || {}).value || 'text';
+  const id = S.canvas.id, rows = S.canvas.data.rows;   /* rows: where the stand-in goes */
+  const tmp = { key: 'x_tmp' + (++cvTmpN), section: a.section, group: a.group, kind, label, value: '', status: '', notes: [], added: true, _tmp: true, _base: '', _pend: 1 };
+  rows.push(tmp); S.canvas.adding = null; cvPane(); cvRail();
+  const el0 = $(`.cv-row[data-row="${tmp.key}"]`); if (el0) el0.scrollIntoView({ block: 'center' });
+  cvStatus('Saving');
   try {
-    const res = await write('canvas_add', { id: S.canvas.id, section: a.section, group: a.group, kind, label });
-    const r = res.row; r._base = ''; r._pend = 0; r.notes = r.notes || []; S.canvas.data.rows.push(r); S.canvas.adding = null; cvPane(); cvRail();
-    const el = $(`.cv-row[data-row="${r.key}"]`); if (el) { el.scrollIntoView({ block: 'center' }); const i = $('input,textarea', el); if (i) i.focus(); }
-  } catch (e) {}
+    const res = await write('canvas_add', { id, section: a.section, group: a.group, kind, label });
+    if (S.canvas.id !== id) return;
+    const r = res.row; r._base = ''; r._pend = 0; r.notes = r.notes || [];
+    const cur = S.canvas.data.rows, i = cur.indexOf(tmp);   /* the canvas may have been refreshed while this saved */
+    if (i >= 0) cur.splice(i, 1, r); else if (!cur.some(x => x.key === r.key)) cur.push(r);
+    cvPane(); cvRail(); cvStatus('Saved');
+    const el = $(`.cv-row[data-row="${r.key}"]`); if (el) { const f = $('input,textarea,[contenteditable="true"]', el); if (f) f.focus(); }
+  } catch (e) {
+    const cur = (S.canvas.data || {}).rows || rows, i = cur.indexOf(tmp); if (i >= 0) cur.splice(i, 1);
+    if (S.canvas.id === id) { cvPane(); cvRail(); } cvStatus('Not saved', true);
+  }
 };
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'cvAddIn') { e.preventDefault(); ACT['cv-add'](); } else if (e.key === 'Escape' && e.target && e.target.id === 'cvAddIn') { e.stopPropagation(); ACT['cv-addx'](); } }, true);
 /* 1.7.4: building a canvas plays each part of the build in turn. It is driven by script, not only by CSS, so it still shows when the device has reduced motion switched on. */
@@ -4651,7 +4887,7 @@ ACT['cv-create'] = async el => {
   try {
     await write('canvas_create', { id: S.canvas.id }); const p = cvProject(); if (p) p.canvas = '1';
     if (anim) await anim.finish();
-    await cvLoad(false); const r = $('#cvRoot'); if (r) r.classList.add('cv-new-in'); bgRefresh(); toast('Canvas created');
+    await cvLoad(false); const r = $('#cvRoot'); if (r) { r.classList.add('cv-new-in'); setTimeout(() => r.classList.toggle('cv-new-in', false), 1500); } bgRefresh(); toast('Canvas created');
   } catch (e) { if (anim) anim.stop(); if (box && box.isConnected) box.innerHTML = keep; else { el.disabled = false; el.innerHTML = '<i class="ti ti-plus"></i>Create canvas'; } }
 };
 /* 1.7.2: the side panel is called Project settings so it is not mixed up with the Project canvas */
@@ -4844,7 +5080,7 @@ BODY.codes = codesBody;
    A quick way to jump straight to any live project's canvas, searchable by name, client or code. */
 S.cvl = { q: '' };
 const CANVAS_COLS = [
-  { k: 'name', l: 'Project', w: 300, min: 140, sticky: 1 }, { k: 'client', l: 'Client', w: 180 }, { k: 'code', l: 'Code', w: 120 }, { k: 'canvas', l: 'Canvas', w: 160 }
+  { k: 'name', l: 'Project', w: 300, min: 140, sticky: 1 }, { k: 'client', l: 'Client', w: 180 }, { k: 'code', l: 'Code', w: 120 }, { k: 'stage', l: 'Stage', w: 180 }
 ];
 function viewCanvases() {
   return `<div class="toolbar"><div style="font-size:14px;font-weight:800"><i class="ti ti-layout-grid"></i> Canvas archive</div>
@@ -4855,16 +5091,17 @@ function viewCanvases() {
 BODY.canvases = canvasesBody;
 function canvasesBody() {
   const q = norm(S.cvl.q);
-  const list = S.projects.filter(p => !q || norm(p.name + ' ' + p.client + ' ' + (p.code || '')).includes(q)).sort((a, b) => a.name.localeCompare(b.name));
-  const cnt = $('#cvlCount'); if (cnt) cnt.textContent = `${list.length} project${list.length === 1 ? '' : 's'}`;
-  if (!list.length) return `<div class="empty"><i class="ti ti-layout-grid"></i>No projects match that search.</div>`;
+  /* 2.1.0: only projects that have a canvas. One not started yet is opened from its project line. */
+  const list = S.projects.filter(p => p.canvas && (!q || norm(p.name + ' ' + p.client + ' ' + (p.code || '')).includes(q))).sort((a, b) => a.name.localeCompare(b.name));
+  const cnt = $('#cvlCount'); if (cnt) cnt.textContent = `${list.length} canvas${list.length === 1 ? '' : 'es'}`;
+  if (!list.length) return `<div class="empty"><i class="ti ti-layout-grid"></i>${q ? 'No canvases match that search.' : 'No project has a canvas yet.'}</div>`;
   const groups = [{ key: 'all', title: 'All canvases', colour: '#5F6672', items: list }];
   return `<div class="note-bar">${list.length} project canvas${list.length === 1 ? '' : 'es'}, A to Z</div>` +
     tableHTML('cvl', withFirst(CANVAS_COLS), groups, (p, g, cols) => `<tr class="prow rowlink" data-act="open" data-canvas="1" data-id="${p.id}">${cols.map(c => td(c, g, ({
     name: `<span class="cell-txt nm-txt" data-act="open" data-canvas="1" data-id="${p.id}" style="cursor:pointer">${esc(p.name)}</span>`,
     client: `<span class="cell-txt">${esc(p.client)}</span>`,
     code: `<span class="cell-txt">${esc(p.code || '')}</span>`,
-    canvas: p.canvas ? '<span class="cell-txt">Has a canvas</span>' : '<span class="muted">Not started yet</span>'
+    stage: `<span class="cell-txt">${esc(p.stage || '')}</span>`
   })[c.k])).join('')}</tr>`) + `<div class="page-end"></div>`;
 }
 INP['cvl-q'] = el => { S.cvl.q = el.value; rerenderBody(); };
@@ -5394,12 +5631,12 @@ async function requestCloseDrawer() {
 ACT.feedback = () => {
   closePop();
   const m = openModal(`<h3>Send feedback</h3>
-    <div class="muted">BOARD is new, so your feedback shapes what it becomes. Tell Oli what is confusing, broken, annoying or missing. It is emailed to Oli straight away, along with which page you were on and the build number.</div>
+    <div class="muted">BOARD is all of ours to build. Suggest a feature, we'll make it. Find a bug or something annoying – we'll fix it. All of the messages go directly to Oli.</div>
     <div class="field"><span class="lbl">Message</span><textarea class="txt" id="fbMsg" maxlength="5000" placeholder="What happened, or what would help?"></textarea></div>
     <div class="actions"><button class="btn btn-plain" data-act="closemodal">Cancel</button><button class="btn btn-primary" id="fbGo">Send</button></div>`);
   $('#fbGo', m).onclick = async () => {
     const message = $('#fbMsg', m).value.trim(); if (!message) { $('#fbMsg', m).focus(); return; }
-    const w = workStart(m, { text: 'Sending your feedback', sub: 'It goes straight to Oli.', icon: 'ti-send' });
+    const w = workStart(m, { text: 'Sending your feedback', sub: ' ', icon: 'ti-send' });
     try {
       await api('feedback', { message, kind: 'Feedback', view: S.view, client_version: APP_VERSION, ua: navigator.userAgent });
       await w.done('Thanks, feedback sent'); closeModal(true); toast('Thanks, feedback sent');
@@ -5429,7 +5666,7 @@ const ACCESS = ['viewer', 'editor', 'admin', 'superadmin'];
 const ACCESS_HELP = 'No login: freelancers. They stay on BOARD as people, so they can be on projects and in Edit capacity, but they cannot sign in. Editor: edits projects. Admin: also Settings, people and departments, and deleting whole projects. Super admin: everything an admin can do, plus managing other admins and super admins.';
 /* 1.2.2: three sections, Internal, Freelance (anyone in the Freelance department) and Alumni (no longer active), each A to Z */
 const isFreelance = p => /freelanc/i.test((deptById(p.department) || {}).name || '');
-const ppHead = h => `<tr class="pp-head"><td colspan="8"><span class="lbl">${esc(h.head)}</span><span class="pp-count">${h.n}</span><span class="muted" style="margin-left:10px;font-size:12px">${esc(h.sub)}</span></td></tr>`;
+const ppHead = h => `<tr class="pp-head"><td colspan="9"><span class="lbl">${esc(h.head)}</span><span class="pp-count">${h.n}</span><span class="muted" style="margin-left:10px;font-size:12px">${esc(h.sub)}</span></td></tr>`;
 function ppSplit() {
   const live = S.people.filter(p => p.active !== false), out = [];
   [['Internal', 'The Sunday Treat team.', live.filter(p => !isFreelance(p))],
@@ -5442,11 +5679,12 @@ function setPeople() {
   const superMe = S.me.rank >= 3;
   return `<div class="row wrap" style="margin-bottom:12px"><div class="muted sp" style="min-width:240px">Add the team and freelancers, set their department (this sets the circle colour and decides who shows in Edit capacity) and what they can do. Deactivate instead of deleting so history keeps their initials.${superMe ? '' : ' Admins and super admins can only be changed by a super admin.'}</div><button class="btn btn-primary" data-act="ppadd"><i class="ti ti-plus"></i>Add person</button></div>
   <div class="muted" style="font-size:12px;margin-bottom:12px;max-width:820px">${ACCESS_HELP}</div>
-  <div class="tbl-wrap"><table class="sub-tbl" style="min-width:860px"><thead><tr><th></th><th>Name</th><th>Initials</th><th>Department</th><th>Access</th><th>Passcode</th><th>Active</th><th></th></tr></thead><tbody>
+  <div class="tbl-wrap"><table class="sub-tbl" style="min-width:1080px"><thead><tr><th></th><th>Name</th><th>Initials</th><th>Work email</th><th>Department</th><th>Access</th><th>Passcode</th><th>Active</th><th></th></tr></thead><tbody>
   ${ppSplit().map(p => { if (p.head) return ppHead(p); const locked = p.rank >= 2 && p.id !== S.me.id && !superMe; const self = p.id === S.me.id; const d = locked ? 'disabled' : '';
     return `<tr data-pid="${esc(p.id)}"><td>${av(p.id, 'av-lg')}</td>
       <td><input class="inp" style="min-width:160px" value="${esc(p.name)}" data-chg="pp" data-id="${p.id}" data-k="name" ${d}></td>
       <td><input class="inp" style="width:64px;text-transform:uppercase" maxlength="3" value="${esc(p.initials)}" data-chg="pp" data-id="${p.id}" data-k="initials" ${d}></td>
+      <td>${p.access === 'viewer' ? '<span class="muted" style="font-size:12px">No login</span>' : `<input class="inp" type="email" style="min-width:210px" value="${esc(p.email || '')}" placeholder="name@sundaytreat.com" data-chg="pp" data-id="${p.id}" data-k="email" autocomplete="off" spellcheck="false" ${d}><div class="pp-g">${p.google_at ? `<i class="ti ti-brand-google"></i>Signed in with Google ${esc(fdate(p.google_at))}` : (p.email ? 'Not signed in with Google yet' : '<b>No email, so no Google sign-in</b>')}</div>`}</td>
       <td><select class="sel" data-chg="pp" data-id="${p.id}" data-k="department" ${d}>${S.depts.map(x => `<option value="${x.id}"${x.id === p.department ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></td>
       <td><select class="sel" data-chg="pp" data-id="${p.id}" data-k="access" ${d || (self && !superMe ? 'disabled' : '')}>${ACCESS.filter(a => a !== 'superadmin' || superMe || p.access === 'superadmin').map(a => `<option value="${a}"${a === p.access ? ' selected' : ''}>${accessLabel(a)}</option>`).join('')}</select></td>
       <td>${p.access === 'viewer' ? '<span class="muted" style="font-size:12px">No login</span>' : `<button class="btn btn-ghost btn-sm" data-act="ppass" data-id="${p.id}" ${d}>${p.has_passcode ? 'Change' : 'Set'}</button> <span class="muted" style="font-size:11px">${p.has_passcode ? 'set' : 'none'}</span>`}</td>
@@ -5456,9 +5694,9 @@ function setPeople() {
 }
 INP.pp = el => {
   const id = el.dataset.id, k = el.dataset.k, p = personById(id); if (!p) return;
-  let v = el.type === 'checkbox' ? el.checked : el.value; if (k === 'initials') v = v.toUpperCase();
+  let v = el.type === 'checkbox' ? el.checked : el.value; if (k === 'initials') v = v.toUpperCase(); if (k === 'email') v = v.trim().toLowerCase();
   p[k] = v;
-  write('person_save', { person: { id, [k]: v } }).then(r => { S.people = cleanList(r.people, 'person'); if (['department', 'initials', 'active', 'access'].includes(k)) rerenderBody(); }).catch(() => {});
+  write('person_save', { person: { id, [k]: v } }).then(r => { S.people = cleanList(r.people, 'person'); if (['department', 'initials', 'active', 'access', 'email'].includes(k)) rerenderBody(); }).catch(() => { if (k === 'email') { S.people = S.people.slice(); rerenderBody(); } });
   if (['department', 'initials'].includes(k)) rerenderBody();
 };
 ACT.ppass = el => {
@@ -5487,9 +5725,10 @@ ACT.ppadd = () => {
     <div class="field"><span class="lbl">Department</span><select class="sel" id="paDept">${S.depts.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div></div>
     ${fl ? `<div class="muted" style="font-size:12px">Choose <b>${esc(fl.name)}</b> for freelancers, with No login access. They show up in Edit capacity alongside Post, but they cannot sign in to BOARD.</div>` : ''}
     <div class="field"><span class="lbl">Access</span><select class="sel" id="paAcc">${ACCESS.filter(a => a !== 'superadmin' || superMe).map(a => `<option value="${a}"${a === 'editor' ? ' selected' : ''}>${accessLabel(a)}</option>`).join('')}</select></div>
+    <div class="field" id="paMailF"><span class="lbl">Work email (for Sign in with Google)</span><input class="inp" id="paMail" type="email" placeholder="name@sundaytreat.com" autocomplete="off" spellcheck="false"></div>
     <div class="field" id="paPassF"><span class="lbl">Passcode (12+ characters). Without one they cannot sign in yet</span><div class="pass-row"><input class="inp" id="paPass" autocomplete="off" spellcheck="false"><button class="btn btn-ghost btn-sm" id="paGen" type="button"><i class="ti ti-dice-5"></i>Generate</button><button class="btn btn-ghost btn-sm" id="paCopy" type="button" title="Copy the passcode"><i class="ti ti-copy"></i>Copy</button></div></div>
     <div class="actions"><button class="btn btn-plain" data-act="closemodal">Cancel</button><button class="btn btn-primary" id="paGo">Add</button></div>`);
-  const paSync = () => { $('#paPassF', m).style.display = $('#paAcc', m).value === 'viewer' ? 'none' : ''; };
+  const paSync = () => { $('#paPassF', m).style.display = $('#paMailF', m).style.display = $('#paAcc', m).value === 'viewer' ? 'none' : ''; };
   $('#paAcc', m).onchange = paSync;
   $('#paDept', m).onchange = () => { const dd = deptById($('#paDept', m).value); if (dd && /freelanc/i.test(dd.name)) { $('#paAcc', m).value = 'viewer'; paSync(); } };
   $('#paGen', m).onclick = () => passSpin($('#paPass', m));
@@ -5498,6 +5737,7 @@ ACT.ppadd = () => {
     if (S._addingPerson || $('#paPass', m)._spin) return;
     const name = $('#paName', m).value.trim(); if (!name) { $('#paName', m).focus(); return; }
     const person = { name, initials: $('#paIni', m).value, department: $('#paDept', m).value, access: $('#paAcc', m).value };
+    if (person.access !== 'viewer' && $('#paMail', m).value.trim()) person.email = $('#paMail', m).value.trim().toLowerCase();
     if (person.access !== 'viewer' && $('#paPass', m).value) { if ($('#paPass', m).value.length < 12) { toast('Passcodes need at least 12 characters', 'err'); return; } person.passcode = $('#paPass', m).value; }
     /* 1.1.0: lock the button, show who is being added, then highlight the new row */
     S._addingPerson = true; modalLock = true;
@@ -6420,21 +6660,27 @@ try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', 
    With Reduce effects on, the plain "Loading" screen is used instead. */
 const tkSleep = ms => new Promise(r => setTimeout(r, ms));
 const LD_STEPS = ['Signed in', 'Fetching your projects', 'Meeting the team', 'Getting everything ready'];
-const ldHTML = () => `<div class="skeleton ld">${brandRow()}<div class="ld-ring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" cx="32" cy="32" r="28" pathLength="100"/></svg></div><ul class="ld-steps" aria-live="polite">${LD_STEPS.map(l => `<li data-st="wait"><span class="ldc"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.4 3.4L15 7"/></svg></span>${l}</li>`).join('')}</ul></div>`;
+const ldHTML = () => `<div class="skeleton ld">${brandRow()}<div class="ld-ring" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="ldPk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC2EA"/><stop offset=".45" stop-color="#FF50BE"/><stop offset="1" stop-color="#C4208F"/></linearGradient></defs><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" cx="32" cy="32" r="28" pathLength="100"/></svg></div><ul class="ld-steps" aria-live="polite">${LD_STEPS.map(l => `<li data-st="wait"><span class="ldc"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.4 3.4L15 7"/></svg></span>${l}</li>`).join('')}</ul></div>`;
 function ldRun() {
   const root = $('#app .ld'); if (!root) return { async finish() {}, stop() {} };
   const items = $$('.ld-steps li', root), ring = $('.ld-ring .fg', root), t0 = Date.now();
   const mark = (i, st) => { const it = items[i]; if (!it || it.dataset.st === st) return; it.dataset.st = st; if (ring) ring.style.strokeDashoffset = String(100 - Math.round(items.filter(x => x.dataset.st === 'done').length / items.length * 100)); };
   let n = 0; mark(0, 'done'); n = 1; mark(1, 'busy');
-  const timer = setInterval(() => { if (!root.isConnected) { clearInterval(timer); return; } if (n >= items.length - 1) return; mark(n, 'done'); n++; mark(n, 'busy'); }, 520);
+  /* 2.1.0: paced so it no longer races through and then sits on the last step. The middle steps take a little longer, and the ring keeps creeping forward while BOARD waits for its data. */
+  const PACE = [1500, 1900];
+  let k = 0, tm = 0, creep = 0;
+  const step = () => { if (!root.isConnected) return; if (n >= items.length - 1) return; mark(n, 'done'); n++; mark(n, 'busy'); if (k < PACE.length - 1) tm = setTimeout(step, PACE[++k]); };
+  tm = setTimeout(step, PACE[0]);
+  if (ring) creep = setInterval(() => { if (!root.isConnected) { clearInterval(creep); return; } const done = items.filter(x => x.dataset.st === 'done').length, base = done / items.length * 100, nxt = Math.min(100, (done + 1) / items.length * 100), el = (Date.now() - t0) / 1000; ring.style.strokeDashoffset = String(100 - Math.round(base + (nxt - base) * .85 * (1 - Math.exp(-el / 2.5)))); }, 120);
+  const timer = { stop() { clearTimeout(tm); clearInterval(creep); } };
   return {
     async finish() {
-      clearInterval(timer); if (!root.isConnected) return;
+      timer.stop(); if (!root.isConnected) return;
       if (Date.now() - t0 < 500) return;   /* a quick load is not held up for the sake of a tick */
       for (; n < items.length; n++) { mark(n, 'busy'); await tkSleep(90); mark(n, 'done'); await tkSleep(90); }
       await tkSleep(160);
     },
-    stop() { clearInterval(timer); }
+    stop() { timer.stop(); }
   };
 }
 
@@ -6442,23 +6688,12 @@ function ldRun() {
    While a canvas opens, each part of it gets a tick in turn. The first parts are paced by the page. The last part waits for the real data (BOARD gets the whole canvas in one go), then everything left ticks off at once.
    A quick open is never slowed down for the sake of the ticks. With Reduce effects on, the parts simply tick when the canvas arrives. */
 const CV_TK = [['details', 'Project details'], ...CV_SECS.map(s => [s[0], s[1]])];
-const cvTkHTML = () => `<div class="cv-sk cv-tk" aria-label="Opening the canvas"><div class="tk-rail">${CV_TK.map(([k, l]) => `<div class="tki cv-sec-${k}" data-st="wait"><span class="tkc"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.4 3.4L15 7"/></svg></span><span class="tkl">${l}</span></div>`).join('')}</div><div class="tk-pane">${CV_TK.map(([k]) => `<div class="tkb cv-sec-${k}" data-st="wait"><i></i><i></i></div>`).join('')}</div></div>`;
-function cvTkRun(modal) {
-  const rail = $$('.tki', modal), blks = $$('.tkb', modal), quiet = rfxOn(), t0 = Date.now();
-  const mark = (i, st) => { const a = rail[i], b = blks[i]; if (!a || a.dataset.st === st) return; a.dataset.st = st; if (b) b.dataset.st = st; };
-  let n = 0; if (!quiet) mark(0, 'busy');
-  const timer = quiet ? 0 : setInterval(() => { if (!modal.isConnected) { clearInterval(timer); return; } if (n >= rail.length - 2) return; mark(n, 'done'); n++; mark(n, 'busy'); }, 560);
-  return {
-    async finish() {
-      clearInterval(timer); if (!modal.isConnected) return;
-      if (quiet) { rail.forEach((x, i) => mark(i, 'done')); await tkSleep(120); return; }
-      if (Date.now() - t0 < 400) return;
-      for (; n < rail.length; n++) { mark(n, 'busy'); await tkSleep(80); mark(n, 'done'); await tkSleep(70); }
-      await tkSleep(180);
-    },
-    stop() { clearInterval(timer); }
-  };
-}
+/* 2.1.0: opening a canvas no longer ticks off each section (it looked like a canvas was being built, then could say "Create canvas").
+   It shows a plain outline of a canvas under the pink bar. The ticking build only plays when a canvas really is being created. */
+const cvTkHTML = () => `<div class="cv-sk" aria-label="Opening the canvas"><div class="cv-skw"><div class="railsk"><i></i><i></i><i></i><i></i></div><div class="cv-skp"><b class="blk"></b><b class="blk"></b><b class="blk"></b><b class="blk"></b><b class="blk"></b></div></div></div>`;
+/* 2.1.1: the searching state. A magnifying glass sweeps over a blank sheet, so it never looks like a canvas is being made. */
+const cvFindHTML = () => `<div class="cv-find-st" aria-label="Looking for this project's canvas"><div class="cv-fs-art"><i class="ti ti-file-search cv-fs-doc"></i><span class="cv-fs-lens"><i class="ti ti-search"></i></span></div><p>Checking whether this project has a canvas. If it hasn\u2019t, you can create one next.</p></div>`;
+function cvTkRun() { return { async finish() {}, stop() {} }; }
 /* open a canvas sooner: start the fetch the moment a finger or mouse goes down, and quietly warm the first few of your own while BOARD is idle */
 document.addEventListener('pointerdown', e => {
   const t = e.target && e.target.closest ? e.target.closest('[data-canvas]') : null; if (!t || !t.dataset.id || !S.canvasOk || !canEditBase()) return;
