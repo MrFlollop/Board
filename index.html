@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>🟢 BOARD</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wLk4G3yhElFrzc4d6TnM90PQ3eY06NlvVSfbgiEBMZ0=' 'sha256-2bHQyRdPHBovWPM+rMVf3Fim7Vx+ZH8InbYR6AdLy3c=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wLk4G3yhElFrzc4d6TnM90PQ3eY06NlvVSfbgiEBMZ0=' 'sha256-Rd/5QaRW4lXFiHS6kVdicF2IrUCEnn8Ts8njuueeKjU=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
@@ -1697,7 +1697,7 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
    index.html and the backend are identical in every environment. Which environment this is comes from the backend (env in its replies).
    config.json may also carry "env" (leave it out for live). It only decides which saved-state keys this browser uses, and it is checked against the backend. ---- */
 let API = '';
-const APP_VERSION = '2.1.2';
+const APP_VERSION = '2.1.3';
 /* 1.0.0: the launch welcome shows once to each person on their first sign-in at this version. Patch builds (1.0.1 and so on) do not repeat it.
    Change this number when you want a big welcome like this again. */
 const WELCOME_VER = '1.9.0';
@@ -2819,6 +2819,9 @@ function forceUpdate(v, tries) {
    The page only ever shows the CURRENT release line (APP_VERSION 1.4.x shows 1.4, and so on), so this list can keep growing without the page getting longer. */
 const FIX_MAX = 160;
 const WHATS_NEW = [
+  ['2.1.3', [
+    ['The BOARD 2.0 celebration plays once more for everyone, then these notes.']
+  ]],
   ['2.1.2', [
     ['A new sign-in screen: BOARD in space, with Sign in with Google in the middle.'],
     ['Google sign-in now finds you even if BOARD had your work email slightly wrong, and saves the right one.']
@@ -6739,7 +6742,8 @@ const TOUR_BETA = [
 const TOUR_THANKS = [['Oli', 'built it'], ['Gully', 'the look and the hyperspace'], ['Amy', 'editing and Creative Development'], ['Monika', 'a freer Out processing'], ['Michael', 'the Out processing music'], ['Kurt', 'annual leave cover'], ['Jasmin', 'dark mode'], ['Liza', 'the headshots']];
 /* ================= 1.9.1: the out of beta celebration, the sound sting and the guided tour ================= */
 const LAUNCH = '2.0';   /* the name BOARD launches under. The Playground runs 1.9.x builds of it. */
-const launchKey = () => 'board_launch_' + LAUNCH + '_' + (S.me ? S.me.id : '');
+/* 2.1.3: '_r2' plays the celebration once more for everyone (the 2.1 launch to the whole team), then the 2.1 release notes follow it. */
+const launchKey = () => 'board_launch_' + LAUNCH + '_r2_' + (S.me ? S.me.id : '');
 const launchDue = () => !!S.me && !!S.me.id && !S.readonly && !store.get(launchKey()) && !sstore.get(launchKey());
 const soundOn = () => store.get('board_sound') !== '0';
 const TN_WAIT = 3000;   /* how long each Next button takes to fill. Nobody can rush past a page without at least seeing it. */
@@ -6905,8 +6909,7 @@ function lnRender() {
 }
 function launchOpen(o) {
   lnI = 0;
-  store.set(launchKey(), '1'); sstore.set(launchKey(), '1');
-  store.set('board_arrived', APP_VERSION); store.set('board_seen', APP_VERSION); sstore.set('board_seen', APP_VERSION);
+  store.set(launchKey(), '1'); sstore.set(launchKey(), '1');   /* 2.1.3: board_seen is left alone, so the release notes still show when the celebration ends */
   const old = $('#launch'); if (old) old.remove();
   const L = document.createElement('div'); L.className = 'ln'; L.id = 'launch'; L.setAttribute('role', 'dialog'); L.setAttribute('aria-label', 'BOARD ' + LAUNCH);
   L.innerHTML = `<div class="ln-vig"></div><div class="ln-flash"></div><button class="ln-snd" data-act="lnsound" title="Sound on or off"></button><div class="ln-body"></div><div class="ln-foot"></div>`;
@@ -6925,7 +6928,7 @@ ACT.lnbegin = () => {
 ACT.lngo = el => {
   if (!tnextReady(el) && el.classList.contains('tnext')) return;
   const v = Number(el.dataset.v) || 0;
-  if (v >= LN_N) { const L = $('#launch'); if (L) { L.style.transition = 'opacity .5s ease'; L.style.opacity = '0'; setTimeout(() => L.remove(), 500); } setTimeout(() => celebrate(PARTY), 300); return; }
+  if (v >= LN_N) { const L = $('#launch'); if (L) { L.style.transition = 'opacity .5s ease'; L.style.opacity = '0'; setTimeout(() => L.remove(), 500); } setTimeout(() => celebrate(PARTY), 300); setTimeout(() => { if (!$('#launch')) whatsNew(); }, 2600); return; }
   lnI = Math.max(1, v); lnRender();
 };
 ACT.lnsound = () => { store.set('board_sound', soundOn() ? '0' : '1'); const L = $('#launch'); if (L) $('.ln-snd', L).innerHTML = `<i class="ti ${soundOn() ? 'ti-volume' : 'ti-volume-off'}"></i>`; const h = $('.ln-hint'); if (h) h.textContent = soundOn() ? 'Sound on. It is short, we promise.' : 'Sound is off.'; };
