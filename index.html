@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>🟢 BOARD</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wLk4G3yhElFrzc4d6TnM90PQ3eY06NlvVSfbgiEBMZ0=' 'sha256-x2UMQlJye7bQfRjCjv0p6qLN9olCrVMGQLuWN2937Gw=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wLk4G3yhElFrzc4d6TnM90PQ3eY06NlvVSfbgiEBMZ0=' 'sha256-ztxjo6yY+dwZRzH0Rxagk2sFmkw0QbeuMbe/Xh9YT3E=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
@@ -1147,6 +1147,53 @@ h1, h2, h3, h4, .btn, .lbl, .big, .stage-title, .page-title, .brand-name, .brand
   .cv-act .icon-btn { opacity: 1; }
 }
 
+/* ---------- 2.2.0: PPM Tasks and canvas pins (Bee's idea) ---------- */
+.cv-pin { flex: none; width: 24px; height: 24px; margin-left: -4px; border: 0; border-radius: 7px; background: transparent; color: var(--color-text-secondary); display: inline-grid; place-items: center; opacity: .45; cursor: pointer; }
+.cv-pin i { font-size: 15px; }
+.cv-row:hover .cv-pin, .cv-pin:focus-visible { opacity: 1; }
+.cv-pin:hover { color: var(--stp); background: var(--stp-alpha); opacity: 1; }
+.cv-pin.on { opacity: 1; color: var(--stp); background: var(--stp-alpha); }
+.cv-pin[disabled] { cursor: default; }
+.cv-pin[disabled]:not(.on) { visibility: hidden; }
+.cv-pinby { color: var(--stp); display: inline-flex; align-items: center; gap: 3px; }
+.cv-pinby i { font-size: 12px; }
+.ppm { display: flex; flex-direction: column; gap: 16px; }
+.ppm-wait { display: flex; align-items: center; justify-content: center; padding: 48px 20px; color: var(--color-text-secondary); }
+.ppm-p { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--r-lg); overflow: hidden; }
+.ppm-ph { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.ppm-code { font-size: 11.5px; font-weight: 800; letter-spacing: .4px; padding: 4px 8px; border-radius: var(--r-sm); background: var(--color-background-tertiary); }
+.ppm-title { border: 0; background: none; padding: 0; font-family: var(--font-head); font-size: 15px; font-weight: 800; color: var(--color-text-primary); cursor: pointer; text-align: left; border-bottom: 2px solid transparent; }
+.ppm-title:hover, .ppm-title:focus-visible { border-bottom-color: var(--stp); }
+.ppm-meta { font-size: 12px; color: var(--color-text-secondary); }
+.ppm-acts { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.ppm-h, .ppm-r { display: grid; grid-template-columns: 28px minmax(160px, 1.1fr) minmax(200px, 1.2fr) minmax(170px, 1.3fr) 110px; gap: 6px 12px; align-items: start; padding: 8px 14px; }
+.ppm-h { padding-top: 6px; padding-bottom: 6px; background: var(--color-background-secondary); font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--color-text-secondary); }
+.ppm-r + .ppm-r { border-top: 0.5px solid var(--color-border-tertiary); }
+.ppm-r .cv-pin { margin: 4px 0 0; }
+.ppm-lab { min-width: 0; padding-top: 5px; display: flex; flex-direction: column; gap: 2px; }
+.ppm-lab b { font-size: 13px; font-weight: 700; }
+.ppm-r.done .ppm-lab b { color: var(--color-text-secondary); text-decoration: line-through; text-decoration-color: var(--color-border-tertiary); }
+.ppm-tag { font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--color-text-secondary); }
+.ppm-val, .ppm-notes { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ppm-val .inp, .ppm-notes .inp { font-size: 13px; }
+.ppm-ta { min-height: 34px; height: 34px; resize: none; overflow: hidden; line-height: 1.45; padding-top: 7px; }
+.ppm-nt { background: var(--color-background-secondary); font-size: 12.5px; }
+.ppm-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.ppm-who { display: flex; gap: 7px; align-items: center; padding-top: 4px; font-size: 12px; line-height: 1.25; min-width: 0; }
+.ppm-who small { color: var(--color-text-secondary); font-size: 11px; }
+.ppm-ok { color: var(--color-text-success); font-weight: 800; }
+.ppm-conf { grid-column: 2 / -1; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 9px 12px; border-radius: var(--r-md); background: var(--warn-bg); font-size: 12.5px; }
+.ppm-conf b { color: var(--color-text-warning); }
+.ppm-conf-b { display: flex; gap: 6px; margin-left: auto; }
+body.cv-solo #modalScrim { background: var(--color-background-secondary); opacity: 1; }
+@media (max-width: 860px) {
+  .ppm-h { display: none; }
+  .ppm-r { grid-template-columns: 28px minmax(0, 1fr); }
+  .ppm-val, .ppm-notes, .ppm-who { grid-column: 2; }
+  .ppm-conf { grid-column: 1 / -1; }
+  .ppm-acts { margin-left: 0; }
+}
+
 /* ---------- 1.7.2: project canvas redesign. Colours follow the department colours; the page is light only. ---------- */
 .modal.cv.cv-full { width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; top: 50%; }
 :root[data-env="playground"] .modal.cv.cv-full { height: calc(100vh - var(--pg-h, 46px)); max-height: calc(100vh - var(--pg-h, 46px)); }
@@ -1700,7 +1747,7 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
    index.html and the backend are identical in every environment. Which environment this is comes from the backend (env in its replies).
    config.json may also carry "env" (leave it out for live). It only decides which saved-state keys this browser uses, and it is checked against the backend. ---- */
 let API = '';
-const APP_VERSION = '2.1.4';
+const APP_VERSION = '2.2.0';
 /* 1.0.0: the launch welcome shows once to each person on their first sign-in at this version. Patch builds (1.0.1 and so on) do not repeat it.
    Change this number when you want a big welcome like this again. */
 const WELCOME_VER = '1.9.0';
@@ -2272,7 +2319,7 @@ function setSync(state) {
 }
 
 let chain = Promise.resolve(), inflight = 0;
-const QUIET_ACTS = { canvas_set: 1, canvas_na: 1, canvas_add: 1, canvas_sync: 1 };
+const QUIET_ACTS = { canvas_set: 1, canvas_na: 1, canvas_add: 1, canvas_sync: 1, pin_set: 1 };
 function write(action, params) {
   inflight++; setSync('saving');
   /* 1.2.2: every save is sent so that it survives the tab closing. While the tab is closing it does not wait its turn either. */
@@ -2302,7 +2349,7 @@ function applyBootstrap(d) {
   badRows = [];
   S.me = d.me; S.people = cleanList(d.people, 'person'); S.depts = cleanList(d.departments, 'department'); S.cfg = Object.assign(S.cfg, d.config);
   applyLabels(S.cfg);
-  S.projects = cleanList(d.projects, 'project').map(cleanProject); S.version = d.version; S.canvasOk = !!d.canvas_ok;
+  S.projects = cleanList(d.projects, 'project').map(cleanProject); S.version = d.version; S.canvasOk = !!d.canvas_ok; S.pinsOk = !!d.pins_ok;
   if (d.readonly_key !== undefined) S.adminKey = d.readonly_key;
   S.photosOn = !!d.photos_ok;
   if (S._festReady) { try { applyFest(); } catch (e) {} }
@@ -2394,12 +2441,13 @@ const NAV = [
   { id: 'finance', label: 'Invoicing', icon: 'ti-receipt-pound', group: 'Tools', team: 1 },   /* 1.7.2: moved under Tools */
   { id: 'codes', label: 'Code generator', icon: 'ti-barcode', group: 'Tools', team: 1 },
   { id: 'canvases', label: 'Canvas archive', icon: 'ti-layout-grid', group: 'Tools' },
+  { id: 'ppm', label: 'PPM Tasks', icon: 'ti-pin', group: 'Tools', team: 1, pins: 1 },   /* 2.2.0: Bee's idea. Only once the backend knows pins. */
   { id: 'settings', label: 'Admin settings', icon: 'ti-settings', admin: true, group: 'Admin' }
 ];
-const TITLES = { mine: 'My projects', pipeline: 'Project board', closeout: 'Out processing', finance: 'Invoicing', archive: 'Archive', timeline: 'Edit capacity', pods: 'Pod capacity (beta)', budgets: 'Budgets (beta)', codes: 'Code generator', canvases: 'Canvas archive', settings: 'Admin settings', board: 'Live projects', me: 'My settings' };
+const TITLES = { mine: 'My projects', pipeline: 'Project board', closeout: 'Out processing', finance: 'Invoicing', archive: 'Archive', timeline: 'Edit capacity', pods: 'Pod capacity (beta)', budgets: 'Budgets (beta)', codes: 'Code generator', canvases: 'Canvas archive', ppm: 'PPM Tasks', settings: 'Admin settings', board: 'Live projects', me: 'My settings' };
 const brandName = () => `<span class="brand-name"><span class="brand-main"><span class="brand-dot"></span>BOARD</span></span>`;   /* 1.9.0: out of beta, so the BETA label under the name is gone. Pod capacity and Budgets keep their own beta tags. */
 const brandRow = light => `<span class="brand-row">${logoHTML(light)}${brandName()}</span>`;
-const navOk = n => (!n.admin || isAdmin()) && (!n.team || seesMoney());
+const navOk = n => (!n.admin || isAdmin()) && (!n.team || seesMoney()) && (!n.pins || (S.pinsOk && S.canvasOk));
 const navItems = () => NAV.filter(navOk);
 function renderShell() {
   const app = $('#app');
@@ -2520,6 +2568,8 @@ function go(v) { if (location.hash !== '#/' + v) location.hash = '#/' + v; else 
 function route() {
   if (!S.me && !S.readonly) return;
   if (S.codeBack && !/^#\/?codes/.test(location.hash)) S.codeBack = null;
+  const hp = location.hash.replace(/^#\/?/, '').split('/');
+  if (hp[0] === 'canvas' && hp[1] && !S.readonly) { cvSoloOpen(decodeURIComponent(hp[1])); return; }   /* 2.2.0: a canvas in its own window */
   let v = (location.hash.replace(/^#\/?/, '') || 'pipeline').split('/')[0];
   if (S.readonly) { if (!['board', 'timeline'].includes(v)) v = 'board'; }
   else {
@@ -2531,11 +2581,11 @@ function route() {
 }
 addEventListener('hashchange', route);
 
-const FIXED = { codes: 1, pipeline: 1, mine: 1, timeline: 1, closeout: 1, archive: 1, settings: 1, board: 1, finance: 1, pods: 1, budgets: 1, canvases: 1 };
+const FIXED = { codes: 1, pipeline: 1, mine: 1, timeline: 1, closeout: 1, archive: 1, settings: 1, board: 1, finance: 1, pods: 1, budgets: 1, canvases: 1, ppm: 1 };
 function renderView() {
   const c = $('#content'); if (!c) return;
   const old = $('#vb'), sx = old ? old.scrollLeft : c.scrollLeft, sy = old ? old.scrollTop : c.scrollTop, same = S._lastView === S.view; S._lastView = S.view;
-  const fn = { mine: viewMine, pipeline: viewPipeline, closeout: viewCloseout, finance: viewFinance, archive: viewArchive, timeline: viewEditCapacity, pods: viewPods, budgets: viewBudgets, codes: viewCodes, canvases: viewCanvases, settings: viewSettings, board: viewPipeline, me: viewMe }[S.view];
+  const fn = { mine: viewMine, pipeline: viewPipeline, closeout: viewCloseout, finance: viewFinance, archive: viewArchive, timeline: viewEditCapacity, pods: viewPods, budgets: viewBudgets, codes: viewCodes, canvases: viewCanvases, ppm: viewPpm, settings: viewSettings, board: viewPipeline, me: viewMe }[S.view];
   c.className = 'content' + (FIXED[S.view] ? ' fixed' : '');
   c.innerHTML = fn ? fn() : '';
   musicSync();
@@ -2829,6 +2879,10 @@ function forceUpdate(v, tries) {
    The page only ever shows the CURRENT release line (APP_VERSION 1.4.x shows 1.4, and so on), so this list can keep growing without the page getting longer. */
 const FIX_MAX = 160;
 const WHATS_NEW = [
+  ['2.2.0', [
+    ['ti-pin', 'PPM Tasks', 'Pin any task on a canvas and it joins one list of pinned tasks across every project, under Tools. Change values and notes right there and they save to the canvas, so a PPM runs from one page.', ['Bee']],
+    ['ti-app-window', 'A canvas in its own window', 'Open any canvas in a separate window, from the canvas itself or from PPM Tasks. Keep the list on one screen and the canvas on the other.', ['Bee']]
+  ]],
   ['2.1.4', [
     ['The sign-in screen no longer flashes up the old name and passcode boxes before the Google button.'],
     ['The lock banner and the locked screen are now the deep plum of the sign-in screen.']
@@ -4526,6 +4580,7 @@ function cvHead(d, p, tools) {
     <div class="cv-hc"><span class="k">Client</span><span class="v">${esc(p ? p.client : '')}</span></div>
     ${d.code ? `<div class="cv-hc"><span class="k">Project code</span><span class="v code">${esc(d.code)}<button class="cv-copy" data-act="cv-copy" title="Copy the project code"><i class="ti ti-copy"></i></button></span></div>` : ''}${money}
     <div class="cv-tools2"><div class="row1">${d.exists ? `<div class="cv-find cv-find-h"><i class="ti ti-search"></i><input class="inp" id="cvQ" data-inp="cv-q" type="search" placeholder="Search this canvas" aria-label="Search this canvas" value="${esc(S.canvas.q || '')}"></div>` : ''}<span class="cv-sync" id="cvSync"></span>
+      ${S.solo ? '' : `<button class="icon-btn" data-act="cv-pop" title="Open this canvas in a new window"><i class="ti ti-app-window"></i></button>`}
       <button class="icon-btn" data-act="cv-full" title="Full screen"><i class="ti ${full ? 'ti-arrows-minimize' : 'ti-arrows-maximize'}"></i></button>
       <button class="icon-btn" data-act="cv-drawer" title="Open Project settings (the side panel)"><i class="ti ti-layout-sidebar-right"></i></button>
       <button class="icon-btn" data-act="closemodal" title="Close"><i class="ti ti-x"></i></button></div></div></div>`;
@@ -4683,7 +4738,11 @@ function cvRowHTML(r, ro) {
     ? `<div class="cv-note">${notes.map((n, i) => cvNoteEd(r.key, i, n, rro)).join('')}${composing ? cvNoteEd(r.key, 'new', '', rro) : ''}${rro ? '' : `<button type="button" class="cv-addnote" data-act="cv-notenew" data-k="${k}" ${composing ? 'disabled' : ''}><i class="ti ti-message-plus"></i>Add another note</button>`}</div>` : '';
   const addBtn = r.kind === 'auto' || rro || notes.length || composing ? '' : `<button type="button" class="cv-addnote first" data-act="cv-notenew" data-k="${k}" title="Add an additional note to this line"><i class="ti ti-message-plus"></i>Add note</button>`;
   const hideBtn = r.kind === 'auto' || ro || mir ? '' : `<button class="icon-btn" data-act="cv-na" data-k="${k}" data-on="1" title="Not needed on this project"><i class="ti ti-eye-off"></i></button>`;
-  return `<div class="cv-row" data-row="${k}" ${tip ? `title="${esc(tip)}"` : ''}><div class="cv-lab"><b>${esc(r.label)}${tags}</b>${r.hint ? `<span class="cv-hint">${esc(r.hint)}</span>` : ''}${tiny}</div><div class="cv-ctl">${ctl}</div>
+  /* 2.2.0: the pin on the left of each task puts it on Tools > PPM Tasks (Bee's idea). Shared by the whole team. */
+  const pin = S.pinsOk && r.kind !== 'auto' && r.section !== 'details' ? ((c.data && c.data.pins) || {})[r.key] : undefined;
+  const pinBy = pin ? firstName((personById(pin.by) || {}).name || '') : '';
+  const pinBtn = S.pinsOk && r.kind !== 'auto' && r.section !== 'details' ? `<button type="button" class="cv-pin${pin ? ' on' : ''}" data-act="cv-pin" data-k="${k}" aria-pressed="${pin ? 'true' : 'false'}" title="${pin ? `Pinned to PPM Tasks${pinBy ? ' by ' + esc(pinBy) : ''}. Click to unpin.` : 'Pin to PPM Tasks'}" ${ro ? 'disabled' : ''}><i class="ti ${pin ? 'ti-pinned' : 'ti-pin'}"></i></button>` : '';
+  return `<div class="cv-row${pin ? ' cv-pinned' : ''}" data-row="${k}" ${tip ? `title="${esc(tip)}"` : ''}><div class="cv-lab"><b>${pinBtn}${esc(r.label)}${tags}</b>${r.hint ? `<span class="cv-hint">${esc(r.hint)}</span>` : ''}${pin ? `<span class="cv-tiny cv-pinby"><i class="ti ti-pinned"></i>On PPM Tasks${pinBy ? ', pinned by ' + esc(pinBy) : ''}</span>` : ''}${tiny}</div><div class="cv-ctl">${ctl}</div>
     <div class="cv-act">${addBtn}${hideBtn}</div>${noteBlock}</div>`;
 }
 function cvNaHTML(rows, ro) {
@@ -5093,6 +5152,220 @@ function viewCodes() {
 function codesBody() { return S.codes.tab === 'clients' ? clientsBody() : generateBody(); }
 BODY.codes = codesBody;
 
+/* ================= PPM Tasks (Tools; 2.2.0, Bee's idea) =================
+   Pin any task on a canvas and it shows here, with every other pinned task across all live projects, so a PPM can run from one list.
+   Pins are shared by the whole team (each shows who pinned it), with "Pinned by me" for your own list. Values and notes typed here save
+   straight to that project's canvas through canvas_set, with the same check as the canvas: if someone else changed the value since this list
+   was loaded, nothing is overwritten and you choose whose version stays. */
+S.ppm = { q: '', mine: false, hideDone: false, data: null, loading: false, err: '', at: 0, conf: {}, saved: {} };
+const ppmKey = (id, k) => id + '|' + k;
+const ppmDone = r => r.na || (r.kind === 'yn' ? (r.value === 'Yes' || r.value === 'No') : r.kind === 'prog' ? r.value === 'Done' : r.kind === 'crew' ? r.status === 'Confirmed' : false);
+const ppmPlain = v => String(v == null ? '' : v).replace(/\*+/g, '').replace(/\s+/g, ' ').trim();
+function ppmWhen(at) {
+  const m = /^(\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?/.exec(String(at || '')); if (!m) return '';
+  return m[1] === todayStr() ? (m[2] ? 'today ' + m[2] : 'today') : fdate(m[1]);
+}
+const ppmFind = (id, k) => { const d = S.ppm.data; return d ? d.pins.find(x => x.id === id && x.row.key === k) : null; };
+const ppmBusy = () => { const vb = $('#vb'); return S.view === 'ppm' && !!vb && (vb.contains(document.activeElement) || !!(S.ppm.data && S.ppm.data.pins.some(x => x.row._pend))); };
+function ppmGrowAll() { $$('#vb textarea.ppm-ta').forEach(cvGrow); }
+function ppmPaint() { if (S.view !== 'ppm') return; rerenderBody(); ppmGrowAll(); }
+async function ppmLoad(quiet) {
+  const m = S.ppm; if (m.loading || !S.pinsOk) return;
+  m.loading = true;
+  try {
+    const d = await api('pins_list');
+    d.pins = d.pins || []; d.projects = d.projects || {};
+    d.pins.forEach(x => { const r = x.row; r._base = r.value; r._pend = 0; r.notes = r.notes || []; });
+    m.data = d; m.at = Date.now(); m.err = '';
+  } catch (e) { m.err = e.message; if (!quiet) toast(e.message, 'err'); }
+  m.loading = false;
+  if (S.view === 'ppm' && !ppmBusy()) ppmPaint();
+}
+/* while the list is open it checks for other people's changes every minute, but never while you are typing or a save is on its way */
+setInterval(() => { if (S.view === 'ppm' && !document.hidden && S.me && !ppmBusy()) ppmLoad(true); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.view === 'ppm' && S.me && Date.now() - S.ppm.at > 20000 && !ppmBusy()) ppmLoad(true); });
+function viewPpm() {
+  const m = S.ppm;
+  if (!m.data || Date.now() - m.at > 20000) setTimeout(() => ppmLoad(!!m.data), 0);
+  return `<div class="toolbar"><div style="font-size:14px;font-weight:800"><i class="ti ti-pin"></i> PPM Tasks</div>
+    <div class="seg ppm-who" role="group" aria-label="Whose pins"><button data-act="ppm-who" data-m="0" class="${m.mine ? '' : 'on'}">Everyone's pins</button><button data-act="ppm-who" data-m="1" class="${m.mine ? 'on' : ''}">Pinned by me</button></div>
+    <label class="row muted" style="font-size:12px;gap:6px"><input type="checkbox" class="toggle" data-chg="ppm-done" ${m.hideDone ? 'checked' : ''}> Hide done</label>
+    <div class="search" style="margin-left:8px"><i class="ti ti-search"></i><input class="inp" placeholder="Search tasks or projects" value="${esc(m.q)}" data-inp="ppm-q"></div>
+    <span class="muted" id="ppmCount"></span>
+    <button class="icon-btn" data-act="ppm-refresh" title="Check for changes now"><i class="ti ti-refresh"></i></button></div>
+    <div id="vb">${ppmBody()}</div>`;
+}
+BODY.ppm = ppmBody;
+function ppmBody() {
+  const m = S.ppm, d = m.data, cnt = $('#ppmCount');
+  if (!d) {
+    if (cnt) cnt.textContent = '';
+    return m.err ? `<div class="empty"><i class="ti ti-alert-triangle"></i>${esc(m.err)}<div><button class="btn btn-ghost btn-sm" data-act="ppm-refresh">Try again</button></div></div>`
+      : `<div class="pad"><div class="ppm-wait"><span class="spin"></span>Gathering every pinned task from the canvases</div></div>`;
+  }
+  const q = norm(m.q), me = S.me && S.me.id, byP = {};
+  const secIx = k => { const i = CV_SECS.findIndex(x => x[0] === k); return i < 0 ? 99 : i; };
+  d.pins.forEach(x => {
+    const p = projectById(x.id); if (!p) return;
+    if (m.mine && x.by !== me) return;
+    if (m.hideDone && ppmDone(x.row) && !x.row._pend) return;
+    if (q && !norm([x.row.label, x.row.value, x.row.status, (x.row.notes || []).join(' '), x.row.group, p.name, p.client, (d.projects[x.id] || {}).code].join(' ')).includes(q)) return;
+    (byP[x.id] = byP[x.id] || []).push(x);
+  });
+  const ids = Object.keys(byP).sort((a, b) => byName(projectById(a), projectById(b)));
+  const n = ids.reduce((t, id) => t + byP[id].length, 0);
+  if (cnt) cnt.textContent = n ? `${n} task${n === 1 ? '' : 's'} across ${ids.length} project${ids.length === 1 ? '' : 's'}` : '';
+  const errs = Object.keys(d.projects).filter(id => d.projects[id].error && projectById(id));
+  const errNote = errs.length ? `<div class="note-bar">Could not read the canvas for ${errs.map(id => esc(projectById(id).name)).join(', ')}. Its pinned tasks will show when it can be read again.</div>` : '';
+  if (!ids.length) {
+    const why = !d.pins.length ? 'Nothing is pinned yet. Open a project canvas and click the pin to the left of any task to put it here.'
+      : m.mine ? 'You have not pinned anything yet. Switch to Everyone’s pins to see the team’s list.' : 'Nothing pinned matches.';
+    return errNote + `<div class="empty"><i class="ti ti-pin"></i>${why}</div>`;
+  }
+  return errNote + `<div class="pad ppm">` + ids.map(id => ppmProjHTML(id, byP[id].sort((a, b) => secIx(a.row.section) - secIx(b.row.section)))).join('') + `<div class="page-end"></div></div>`;
+}
+function ppmProjHTML(id, list) {
+  const p = projectById(id), info = (S.ppm.data.projects || {})[id] || {}, ppm = ppmPlain(info.ppm);
+  return `<section class="ppm-p"><div class="ppm-ph">${info.code ? `<span class="ppm-code">${esc(info.code)}</span>` : ''}<button type="button" class="ppm-title" data-act="ppm-open" data-id="${esc(id)}" title="Open the canvas">${esc(p.name)}</button>
+    <span class="ppm-meta">${esc(p.client || '')}${ppm ? ` · PPM ${esc(ppm.length > 40 ? ppm.slice(0, 40) + '…' : ppm)}` : ''} · ${list.length} pinned</span>
+    <div class="ppm-acts"><button class="btn btn-ghost btn-sm" data-act="ppm-open" data-id="${esc(id)}"><i class="ti ti-layout-list"></i>Open canvas</button><button class="btn btn-ghost btn-sm" data-act="cv-pop" data-id="${esc(id)}" title="Open the canvas in a new window"><i class="ti ti-app-window"></i>New window</button></div></div>
+    <div class="ppm-h" aria-hidden="true"><span></span><span>Task</span><span>Value</span><span>Notes</span><span>Pinned</span></div>
+    ${list.map(ppmRowHTML).join('')}</section>`;
+}
+function ppmRowHTML(x) {
+  const r = x.row, id = esc(x.id), k = esc(r.key), ro = !canEdit(), d = ro ? 'disabled' : '', fk = ppmKey(x.id, r.key), cf = S.ppm.conf[fk];
+  const at = `data-id="${id}" data-k="${k}"`;
+  let ctl;
+  switch (r.kind) {
+    case 'yn': case 'prog': {
+      const opts = r.kind === 'yn' ? [['Yes', 'good'], ['No', 'no'], ['Outstanding', 'warn']] : [['Done', 'good'], ['Outstanding', 'warn']];
+      ctl = `<div class="cv-seg" role="group" aria-label="${esc(r.label)}">${opts.map(([o, tone]) => `<button type="button" class="${r.value === o ? 'on ' + tone : ''}" data-act="ppm-pick" ${at} data-v="${o}" ${d}>${o}</button>`).join('')}</div>`; break;
+    }
+    case 'crew': {
+      const st = r.status || 'Missing';
+      ctl = `<div class="cv-crew"><input class="inp" data-chg="ppm-val" ${at} value="${esc(r.value)}" placeholder="Missing" aria-label="${esc(r.label)}" ${d}><select class="sel st-${esc(st)}" data-chg="ppm-status" ${at} aria-label="${esc(r.label)} status" ${d}>${CV_CREW_ST.map(s => `<option ${st === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>`; break;
+    }
+    case 'contact':
+      ctl = `<div class="ppm-two"><input class="inp" data-chg="ppm-val" ${at} value="${esc(r.value)}" placeholder="Name and job title" aria-label="${esc(r.label)}" ${d}><input class="inp" data-chg="ppm-status" ${at} value="${esc(r.status)}" placeholder="Role in the project" maxlength="200" aria-label="${esc(r.label)} role" ${d}></div>`; break;
+    case 'link': {
+      const u = cvUrl(r.value);
+      ctl = `<div class="cv-link"><input class="inp" data-chg="ppm-val" ${at} value="${esc(r.value)}" placeholder="Missing" aria-label="${esc(r.label)}" ${d}>${u ? `<a class="icon-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Open the link"><i class="ti ti-external-link"></i></a>` : ''}</div>`; break;
+    }
+    default:
+      ctl = `<textarea class="inp ppm-ta" rows="1" data-chg="ppm-val" data-inp="ppm-grow" ${at} placeholder="Missing" aria-label="${esc(r.label)}" ${d}>${esc(r.value)}</textarea>`;
+  }
+  const notes = (r.notes && r.notes.length ? r.notes : ['']).map((n, i) => `<textarea class="inp ppm-ta ppm-nt" rows="1" data-chg="ppm-note" data-inp="ppm-grow" ${at} data-i="${i}" placeholder="Add a note" aria-label="${esc(r.label)} note" ${d}>${esc(n)}</textarea>`).join('');
+  const who = personById(x.by), whoN = who ? firstName(who.name) : 'Someone';
+  const when = S.ppm.saved[fk] ? '<span class="ppm-ok">Saved to canvas</span>' : esc(ppmWhen(x.at));
+  const conf = cf ? (() => { const tn = firstName((personById(cf.by) || {}).name || '') || 'Someone';
+    return `<div class="ppm-conf" role="alert"><span><b>${esc(tn)} changed this</b> to “${esc(ppmPlain(cf.theirs) || 'nothing')}” while you were editing, so yours (“${esc(ppmPlain(cf.mine) || 'nothing')}”) was not saved.</span><span class="ppm-conf-b"><button class="btn btn-ghost btn-sm" data-act="ppm-keep" data-w="theirs" ${at}>Keep ${esc(tn)}'s</button><button class="btn btn-primary btn-sm" data-act="ppm-keep" data-w="mine" ${at} ${d}>Save mine</button></span></div>`; })() : '';
+  return `<div class="ppm-r${ppmDone(r) ? ' done' : ''}" data-pr="${esc(fk)}">
+    <button type="button" class="cv-pin on" data-act="ppm-unpin" ${at} title="Unpin from PPM Tasks" aria-label="Unpin ${esc(r.label)}" ${d}><i class="ti ti-pinned"></i></button>
+    <div class="ppm-lab"><b>${esc(r.label)}</b><span class="ppm-tag">${esc(cvSecName(r.section))}${r.group ? ' · ' + esc(r.group) : ''}${r.na ? ' · not needed' : ''}</span></div>
+    <div class="ppm-val">${ctl}</div>
+    <div class="ppm-notes">${notes}</div>
+    <div class="ppm-who">${av(x.by, 'av-sm')}<span>${esc(whoN)}<br><small>${when}</small></span></div>${conf}</div>`;
+}
+function ppmRowRefresh(id, k) {
+  const x = ppmFind(id, k), old = $(`.ppm-r[data-pr="${CSS.escape(ppmKey(id, k))}"]`); if (!x || !old) return;
+  const t = document.createElement('div'); t.innerHTML = ppmRowHTML(x); const n = t.firstElementChild; old.replaceWith(n); $$('textarea.ppm-ta', n).forEach(cvGrow);
+}
+function ppmSave(id, k, patch) {
+  const x = ppmFind(id, k); if (!x) return; const r = x.row, fk = ppmKey(id, k);
+  if (!canEdit()) { blockedEditToast(); ppmRowRefresh(id, k); return; }
+  const send = { id, key: k }; let mine;
+  if (patch.value !== undefined && String(patch.value) !== String(r.value)) { send.value = patch.value; mine = patch.value; if (!r._pend) send.base = r._base; }
+  if (patch.notes !== undefined) send.notes = patch.notes;
+  if (patch.status !== undefined) send.status = patch.status;
+  if (Object.keys(send).length === 2) return;
+  Object.assign(r, patch); r._pend = (r._pend || 0) + 1; delete S.ppm.conf[fk];
+  write('canvas_set', send).then(res => {
+    r._pend--;
+    if (res.conflict) {
+      const cur = res.current || {};
+      S.ppm.conf[fk] = { mine, theirs: cur.value, by: cur.by };
+      Object.assign(r, { value: cur.value, status: cur.status, notes: cur.notes || [] }); r._base = cur.value;
+      ppmRowRefresh(id, k); return;
+    }
+    if (!r._pend) r._base = r.value;
+    delete cvCache[id];   /* the canvas opens with this change, not an older copy */
+    if (S.canvas.id === id && S.canvas.data) { const cr = (S.canvas.data.rows || []).find(z => z.key === k); if (cr && !cr._pend) { Object.assign(cr, { value: r.value, status: r.status, notes: r.notes.slice() }); cr._base = r.value; } }
+    S.ppm.saved[fk] = 1; setTimeout(() => { delete S.ppm.saved[fk]; const w = $(`.ppm-r[data-pr="${CSS.escape(fk)}"] .ppm-who small`); if (w) w.textContent = ppmWhen(x.at); }, 4000);
+    const w = $(`.ppm-r[data-pr="${CSS.escape(fk)}"] .ppm-who small`); if (w) w.innerHTML = '<span class="ppm-ok">Saved to canvas</span>';
+    const row = $(`.ppm-r[data-pr="${CSS.escape(fk)}"]`); if (row) row.classList.toggle('done', ppmDone(r));
+  }).catch(() => { r._pend--; ppmLoad(true); });
+}
+INP['ppm-q'] = el => { S.ppm.q = el.value; rerenderBody(); ppmGrowAll(); };
+INP['ppm-done'] = el => { S.ppm.hideDone = el.checked; ppmPaint(); };
+INP['ppm-grow'] = el => cvGrow(el);
+INP['ppm-val'] = el => { const v = el.value; ppmSave(el.dataset.id, el.dataset.k, { value: v.trim() === '' ? '' : v }); };
+INP['ppm-status'] = el => { ppmSave(el.dataset.id, el.dataset.k, { status: el.value }); if (el.tagName === 'SELECT') el.className = 'sel st-' + el.value; };
+INP['ppm-note'] = el => {
+  const row = el.closest('.ppm-r'); if (!row) return;
+  const list = $$('textarea.ppm-nt', row).map(e => e.value).filter(t => t.trim() !== '');
+  const x = ppmFind(el.dataset.id, el.dataset.k); if (!x || JSON.stringify(list) === JSON.stringify(x.row.notes || [])) return;
+  ppmSave(el.dataset.id, el.dataset.k, { notes: list });
+};
+ACT['ppm-pick'] = el => { const x = ppmFind(el.dataset.id, el.dataset.k); if (!x || el.disabled) return; ppmSave(el.dataset.id, el.dataset.k, { value: x.row.value === el.dataset.v ? '' : el.dataset.v }); ppmRowRefresh(el.dataset.id, el.dataset.k); };
+ACT['ppm-keep'] = el => {
+  const id = el.dataset.id, k = el.dataset.k, fk = ppmKey(id, k), cf = S.ppm.conf[fk]; if (!cf) return;
+  delete S.ppm.conf[fk];
+  if (el.dataset.w === 'mine') ppmSave(id, k, { value: cf.mine == null ? '' : cf.mine });
+  ppmRowRefresh(id, k);
+};
+ACT['ppm-who'] = el => { S.ppm.mine = el.dataset.m === '1'; $$('.ppm-who button').forEach(b => b.classList.toggle('on', b === el)); ppmPaint(); };
+ACT['ppm-refresh'] = () => { S.ppm.at = 0; if (!S.ppm.data) ppmPaint(); ppmLoad(false); };
+ACT['ppm-open'] = el => { if (canEditBase()) openCanvas(el.dataset.id); };
+ACT['ppm-unpin'] = el => { if (el.disabled) return; pinWrite(el.dataset.id, el.dataset.k, false); };
+/* one place that changes a pin: the open canvas, the cached canvas and the PPM list all follow it at once, and go back if the save fails */
+function pinLocal(id, k, pin) {
+  const set = d => { if (!d) return; d.pins = d.pins || {}; if (pin) d.pins[k] = pin; else delete d.pins[k]; };
+  if (S.canvas.id === id) set(S.canvas.data);
+  if (cvCache[id] && cvCache[id].data !== S.canvas.data) set(cvCache[id].data);
+  const d = S.ppm.data;
+  if (d) {
+    if (!pin) d.pins = d.pins.filter(x => !(x.id === id && x.row.key === k));
+    else if (!ppmFind(id, k)) S.ppm.at = 0;   /* a new pin: the list fetches it next time it is opened */
+  }
+}
+function pinWrite(id, k, on) {
+  if (!canEdit()) { blockedEditToast(); return; }
+  const before = S.canvas.id === id && S.canvas.data ? ((S.canvas.data.pins || {})[k] || null) : null;
+  const gone = !on && S.ppm.data ? ppmFind(id, k) : null;
+  pinLocal(id, k, on ? { by: S.me.id, at: '' } : null);
+  if (S.canvas.id === id) cvRowRefresh(k);
+  if (S.view === 'ppm' && !on) { const el = $(`.ppm-r[data-pr="${CSS.escape(ppmKey(id, k))}"]`); if (el) { el.remove(); rerenderBody(); ppmGrowAll(); } }
+  write('pin_set', { id, key: k, on }).then(res => {
+    if (on) pinLocal(id, k, { by: res.by, at: res.at });
+    if (S.canvas.id === id) cvRowRefresh(k);
+    toast(on ? 'Pinned to PPM Tasks' : 'Unpinned from PPM Tasks');
+  }).catch(() => {
+    pinLocal(id, k, before);
+    if (gone && S.ppm.data && !ppmFind(id, k)) S.ppm.data.pins.push(gone);
+    if (S.canvas.id === id) cvRowRefresh(k);
+    ppmPaint();
+  });
+}
+ACT['cv-pin'] = el => { const c = S.canvas, k = el.dataset.k; if (!c.data || el.disabled) return; pinWrite(c.id, k, !((c.data.pins || {})[k])); };
+/* 2.2.0: a canvas in a window of its own (#/canvas/<project id>). It shares the sign-in with the window that opened it. */
+ACT['cv-pop'] = el => {
+  const id = (el.dataset && el.dataset.id) || S.canvas.id; if (!id) return;
+  let w = null;
+  try { w = window.open(location.pathname + location.search + '#/canvas/' + encodeURIComponent(id), 'board_canvas_' + id.replace(/\W/g, ''), 'popup=yes,width=1180,height=900'); } catch (e) {}
+  if (!w) { toast('Your browser blocked the new window. Allow pop-ups for BOARD and try again.', 'err'); return; }
+  try { w.focus(); } catch (e) {}
+};
+function cvSoloOpen(id) {
+  S.solo = id; document.body.classList.add('cv-solo');
+  if (!S.view || S.view === 'canvas') S.view = 'pipeline';
+  markNav(); renderView();
+  const p = projectById(id);
+  if (!p) { cvSoloEnd(); toast('That project is not on the board any more.', 'err'); go('pipeline'); return; }
+  setTitle(p.name + ' · canvas');
+  if (!(S.canvas.id === id && $('#modal.cv'))) { S.canvas.full = true; openCanvas(id); }
+}
+function cvSoloEnd() { S.solo = null; document.body.classList.remove('cv-solo'); }
+
 /* ================= Canvas archive (Tools; built as Project canvases in 1.9.3, renamed and flattened to an A-to-Z list in 1.9.4) =================
    A quick way to jump straight to any live project's canvas, searchable by name, client or code. */
 S.cvl = { q: '' };
@@ -5477,7 +5750,12 @@ ACT.genpc = () => {
 };
 
 /* ---------------- archive / restore / delete ---------------- */
-ACT.closemodal = () => { S.canvasBack = null; closeModal(); };
+ACT.closemodal = () => {
+  S.canvasBack = null;
+  /* 2.2.0: closing a canvas that has a window of its own closes the window. If the browser will not, the board shows instead. */
+  if (S.solo && $('#modal.cv')) { closeModal(); cvSoloEnd(); try { window.close(); } catch (e) {} setTimeout(() => { if (!window.closed) go('pipeline'); }, 150); return; }
+  closeModal();
+};
 ACT.gocloseout = () => { closeModal(); closeDrawer(true); go('closeout'); };
 ACT.archive = async el => {
   const id = el.dataset.id, p = projectById(id); if (!p || !canEdit()) return;
