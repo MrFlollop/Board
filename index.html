@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>🟢 BOARD</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wLk4G3yhElFrzc4d6TnM90PQ3eY06NlvVSfbgiEBMZ0=' 'sha256-ztxjo6yY+dwZRzH0Rxagk2sFmkw0QbeuMbe/Xh9YT3E=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wLk4G3yhElFrzc4d6TnM90PQ3eY06NlvVSfbgiEBMZ0=' 'sha256-SdDTi+G/RklKVCzo9z99xjnHUJNCSjKTaTSwxfzFAOA=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
@@ -1732,6 +1732,41 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
 [data-theme="dark"] .tkb i { background: rgba(255,255,255,.16); }
 /* switching theme fades across instead of repainting in pieces */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+/* ---------- 2.3.0: canvas update ---------- */
+.pill-new { background: var(--stp); color: #fff; padding: 1px 7px; font-size: 9px; letter-spacing: 1px; margin-left: auto; }
+.cv-fold { border: 0; background: transparent; padding: 2px 4px 2px 0; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--st, var(--stp)); }
+.cv-fold .ti { font-size: 15px; transition: transform .18s ease; }
+.cv-grp.closed .cv-fold .ti { transform: rotate(-90deg); }
+.cv-grp .cv-gc { font-size: 11px; font-weight: 600; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.cv-grp .cv-gc.done { color: var(--color-text-success); }
+.cv-grp .cv-grpdup { width: 28px; height: 28px; color: var(--color-text-secondary); }
+.cv-grp .cv-grpdup:hover { color: var(--stp); }
+.cv-grp .btn + .cv-grpdup { margin-left: 0; }
+.cv-grp .cv-gc + .cv-grpdup { margin-left: auto; }
+.cv-grp.closed { padding-bottom: 6px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.cv-ph2 .cv-foldall { margin-left: auto; }
+.cv-ph2 .cv-foldall + .btn { margin-left: 0; }
+.cv-linked { border: 0; display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: var(--stp); background: var(--stp-alpha); border-radius: var(--r-pill); padding: 0 7px; line-height: 17px; margin-left: 5px; vertical-align: 1px; white-space: nowrap; cursor: help; font-family: inherit; }
+.cv-hint:empty { display: none; }
+.cv-linked .ti { font-size: 11px; }
+.cv-crewlink { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.cv-crewlink b { font-weight: 800; }
+.cvst-Confirmed { color: var(--color-text-success); } .cvst-Pencilled { color: var(--color-text-warning); } .cvst-Missing { color: var(--color-text-danger); }
+.cv-row.cv-off { opacity: .5; }
+.cv-crewsum { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0 4px; }
+.cv-crewsum span { font-size: 11.5px; font-weight: 700; border-radius: var(--r-pill); padding: 2px 9px; }
+.cv-crewsum .ok { background: var(--ok-bg); color: var(--color-text-success); } .cv-crewsum .warn { background: var(--warn-bg); color: var(--color-text-warning); } .cv-crewsum .bad { background: var(--bad-bg); color: var(--color-text-danger); }
+.cv-dept { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--color-text-primary); }
+.cv-dept::after { content: ''; flex: 1; height: 0.5px; background: var(--color-border-tertiary); }
+.cv-crewadd { margin: 4px 0 2px; }
+.cv-rbw-ed { cursor: pointer; }
+.cv-rbw-ed:hover, .cv-rbw-ed:focus-visible { color: var(--stp); text-decoration: underline; text-underline-offset: 2px; }
+.cv-rbw.none.cv-rbw-ed { color: var(--color-text-warning); }
+.cv-money-ed { margin-left: 4px; }
+.cv-mpop { padding: 4px; display: flex; flex-direction: column; gap: 6px; min-width: 230px; }
+.cv-mrow { display: flex; gap: 6px; align-items: center; }
+.cv-mrow .inp { min-height: 34px; }
+@media (prefers-reduced-motion: reduce) { .cv-fold .ti { transition: none; } }
 </style>
 </head>
 <body>
@@ -1747,7 +1782,7 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
    index.html and the backend are identical in every environment. Which environment this is comes from the backend (env in its replies).
    config.json may also carry "env" (leave it out for live). It only decides which saved-state keys this browser uses, and it is checked against the backend. ---- */
 let API = '';
-const APP_VERSION = '2.2.0';
+const APP_VERSION = '2.3.0';
 /* 1.0.0: the launch welcome shows once to each person on their first sign-in at this version. Patch builds (1.0.1 and so on) do not repeat it.
    Change this number when you want a big welcome like this again. */
 const WELCOME_VER = '1.9.0';
@@ -2319,7 +2354,7 @@ function setSync(state) {
 }
 
 let chain = Promise.resolve(), inflight = 0;
-const QUIET_ACTS = { canvas_set: 1, canvas_na: 1, canvas_add: 1, canvas_sync: 1, pin_set: 1 };
+const QUIET_ACTS = { canvas_set: 1, canvas_na: 1, canvas_add: 1, canvas_sync: 1, canvas_dup: 1, pin_set: 1 };
 function write(action, params) {
   inflight++; setSync('saving');
   /* 1.2.2: every save is sent so that it survives the tab closing. While the tab is closing it does not wait its turn either. */
@@ -2430,18 +2465,21 @@ async function migrateLocalPods() {
 }
 
 /* ---------------- shell (light only) ---------------- */
+/* 2.3.0: a New tag, shaped like Beta, that drops off by itself 30 days after 2.3.0 */
+const NEW_UNTIL = '2027-01-02';
+const navNew = n => !!n.isNew && new Date().toISOString().slice(0, 10) <= n.isNew;
 const NAV = [
   { id: 'mine', label: 'My projects', icon: 'ti-user-circle', group: 'Projects' },
   { id: 'pipeline', label: 'Project board', icon: 'ti-layout-list', group: 'Projects' },
   { id: 'closeout', label: 'Out processing', icon: 'ti-checklist', team: 1, group: 'Projects' },
   { id: 'archive', label: 'Archive', icon: 'ti-archive', team: 1, group: 'Projects' },
+  { id: 'ppm', label: 'PPM Tasks', icon: 'ti-pin', group: 'Tools', team: 1, pins: 1, isNew: NEW_UNTIL },   /* 2.2.0: Bee's idea. Only once the backend knows pins. 2.3.0: top of Tools. */
   { id: 'timeline', label: 'Edit capacity', icon: 'ti-calendar-stats', group: 'Tools' },
   { id: 'pods', label: 'Pod capacity', icon: 'ti-users-group', group: 'Tools', team: 1, beta: 1 },
   { id: 'budgets', label: 'Budgets', icon: 'ti-report-money', group: 'Tools', team: 1, beta: 1 },   /* team:1 = editors and above. Freelancers have no login, so they never see it. */
   { id: 'finance', label: 'Invoicing', icon: 'ti-receipt-pound', group: 'Tools', team: 1 },   /* 1.7.2: moved under Tools */
   { id: 'codes', label: 'Code generator', icon: 'ti-barcode', group: 'Tools', team: 1 },
-  { id: 'canvases', label: 'Canvas archive', icon: 'ti-layout-grid', group: 'Tools' },
-  { id: 'ppm', label: 'PPM Tasks', icon: 'ti-pin', group: 'Tools', team: 1, pins: 1 },   /* 2.2.0: Bee's idea. Only once the backend knows pins. */
+  { id: 'canvases', label: 'Canvas archive', icon: 'ti-layout-grid', group: 'Tools', isNew: NEW_UNTIL },
   { id: 'settings', label: 'Admin settings', icon: 'ti-settings', admin: true, group: 'Admin' }
 ];
 const TITLES = { mine: 'My projects', pipeline: 'Project board', closeout: 'Out processing', finance: 'Invoicing', archive: 'Archive', timeline: 'Edit capacity', pods: 'Pod capacity (beta)', budgets: 'Budgets (beta)', codes: 'Code generator', canvases: 'Canvas archive', ppm: 'PPM Tasks', settings: 'Admin settings', board: 'Live projects', me: 'My settings' };
@@ -2454,7 +2492,7 @@ function renderShell() {
   let nav = '', lastG = '';
   navItems().forEach(n => {
     if (n.group && n.group !== lastG) { nav += `<div class="lbl nav-group">${n.group}</div>`; lastG = n.group; }
-    nav += `<button class="nav-item" data-act="go" data-v="${n.id}" data-nav="${n.id}"><i class="ti ${n.icon}"></i>${n.label}${n.beta ? '<span class="pill pill-beta">Beta</span>' : ''}</button>`;
+    nav += `<button class="nav-item" data-act="go" data-v="${n.id}" data-nav="${n.id}"><i class="ti ${n.icon}"></i>${n.label}${n.beta ? '<span class="pill pill-beta">Beta</span>' : navNew(n) ? '<span class="pill pill-new">New</span>' : ''}</button>`;
   });
   app.innerHTML = `
     <nav class="side">
@@ -2617,7 +2655,7 @@ document.addEventListener('change', e => { const t = e.target.closest('[data-chg
 document.addEventListener('input', e => { const t = e.target.closest('[data-inp]'); if (t && INP[t.dataset.inp]) INP[t.dataset.inp](t, e); });
 const inField = t => !!t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if ($('#modal')) closeModal(); else if ($('#pop')) closePop(); else if (S.drawer) requestCloseDrawer(); else if (document.activeElement && document.activeElement.classList.contains('cell-inp')) { document.activeElement.value = document.activeElement.defaultValue; document.activeElement.blur(); } }
+  if (e.key === 'Escape') { if ($('#pop')) closePop(); else if ($('#modal')) closeModal(); else if (S.drawer) requestCloseDrawer(); else if (document.activeElement && document.activeElement.classList.contains('cell-inp')) { document.activeElement.value = document.activeElement.defaultValue; document.activeElement.blur(); } }
   else if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('cell-inp') && e.target.tagName === 'INPUT') e.target.blur();
   else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && S.view === 'closeout' && S.wt.on && !typing() && !$('#modal') && !S.drawer) { e.preventDefault(); wtGo(e.key === 'ArrowRight' ? 1 : -1); }
   else if (/^[1-9]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey && !e.repeat && S.me && !S.readonly && !$('#modal') && !inField(e.target) && !inField(document.activeElement)) {
@@ -2658,7 +2696,7 @@ ACT.reload = () => hardReload();
 ACT.theme = () => { closePop(); setThemePref(isDark() ? 'light' : 'dark'); };
 ACT.more = el => {
   const items = NAV.filter(n => (seesMoney() ? ['timeline', 'pods', 'budgets', 'archive', 'codes', 'settings'] : []).includes(n.id) && navOk(n));
-  openPop(el, items.map(n => `<button data-act="go" data-v="${n.id}"><i class="ti ${n.icon}"></i>${n.label}${n.beta ? ' (beta)' : ''}</button>`).join('') +
+  openPop(el, items.map(n => `<button data-act="go" data-v="${n.id}"><i class="ti ${n.icon}"></i>${n.label}${n.beta ? ' (beta)' : navNew(n) ? ' (new)' : ''}</button>`).join('') +
     `<div class="sep"></div><button data-act="theme">${themeBtn()}</button><button data-act="releasenotes"><i class="ti ti-notes"></i>Release notes</button><button data-act="feedback"><i class="ti ti-message-circle"></i>Feedback</button><button data-act="go" data-v="me"><i class="ti ti-settings"></i>My settings</button><button data-act="signout"><i class="ti ti-logout"></i>Sign out</button><div class="sep"></div><div class="tagline tagline-i" style="padding:6px 10px">${LOVE}</div>`);
 };
 
@@ -2879,6 +2917,15 @@ function forceUpdate(v, tries) {
    The page only ever shows the CURRENT release line (APP_VERSION 1.4.x shows 1.4, and so on), so this list can keep growing without the page getting longer. */
 const FIX_MAX = 160;
 const WHATS_NEW = [
+  ['2.3.0', [
+    ['ti-movie', 'Production, rebuilt', 'Crew is grouped by department, and the camera team sits together: DOP, A, B and C camera operators, camera assistant, 1st AC and 2nd AC.', ['Oli']],
+    ['ti-users', 'Everyone gets their own status', 'Each crew line has its own Confirmed, Pencilled or Missing, so three camera operators can be at three stages. Add another in one click.', ['Michael']],
+    ['ti-layout-list', 'Clearer Production categories', 'Before the day and On the day make way for Kit, suppliers and transport; Call sheet and safety; Catering and welfare; and Rushes, BTS and releases. Cast moves to Cast and talent. Every answer moves with its line.', ['Oli']],
+    ['ti-fold', 'Fold away what you are not working on', 'Collapse any category in a canvas while you scroll. This browser remembers it for each canvas.', ['Amy']],
+    ['ti-report-money', 'Budget and profit margin, right there', 'Change them with the pencil at the top of the canvas. Internal only.', ['Oli']],
+    ['ti-presentation', 'Two deck links', 'Deck - Edit and Deck - Present, each with its own quick link.', ['Amy']],
+    ['ti-sparkles', 'And a bunch of smaller fixes', 'PPM Tasks moves to the top of Tools, with a New tag. Shared lines just say Linked. Duplicate a category or a line. Set the leads from inside a canvas. Crew lines know when What we need says No. The DIT and BTS plans now show in Post production too.', ['Oli']]
+  ]],
   ['2.2.0', [
     ['ti-pin', 'PPM Tasks', 'Pin any task on a canvas and it joins one list of pinned tasks across every project, under Tools. Change values and notes right there and they save to the canvas, so a PPM runs from one page.', ['Bee']],
     ['ti-app-window', 'A canvas in its own window', 'Open any canvas in a separate window, from the canvas itself or from PPM Tasks. Keep the list on one screen and the canvas on the other.', ['Bee']]
@@ -3643,12 +3690,12 @@ ACT.lpset = el => {
   const p = projectById(LP.id), pid = el.dataset.pid; if (!p || !canEdit()) return;
   if (LP.mode === 'cover') { fset(p.id, 'lead_cover', acctCover(p) === pid ? '' : pid); }
   else { const cur = roleIds(p, LP.role); setRoleIds(p.id, LP.role, cur.includes(pid) ? cur.filter(x => x !== pid) : cur.concat(pid)); }
-  lpDraw(true); if (S.drawer === p.id) refreshDrawer(true);
+  lpDraw(true); if (S.drawer === p.id) refreshDrawer(true); if ($('#modal.cv') && S.canvas.id === p.id) cvRail();
 };
 ACT.lpclear = () => {
   const p = projectById(LP.id); if (!p || !canEdit()) return;
   if (LP.mode === 'cover') fset(p.id, 'lead_cover', ''); else setRoleIds(p.id, LP.role, []);
-  lpDraw(true); if (S.drawer === p.id) refreshDrawer(true);
+  lpDraw(true); if (S.drawer === p.id) refreshDrawer(true); if ($('#modal.cv') && S.canvas.id === p.id) cvRail();
 };
 INP['f-q'] = el => { S.f.q = el.value; rerenderBody(); };
 INP['f-person'] = el => { S.f.person = el.value; rerenderBody(); };
@@ -4446,10 +4493,20 @@ function budDetailHTML(d) {
    project code, built from Amy Scott's Board Tracker. Clicking a project's title opens it. The side-panel icon still opens the details drawer.
    ================================================================ */
 const CV_SECS = [['client', 'Client services', 'Account Lead'], ['creative', 'Creative', 'Creative Lead'], ['production', 'Production', 'Producer'], ['post', 'Post production', 'Editor']];
-const CV_GROUPS = ['Dates and location', 'Budget and paperwork', 'What we need', 'Cast and usage', 'Crew', 'Before the day', 'On the day', 'Wrap'];   /* 2.1.0: Planning split into four */
+const CV_GROUPS = ['Dates and location', 'Budget and paperwork', 'What we need', 'Cast and talent', 'Crew', 'Kit, suppliers and transport', 'Call sheet and safety', 'Catering and welfare', 'Rushes, BTS and releases', 'Wrap'];   /* 2.3.0: Before the day and On the day became four categories named by what the work is */
+/* 2.3.0: crew lines sit in departments. The department is kept in the category as Crew/Camera, so the sheet needs no new column. */
+const CV_DEPTS = ['Direction and production', 'Camera', 'Lighting', 'Sound', 'Art, hair and wardrobe', 'Stills', 'Runners and support'];
+const cvTop = g => /^Crew(\/|$)/.test(String(g || '')) ? 'Crew' : String(g || '');
+const cvDept = r => { const m = /^Crew\/(.+)$/.exec(String(r.group || '')); return m ? m[1] : 'Other crew'; };
+const cvGrpName = g => String(g || '').replace(/^Crew\//, 'Crew, ');
+/* 2.3.0: What we need answers drive their crew line (No = not needed), and Creative briefings show who the person is */
+const CV_TIES = { p_art_needed: 'p_crew_production_designer', p_stylist_needed: 'p_crew_stylist', p_food_stylist_needed: 'p_crew_food_stylist', p_photography_brief_required: 'p_crew_photographer' };
+const CV_BRIEF = { cr_director_briefed: 'p_crew_director', cr_art_director_or_production_designe: 'p_crew_production_designer', cr_stylist_briefed: 'p_crew_stylist', cr_dop_briefed_on_look: 'p_crew_dop' };
+const cvTieOf = k => Object.keys(CV_TIES).find(q => CV_TIES[q] === k);
+const cvTiedOff = r => { const q = cvTieOf(r.key), y = q && cvRow(q); return !!(y && !y.na && y.value === 'No'); };
 /* 2.1.0: a line that lives in another section but is shown here too sits in the category it belongs to, not under a heading of its own */
-const CV_MIRROR_GROUP = { creative: { e_deliverables: 'The idea' }, production: { c_usage_agreed: 'Budget and paperwork', e_deliverables: 'Budget and paperwork', c_attendance_cap: 'On the day' }, post: { e_deliverables: 'Brief' } };
-const CV_QUICK = [['budget', 'Budget', 'ti-report-money'], ['t_project_estimate', 'Estimate', 'ti-file-invoice'], ['e_edit_gantt', 'Gantt', 'ti-timeline'], ['c_project_deck', 'Deck', 'ti-presentation'], ['p_call_sheet', 'Call sheet', 'ti-clipboard-list'], ['e_latest_frame_io_link', 'Frame.io', 'ti-movie']];
+const CV_MIRROR_GROUP = { creative: { e_deliverables: 'The idea' }, production: { c_usage_agreed: 'Budget and paperwork', e_deliverables: 'Budget and paperwork', c_attendance_cap: 'Call sheet and safety' }, post: { e_deliverables: 'Brief', p_dit_and_footage_upload_plan: 'Footage and assets', p_bts_content_plan: 'Footage and assets' } };
+const CV_QUICK = [['budget', 'Budget', 'ti-report-money'], ['t_project_estimate', 'Estimate', 'ti-file-invoice'], ['e_edit_gantt', 'Gantt', 'ti-timeline'], ['c_deck_edit', 'Deck edit', 'ti-pencil'], ['c_deck_present', 'Deck present', 'ti-presentation'], ['p_call_sheet', 'Call sheet', 'ti-clipboard-list'], ['e_latest_frame_io_link', 'Frame.io', 'ti-movie']];
 const CV_CREW_ST = ['Confirmed', 'Pencilled', 'Missing'];
 S.canvas = { id: '', data: null, rail: '', q: '', noteNew: {}, adding: null, detOpen: false, back: null, busy: false, poll: null, loadErr: '' };
 const cvUrl = v => { const m = /https?:\/\/[^\s<>"']+/i.exec(String(v || '')); return m ? m[0] : ''; };
@@ -4464,7 +4521,7 @@ function cvDefaultRail(p) {
 /* 1.7.4: a line counts as done when it has an answer and that answer is not Outstanding */
 const cvDone = r => { const v = String(r.value || '').trim(); return v !== '' && v !== 'Outstanding'; };
 function cvCount(sec) {
-  const rows = cvRows().filter(r => r.section === sec && !r.na && r.kind !== 'auto');
+  const rows = cvRows().filter(r => r.section === sec && !r.na && r.kind !== 'auto' && !cvTiedOff(r));
   return [rows.filter(cvDone).length, rows.length];
 }
 function cvStatus(txt, err) {
@@ -4573,8 +4630,10 @@ function cvPollStart() {
 }
 function cvHead(d, p, tools) {
   const bud = p ? numOf(p.budget) : null, pm = p ? marginOf(p) : null, full = !!S.canvas.full;
-  const money = seesMoney() && p ? `<div class="cv-hc" title="From the project line. Change it in Project settings."><span class="k">Budget</span><span class="v sm">${bud != null ? gbp.format(bud) : '<small>Not set</small>'}</span></div>
-    <div class="cv-hc" title="From the project line. Change it in Project settings."><span class="k">Profit margin</span><span class="v sm">${pm != null ? esc(String(pm)) + '%' : '<small>Not set</small>'}</span></div>` : '';
+  /* 2.3.0: Budget and Profit margin can be changed here, with the pencil. They save to the project line, exactly as Project settings does. */
+  const ed = canEdit() && p && !isProxy(p), pen = k => ed ? `<button class="cv-copy cv-money-ed" data-act="cv-money" data-k="${k}" title="Change the ${k === 'budget' ? 'budget' : 'profit margin'}" aria-label="Change the ${k === 'budget' ? 'budget' : 'profit margin'}"><i class="ti ti-pencil"></i></button>` : '';
+  const money = seesMoney() && p ? `<div class="cv-hc" title="From the project line. Internal only."><span class="k">Budget</span><span class="v sm">${bud != null ? gbp.format(bud) : '<small>Not set</small>'}${pen('budget')}</span></div>
+    <div class="cv-hc" title="From the project line. Internal only."><span class="k">Profit margin</span><span class="v sm">${pm != null ? esc(String(pm)) + '%' : '<small>Not set</small>'}${pen('profit_margin')}</span></div>` : '';
   return `<div class="cv-head2"><div class="cv-eyebrow"><i class="ti ti-layout-list"></i>Project canvas</div>
     <div class="cv-hc"><span class="k">Project</span><span class="v">${esc(p ? p.name : '')}</span></div>
     <div class="cv-hc"><span class="k">Client</span><span class="v">${esc(p ? p.client : '')}</span></div>
@@ -4661,19 +4720,45 @@ ACT['cv-budget'] = () => {
   const br = cvBudgetRow(cvProject()); if (!br) return;
   S.canvasBack = S.canvas.id; ACT.budopen({ dataset: { y: br.year, g: br.gid }, _cv: true });
 };
+ACT['cv-money'] = el => {
+  /* 2.3.0: change Budget or Profit margin from inside the canvas */
+  const p = cvProject(), k = el.dataset.k; if (!p || !canEdit()) return;
+  const cur = k === 'budget' ? numOf(p.budget) : marginOf(p);
+  openPop(el, `<div class="cv-mpop"><div class="lbl grp-lbl">${k === 'budget' ? 'Budget (£, ex VAT)' : 'Profit margin (%)'}</div><div class="cv-mrow"><input class="inp" id="cvMoneyIn" type="number" step="any" min="0"${k === 'profit_margin' ? ' max="100"' : ''} value="${cur == null ? '' : esc(String(cur))}" data-k="${k}" aria-label="${k === 'budget' ? 'Budget' : 'Profit margin'}"><button class="btn btn-primary btn-sm" data-act="cv-money-save">Save</button></div><div class="pop-empty">Saves to the project line, the same as Project settings. Internal only.</div></div>`);
+  const i = $('#cvMoneyIn'); if (i) { i.focus(); i.select(); }
+};
+ACT['cv-money-save'] = () => {
+  const i = $('#cvMoneyIn'), p = cvProject(); if (!i || !p) return;
+  const k = i.dataset.k, raw = i.value.trim(), n = Number(raw);
+  if (raw !== '' && (isNaN(n) || n < 0 || (k === 'profit_margin' && n > 100))) { toast(k === 'profit_margin' ? 'Type a margin from 0 to 100.' : 'Type the budget as a number, for example 24000.', 'err'); i.focus(); return; }
+  const v = raw === '' ? '' : n;
+  closePop(); fset(p.id, k, v);
+  const r = cvRow(k === 'budget' ? 'd_budget' : 'd_profit_margin');
+  if (r) r.value = v === '' ? '' : (k === 'budget' ? '£' + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : v + '%');
+  const h = $('#modal.cv .cv-head2'); if (h && S.canvas.data) { const t = document.createElement('div'); t.innerHTML = cvHead(S.canvas.data, cvProject()); if (t.firstElementChild) h.replaceWith(t.firstElementChild); }
+  if (typeof rerenderBody === 'function' && $('#vb')) rerenderBody();
+  toast('Saved to the project line');
+};
+document.addEventListener('keydown', e => {
+  if (e.target && e.target.id === 'cvMoneyIn' && e.key === 'Enter') { e.preventDefault(); ACT['cv-money-save'](); }
+  if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('cv-rbw-ed')) { e.preventDefault(); ACT.leadpick(e.target); }
+});
 ACT.cvback = () => { const id = S.canvasBack; S.canvasBack = null; if (id) openCanvas(id); else closeModal(); };
 /* 1.7.2: the leads strip. Each lead is read from the canvas details block, which copies the project line. Two of the details are typed here. */
 const CV_LEAD = { client: 'd_account_lead', creative: 'd_creative_lead', production: 'd_producer', post: 'd_editor' };
 /* 2.1.0: the four section cards along the top are gone (they repeated the list on the left). Each lead now shows, with their headshot, in that list. The Slack channel is edited from the Slack quick link. */
 function cvDetails() { const box = $('#cvDet'); if (box) box.innerHTML = ''; }
-const cvLeadPeople = k => String((cvRow(CV_LEAD[k]) || {}).value || '').split(',').map(x => x.trim()).filter(Boolean).map(n => ({ n, p: S.people.find(x => norm(x.name) === norm(n)) || personByFirst(firstName(n)) }));
+/* 2.3.0: the leads in the left list are read straight from the project line, so a change made from the canvas shows at once. Click one to change it. */
+const CV_ROLE = { client: 'lead', creative: 'creative', production: 'production', post: 'edit' };
+const cvLeadPeople = k => { const p = cvProject(); if (p) return roleIds(p, CV_ROLE[k]).map(id => personById(id)).filter(Boolean).map(pp => ({ n: pp.name, p: pp })); return cvLeadPeople0(k); };
+const cvLeadPeople0 = k => String((cvRow(CV_LEAD[k]) || {}).value || '').split(',').map(x => x.trim()).filter(Boolean).map(n => ({ n, p: S.people.find(x => norm(x.name) === norm(n)) || personByFirst(firstName(n)) }));
 ACT['cv-det'] = () => { S.canvas.detOpen = !S.canvas.detOpen; cvDetails(); };
 function cvRail() {
   const box = $('#cvRail'); if (!box) return; const c = S.canvas;
   box.innerHTML = CV_SECS.map(([k, label, role]) => {
       const [f, t] = cvCount(k), lp = cvLeadPeople(k), who = lp.map(x => x.p ? x.p.name : x.n).join(', ');
       const face = lp.length ? lp.slice(0, 2).map(x => x.p ? av(x.p.id, 'av-sm') : `<span class="av av-sm av-empty" title="${esc(x.n)}">${esc(x.n.split(/\s+/).map(w => w.charAt(0)).join('').slice(0, 2).toUpperCase())}</span>`).join('') : `<span class="av av-sm av-empty" title="No ${esc(role)} yet">?</span>`;
-      return `<button class="cv-rb cv-sec-${k} ${!c.q && c.rail === k ? 'on' : ''} ${t && f === t ? 'done' : ''}" data-act="cv-rail" data-s="${k}" title="${esc(role)}: ${esc(who || 'not set')}"><span class="cv-rbf">${face}</span><span class="cv-rbt"><span class="cv-rbl">${label}</span><span class="cv-rbw${who ? '' : ' none'}">${esc(who || role + ' not set')}</span></span><span class="n">${f}/${t}</span></button>`;
+      return `<button class="cv-rb cv-sec-${k} ${!c.q && c.rail === k ? 'on' : ''} ${t && f === t ? 'done' : ''}" data-act="cv-rail" data-s="${k}" title="${esc(role)}: ${esc(who || 'not set')}"><span class="cv-rbf">${face}</span><span class="cv-rbt"><span class="cv-rbl">${label}</span><span class="cv-rbw${who ? '' : ' none'}${canEdit() ? ' cv-rbw-ed' : ''}"${canEdit() ? ` data-act="leadpick" data-id="${esc(c.id)}" data-role="${CV_ROLE[k]}" role="button" tabindex="0" title="Change the ${esc(role)}"` : ''}>${esc(who || role + ' not set')}</span></span><span class="n">${f}/${t}</span></button>`;
     }).join('');
 }
 /* 2.1.1: switching section only swaps the right-hand pane. The left list is not rebuilt (that re-drew every headshot and could replay the entrance animation). */
@@ -4704,7 +4789,7 @@ const cvAlso = (r, sec) => { const a = String(r.also || '').split(',').map(x => 
 const cvSecName = k => (CV_SECS.find(x => x[0] === k) || [])[1] || k;
 const cvNoteEd = (key, i, text, ro) => `<div class="cv-rt cv-rt-note${ro ? ' ro' : ''}" contenteditable="${ro ? 'false' : 'true'}" role="textbox" aria-multiline="true" aria-label="Note" data-ph="Write a note" data-rt="note" data-k="${esc(key)}" data-i="${i}">${cvRich(text)}</div>`;
 function cvRowHTML(r, ro) {
-  const c = S.canvas, k = esc(r.key), mir = !c.q && c.rail && r.section !== c.rail ? cvAlso(r, c.rail) : '', rro = ro || mir === 'ro' || !!r._tmp, d = rro ? 'disabled' : '', u = cvUrl(r.value), empty = String(r.value || '').trim() === '';
+  const c = S.canvas, k = esc(r.key), mir = !c.q && c.rail && r.section !== c.rail ? cvAlso(r, c.rail) : '', rro = ro || mir === 'ro' || !!r._tmp || cvTiedOff(r), d = rro ? 'disabled' : '', u = cvUrl(r.value), empty = String(r.value || '').trim() === '';
   const notes = r.notes || [], composing = !!c.noteNew[r.key];
   let ctl;
   switch (r.kind) {
@@ -4731,19 +4816,25 @@ function cvRowHTML(r, ro) {
   const tip = r.by ? `Last edited by ${(S.people.find(x => x.id === r.by) || {}).name || r.by}${r.at ? ', ' + r.at : ''}` : '';
   /* tiny line under the label: where a shared line lives, and where to edit it */
   const alsoNames = String(r.also || '').split(',').map(x => x.trim().replace(/:ro$/, '')).filter(Boolean).map(cvSecName);
-  const tiny = mir === 'ro' ? `<button type="button" class="cv-tiny" data-act="cv-rail" data-s="${esc(r.section)}">edit this in the ${esc(cvSecName(r.section).toLowerCase())} tab</button>`
-    : mir ? `<button type="button" class="cv-tiny" data-act="cv-rail" data-s="${esc(r.section)}">shared with ${esc(cvSecName(r.section).toLowerCase())}, edit it here or there</button>`
-    : alsoNames.length ? `<span class="cv-tiny">also shown in ${esc(alsoNames.join(', ').toLowerCase())}</span>` : '';
+  /* 2.3.0: a line shared between sections just says Linked. Hover (or tap) for where it lives. */
+  const lkTip = mir === 'ro' ? `Linked. Lives in ${cvSecName(r.section)}. Edit it there.` : mir ? `Linked. Lives in ${cvSecName(r.section)}. Edit it here or there.` : alsoNames.length ? `Linked. Also shows in ${alsoNames.join(', ')}.` : '';
+  const linked = lkTip ? `<button type="button" class="cv-linked" data-act="cv-linked" data-tip="${esc(lkTip)}" title="${esc(lkTip)}"><i class="ti ${mir === 'ro' ? 'ti-lock' : 'ti-link'}"></i>Linked</button>` : '';
+  /* 2.3.0: who is on the crew line a briefing or a What we need answer is about */
+  const crewInfo = ck => { const cr = cvRow(ck); if (!cr || cr.na) return ''; const st = cr.status || 'Missing'; return `<span class="cv-tiny cv-crewlink"><i class="ti ti-link"></i>${esc(cr.label)}: ${esc(cr.value || 'nobody yet')} <b class="cvst-${esc(st)}">${esc(st)}</b></span>`; };
+  const tie = CV_BRIEF[r.key] ? crewInfo(CV_BRIEF[r.key]) : CV_TIES[r.key] ? crewInfo(CV_TIES[r.key]) : '';
+  const off = cvTiedOff(r), offNote = off ? `<span class="cv-tiny">Not needed, because ${esc((cvRow(cvTieOf(r.key)) || {}).label || '')} is No</span>` : '';
+  const tiny = tie + offNote;
   const noteBlock = notes.length || composing
     ? `<div class="cv-note">${notes.map((n, i) => cvNoteEd(r.key, i, n, rro)).join('')}${composing ? cvNoteEd(r.key, 'new', '', rro) : ''}${rro ? '' : `<button type="button" class="cv-addnote" data-act="cv-notenew" data-k="${k}" ${composing ? 'disabled' : ''}><i class="ti ti-message-plus"></i>Add another note</button>`}</div>` : '';
   const addBtn = r.kind === 'auto' || rro || notes.length || composing ? '' : `<button type="button" class="cv-addnote first" data-act="cv-notenew" data-k="${k}" title="Add an additional note to this line"><i class="ti ti-message-plus"></i>Add note</button>`;
   const hideBtn = r.kind === 'auto' || ro || mir ? '' : `<button class="icon-btn" data-act="cv-na" data-k="${k}" data-on="1" title="Not needed on this project"><i class="ti ti-eye-off"></i></button>`;
+  const dupBtn = r.kind === 'auto' || r.kind === 'crew' || ro || mir || r._tmp || r.section === 'details' ? '' : `<button class="icon-btn" data-act="cv-dup" data-k="${k}" title="Duplicate this line"><i class="ti ti-copy"></i></button>`;
   /* 2.2.0: the pin on the left of each task puts it on Tools > PPM Tasks (Bee's idea). Shared by the whole team. */
   const pin = S.pinsOk && r.kind !== 'auto' && r.section !== 'details' ? ((c.data && c.data.pins) || {})[r.key] : undefined;
   const pinBy = pin ? firstName((personById(pin.by) || {}).name || '') : '';
   const pinBtn = S.pinsOk && r.kind !== 'auto' && r.section !== 'details' ? `<button type="button" class="cv-pin${pin ? ' on' : ''}" data-act="cv-pin" data-k="${k}" aria-pressed="${pin ? 'true' : 'false'}" title="${pin ? `Pinned to PPM Tasks${pinBy ? ' by ' + esc(pinBy) : ''}. Click to unpin.` : 'Pin to PPM Tasks'}" ${ro ? 'disabled' : ''}><i class="ti ${pin ? 'ti-pinned' : 'ti-pin'}"></i></button>` : '';
-  return `<div class="cv-row${pin ? ' cv-pinned' : ''}" data-row="${k}" ${tip ? `title="${esc(tip)}"` : ''}><div class="cv-lab"><b>${pinBtn}${esc(r.label)}${tags}</b>${r.hint ? `<span class="cv-hint">${esc(r.hint)}</span>` : ''}${pin ? `<span class="cv-tiny cv-pinby"><i class="ti ti-pinned"></i>On PPM Tasks${pinBy ? ', pinned by ' + esc(pinBy) : ''}</span>` : ''}${tiny}</div><div class="cv-ctl">${ctl}</div>
-    <div class="cv-act">${addBtn}${hideBtn}</div>${noteBlock}</div>`;
+  return `<div class="cv-row${pin ? ' cv-pinned' : ''}${off ? ' cv-off' : ''}" data-row="${k}" ${tip ? `title="${esc(tip)}"` : ''}><div class="cv-lab"><b>${pinBtn}${esc(r.label)}${tags}</b>${r.hint || linked ? `<span class="cv-hint">${esc(r.hint || '')}${linked}</span>` : ''}${pin ? `<span class="cv-tiny cv-pinby"><i class="ti ti-pinned"></i>On PPM Tasks${pinBy ? ', pinned by ' + esc(pinBy) : ''}</span>` : ''}${tiny}</div><div class="cv-ctl">${ctl}</div>
+    <div class="cv-act">${addBtn}${dupBtn}${hideBtn}</div>${noteBlock}</div>`;
 }
 function cvNaHTML(rows, ro) {
   if (!rows.length) return '';
@@ -4751,8 +4842,8 @@ function cvNaHTML(rows, ro) {
 }
 function cvAddForm(sec, grp) {
   const a = S.canvas.adding; if (!a || a.section !== sec || (a.group || '') !== (grp || '')) return '';
-  const crew = grp === 'Crew';
-  return `<div class="cv-addform"><input class="inp" id="cvAddIn" placeholder="${crew ? 'Role, for example Drone operator' : 'Name of the new row'}" maxlength="80">${crew ? '' : `<select class="sel" id="cvAddKind"><option value="text">Text</option><option value="link">Link</option><option value="yn">Yes or no</option></select>`}${!crew && a.pick ? (() => { const gs = uniq(cvRows().filter(r => r.section === sec && r.group && r.group !== 'Crew' && r.group !== 'Contacts').map(r => r.group)); return gs.length > 1 ? `<select class="sel" id="cvAddGrp" title="Category" data-chg="cv-addgrp">${gs.map(g => `<option ${g === grp ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select>` : ''; })() : ''}<button class="btn btn-primary btn-sm" data-act="cv-add">Add row</button><button class="btn btn-plain btn-sm" data-act="cv-addx">Cancel</button></div>`;
+  const crew = cvTop(grp) === 'Crew';
+  return `<div class="cv-addform"><input class="inp" id="cvAddIn" placeholder="${crew ? 'Role, for example Drone operator' : 'Name of the new row'}" maxlength="80">${crew ? '' : `<select class="sel" id="cvAddKind"><option value="text">Text</option><option value="link">Link</option><option value="yn">Yes or no</option></select>`}${!crew && a.pick ? (() => { const gs = uniq(cvRows().filter(r => r.section === sec && r.group && cvTop(r.group) !== 'Crew' && r.group !== 'Contacts').map(r => r.group)); return gs.length > 1 ? `<select class="sel" id="cvAddGrp" title="Category" data-chg="cv-addgrp">${gs.map(g => `<option ${g === grp ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select>` : ''; })() : ''}<button class="btn btn-primary btn-sm" data-act="cv-add">Add row</button><button class="btn btn-plain btn-sm" data-act="cv-addx">Cancel</button></div>`;
 }
 function cvPane() {
   const box = $('#cvPane'); if (!box) return;
@@ -4773,25 +4864,92 @@ function cvPane() {
   const mg = CV_MIRROR_GROUP[k] || {};
   const grpOf = r => r.section === k ? (r.group || '') : (mg[r.key] || '');
   const all = rows.concat(mirrors.filter(r => !rows.includes(r)));
-  const groups = uniq(rows.map(r => r.group).filter(Boolean));
+  /* 2.3.0: categories fold away (remembered in this browser, per canvas), copies sit straight after their original, and Crew is laid out by department */
+  const groups = uniq(rows.map(r => cvTop(r.group)).filter(Boolean)), fold = cvFold();
   if (groups.length) {
-    const order = k === 'production' ? CV_GROUPS.concat(groups.filter(g => !CV_GROUPS.includes(g))) : groups;
+    const order = cvOrderCopies(k === 'production' ? CV_GROUPS.concat(groups.filter(g => !CV_GROUPS.includes(g))) : groups);
     order.forEach(g => {
-      const gr = all.filter(r => r.section !== k && grpOf(r) === g).concat(rows.filter(r => r.group === g));
+      const gr = all.filter(r => r.section !== k && grpOf(r) === g).concat(rows.filter(r => cvTop(r.group) === g));
       if (!gr.length && g !== 'Crew') return;
+      const ad = S.canvas.adding, closed = !!fold[k + ':' + g] && !(ad && ad.section === k && cvTop(ad.group) === g);
+      const live = gr.filter(r => r.kind !== 'auto' && !cvTiedOff(r)), gf = live.filter(cvDone).length;
       const btn = ro ? '' : g === 'Crew' ? `<button class="btn btn-ghost btn-sm" data-act="cv-addopen" data-s="production" data-g="Crew"><i class="ti ti-plus"></i>Add crew role</button>`
         : g === 'Contacts' ? `<button class="btn btn-ghost btn-sm" data-act="cv-addcontact"><i class="ti ti-plus"></i>Add contact</button>`
         : `<button class="btn btn-plain btn-sm cv-grpadd" data-act="cv-addopen" data-s="${k}" data-g="${esc(g)}" title="Add a row to ${esc(g)}"><i class="ti ti-plus"></i>Add row</button>`;
-      body += `<div class="cv-grp"><span class="lbl">${esc(g)}</span>${btn}</div>` + gr.map(r => cvRowHTML(r, ro)).join('') + cvAddForm(k, g);
+      const dup = ro || g === 'Crew' || g === 'Contacts' ? '' : `<button class="icon-btn cv-grpdup" data-act="cv-dupgrp" data-s="${k}" data-g="${esc(g)}" title="Duplicate this category, for a second shoot day or location"><i class="ti ti-copy"></i></button>`;
+      body += `<div class="cv-grp${closed ? ' closed' : ''}"><button type="button" class="cv-fold" data-act="cv-fold" data-g="${esc(g)}" aria-expanded="${closed ? 'false' : 'true'}" title="${closed ? 'Show' : 'Fold away'} ${esc(g)}"><i class="ti ti-chevron-down"></i><span class="lbl">${esc(g)}</span></button><span class="cv-gc${live.length && gf === live.length ? ' done' : ''}">${gf} of ${live.length}</span>${btn}${dup}</div>`;
+      if (!closed) body += (k === 'production' && g === 'Crew' ? cvCrewHTML(gr, ro) : gr.map(r => cvRowHTML(r, ro)).join('')) + cvAddForm(k, g);
     });
     /* a mirrored line with no category here, and any line without a category, go at the end */
     const loose = all.filter(r => !grpOf(r) || (r.section !== k && !order.includes(grpOf(r))));
     if (loose.length || (S.canvas.adding && S.canvas.adding.section === k && !S.canvas.adding.group)) body += `<div class="cv-grp"><span class="lbl">Other</span></div>` + loose.map(r => cvRowHTML(r, ro)).join('') + cvAddForm(k, '');
   } else body += all.map(r => cvRowHTML(r, ro)).join('') + cvAddForm(k, '');
   box.className = 'cv-pane cv-sec-' + k;
-  box.innerHTML = `<div class="cv-ph2"><h4>${esc(sec[1])}</h4><span class="cnt">${f} of ${t}</span><span class="bar"><i style="width:${t ? Math.round(f / t * 100) : 0}%"></i></span>${ro ? '' : `<button class="btn btn-plain btn-sm" data-act="cv-addopen" data-s="${k}" data-g="" data-top="1"><i class="ti ti-plus"></i>Add row</button>`}</div>${body}${cvNaHTML(na, ro)}`;
+  const allShut = groups.length && groups.every(g => fold[k + ':' + g]);
+  box.innerHTML = `<div class="cv-ph2"><h4>${esc(sec[1])}</h4><span class="cnt">${f} of ${t}</span><span class="bar"><i style="width:${t ? Math.round(f / t * 100) : 0}%"></i></span>${groups.length > 1 ? `<button class="btn btn-plain btn-sm cv-foldall" data-act="cv-foldall"><i class="ti ti-fold"></i>${allShut ? 'Expand all' : 'Collapse all'}</button>` : ''}${ro ? '' : `<button class="btn btn-plain btn-sm" data-act="cv-addopen" data-s="${k}" data-g="" data-top="1"><i class="ti ti-plus"></i>Add row</button>`}</div>${body}${cvNaHTML(na, ro)}`;
   const ai = $('#cvAddIn'); if (ai) ai.focus();
 }
+/* 2.3.0: folded categories, kept in this browser for each canvas */
+const cvFoldKey = () => String((S.canvas.data && S.canvas.data.code) || S.canvas.id || '');
+const cvFold = () => ((S.ui.cvFold || {})[cvFoldKey()]) || {};
+function cvFoldSet(keys, shut) {
+  const ck = cvFoldKey(); S.ui.cvFold = S.ui.cvFold || {}; const f = S.ui.cvFold[ck] = S.ui.cvFold[ck] || {};
+  keys.forEach(key => { if (shut) f[key] = 1; else delete f[key]; });
+  if (!Object.keys(f).length) delete S.ui.cvFold[ck];
+  saveUI(); const sc = $('#cvPane'), y = sc ? sc.scrollTop : 0; cvPane(); const s2 = $('#cvPane'); if (s2) s2.scrollTop = y;
+}
+ACT['cv-fold'] = el => { const key = S.canvas.rail + ':' + el.dataset.g; cvFoldSet([key], !cvFold()[key]); };
+ACT['cv-foldall'] = () => {
+  const k = S.canvas.rail, gs = uniq(cvRows().filter(r => r.section === k && !r.na).map(r => cvTop(r.group)).filter(Boolean)).concat(Object.values(CV_MIRROR_GROUP[k] || {}));
+  const keys = uniq(gs).map(g => k + ':' + g), f = cvFold(); cvFoldSet(keys, !keys.every(x => f[x]));
+};
+/* a copied category, "Call sheet and safety (2)", sits straight after the one it came from */
+function cvOrderCopies(order) {
+  const isCopy = g => / \(\d+\)$/.test(g), base = g => g.replace(/ \(\d+\)$/, ''), num = g => Number((/ \((\d+)\)$/.exec(g) || [0, 0])[1]);
+  const out = []; order.filter(g => !isCopy(g)).forEach(g => { out.push(g); order.filter(c => isCopy(c) && base(c) === g).sort((a, b) => num(a) - num(b)).forEach(c => out.push(c)); });
+  order.forEach(g => { if (!out.includes(g)) out.push(g); });
+  return out;
+}
+/* 2.3.0: Crew by department, with a summary, and an Add another under each department. Every line has its own status. */
+const cvCrewWord = d => d === 'Camera' ? 'camera operator' : d === 'Runners and support' ? 'runner' : 'role';
+function cvCrewHTML(gr, ro) {
+  const crew = gr.filter(r => r.kind === 'crew' && r.section === 'production'), other = gr.filter(r => !crew.includes(r));
+  const live = crew.filter(r => !cvTiedOff(r)), n = st => live.filter(r => (r.status || 'Missing') === st).length;
+  let h = `<div class="cv-crewsum"><span class="ok">${n('Confirmed')} confirmed</span><span class="warn">${n('Pencilled')} pencilled</span><span class="bad">${n('Missing')} missing</span></div>` + other.map(r => cvRowHTML(r, ro)).join('');
+  const depts = CV_DEPTS.concat(uniq(crew.map(cvDept)).filter(d => !CV_DEPTS.includes(d)));
+  depts.forEach(d => {
+    let ds = crew.filter(r => cvDept(r) === d);
+    if (!ds.length && !CV_DEPTS.includes(d)) return;
+    /* an added camera operator or runner sits with the others, not at the bottom of the department */
+    [/ camera operator$/i, /^runner\b/i].forEach(rx => { const add = ds.filter(r => r.added && rx.test(r.label)); if (!add.length) return; ds = ds.filter(r => !add.includes(r)); let at = -1; ds.forEach((r, i) => { if (rx.test(r.label)) at = i; }); ds.splice(at + 1, 0, ...add); });
+    h += `<div class="cv-dept"><span>${esc(d)}</span></div>` + ds.map(r => cvRowHTML(r, ro)).join('') + cvAddForm('production', 'Crew/' + d)
+      + (ro || d === 'Other crew' ? '' : `<button type="button" class="cv-addnote cv-crewadd" data-act="cv-crewadd" data-d="${esc(d)}"><i class="ti ti-plus"></i>Add another ${cvCrewWord(d)}</button>`);
+  });
+  return h;
+}
+ACT['cv-crewadd'] = el => {
+  if (!canEdit()) { blockedEditToast(); return; }
+  const d = el.dataset.d, g = 'Crew/' + d, mine = cvRows().filter(r => r.section === 'production' && r.kind === 'crew' && cvDept(r) === d);
+  if (d === 'Camera') { const n = mine.filter(r => / camera operator$/i.test(r.label)).length; return cvAddLine('production', g, 'crew', (n < 26 ? String.fromCharCode(65 + n) : 'Another') + ' camera operator'); }
+  if (d === 'Runners and support') { const n = mine.filter(r => /^runner\b/i.test(r.label)).length; return cvAddLine('production', g, 'crew', 'Runner ' + (n + 1)); }
+  S.canvas.adding = { section: 'production', group: g }; cvPane();
+  const f = $('.cv-addform'); if (f) f.scrollIntoView({ block: 'center' });
+};
+/* 2.3.0: duplicate a line, or a whole category */
+async function cvDupRun(o) {
+  if (!canEdit()) { blockedEditToast(); return; }
+  const id = S.canvas.id; cvStatus('Saving');
+  try {
+    const res = await write('canvas_dup', Object.assign({ id }, o));
+    if (S.canvas.id !== id || !S.canvas.data) return;
+    (res.rows || []).forEach(r => { r._base = ''; r._pend = 0; r.notes = r.notes || []; if (!S.canvas.data.rows.some(x => x.key === r.key)) S.canvas.data.rows.push(r); });
+    const sc = $('#cvPane'), y = sc ? sc.scrollTop : 0; cvPane(); cvRail(); const s2 = $('#cvPane'); if (s2) s2.scrollTop = y;
+    cvStatus('Saved'); toast(o.key ? 'Line duplicated' : `Added ${res.group}, with the same lines and no answers`);
+  } catch (e) { if (S.canvas.id === id) cvStatus('Not saved', true); }
+}
+ACT['cv-dup'] = el => cvDupRun({ key: el.dataset.k });
+ACT['cv-dupgrp'] = el => cvDupRun({ section: el.dataset.s, group: el.dataset.g });
+ACT['cv-linked'] = el => toast(el.dataset.tip);
 function cvGrow(el) { el.style.height = 'auto'; el.style.height = Math.max(36, el.scrollHeight + 2) + 'px'; }
 function cvGrowAll() { $$('.cv-txt', $('#cvPane')).forEach(cvGrow); }
 INP['cv-grow'] = el => cvGrow(el);
@@ -4892,7 +5050,7 @@ ACT['cv-na'] = async el => {
 ACT['cv-addopen'] = el => {
   /* 2.1.0: the Add row at the top did nothing in a section with categories (its form only appeared under uncategorised lines). It now opens in the first category, where the category can be changed. */
   const s = el.dataset.s; let g = el.dataset.g || '';
-  if (el.dataset.top) { const gs = uniq(cvRows().filter(r => r.section === s && r.group && r.group !== 'Crew' && r.group !== 'Contacts').map(r => r.group)); g = gs[0] || ''; }
+  if (el.dataset.top) { const gs = uniq(cvRows().filter(r => r.section === s && r.group && cvTop(r.group) !== 'Crew' && r.group !== 'Contacts').map(r => r.group)); g = gs[0] || ''; }
   S.canvas.adding = { section: s, group: g, pick: !!el.dataset.top }; cvPane();
   const f = $('.cv-addform'); if (f) f.scrollIntoView({ block: 'center' });
 };
@@ -4901,13 +5059,18 @@ ACT['cv-addx'] = () => { S.canvas.adding = null; cvPane(); };
 INP['cv-addgrp'] = el => { const a = S.canvas.adding; if (!a) return; const typed = ($('#cvAddIn') || {}).value || '', kind = ($('#cvAddKind') || {}).value; a.group = el.value; cvPane(); const i = $('#cvAddIn'); if (i) { i.value = typed; i.focus(); } const kk = $('#cvAddKind'); if (kk && kind) kk.value = kind; };
 /* 2.1.0: a new row shows straight away and saves in the background. It can be filled in once the sheet has it (a second or two). */
 let cvTmpN = 0;
-ACT['cv-add'] = async () => {
+ACT['cv-add'] = () => {
   const a = S.canvas.adding, inp = $('#cvAddIn'); if (!a || !inp) return;
   const label = inp.value.trim(); if (!label) { inp.focus(); return; }
-  const kind = a.group === 'Crew' ? 'crew' : ($('#cvAddKind') || {}).value || 'text';
+  const kind = cvTop(a.group) === 'Crew' ? 'crew' : ($('#cvAddKind') || {}).value || 'text';
+  S.canvas.adding = null;
+  return cvAddLine(a.section, a.group, kind, label);
+};
+async function cvAddLine(section, group, kind, label) {
+  const a = { section, group };
   const id = S.canvas.id, rows = S.canvas.data.rows;   /* rows: where the stand-in goes */
   const tmp = { key: 'x_tmp' + (++cvTmpN), section: a.section, group: a.group, kind, label, value: '', status: '', notes: [], added: true, _tmp: true, _base: '', _pend: 1 };
-  rows.push(tmp); S.canvas.adding = null; cvPane(); cvRail();
+  rows.push(tmp); cvPane(); cvRail();
   const el0 = $(`.cv-row[data-row="${tmp.key}"]`); if (el0) el0.scrollIntoView({ block: 'center' });
   cvStatus('Saving');
   try {
@@ -4922,7 +5085,7 @@ ACT['cv-add'] = async () => {
     const cur = (S.canvas.data || {}).rows || rows, i = cur.indexOf(tmp); if (i >= 0) cur.splice(i, 1);
     if (S.canvas.id === id) { cvPane(); cvRail(); } cvStatus('Not saved', true);
   }
-};
+}
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'cvAddIn') { e.preventDefault(); ACT['cv-add'](); } else if (e.key === 'Escape' && e.target && e.target.id === 'cvAddIn') { e.stopPropagation(); ACT['cv-addx'](); } }, true);
 /* 1.7.4: building a canvas plays each part of the build in turn. It is driven by script, not only by CSS, so it still shows when the device has reduced motion switched on. */
 const CV_BUILD_STEPS = [['details', 'Project details'], ['client', 'Client services'], ['creative', 'Creative'], ['production', 'Production'], ['post', 'Post production'], ['details', 'Final checks']];
@@ -5261,7 +5424,7 @@ function ppmRowHTML(x) {
     return `<div class="ppm-conf" role="alert"><span><b>${esc(tn)} changed this</b> to “${esc(ppmPlain(cf.theirs) || 'nothing')}” while you were editing, so yours (“${esc(ppmPlain(cf.mine) || 'nothing')}”) was not saved.</span><span class="ppm-conf-b"><button class="btn btn-ghost btn-sm" data-act="ppm-keep" data-w="theirs" ${at}>Keep ${esc(tn)}'s</button><button class="btn btn-primary btn-sm" data-act="ppm-keep" data-w="mine" ${at} ${d}>Save mine</button></span></div>`; })() : '';
   return `<div class="ppm-r${ppmDone(r) ? ' done' : ''}" data-pr="${esc(fk)}">
     <button type="button" class="cv-pin on" data-act="ppm-unpin" ${at} title="Unpin from PPM Tasks" aria-label="Unpin ${esc(r.label)}" ${d}><i class="ti ti-pinned"></i></button>
-    <div class="ppm-lab"><b>${esc(r.label)}</b><span class="ppm-tag">${esc(cvSecName(r.section))}${r.group ? ' · ' + esc(r.group) : ''}${r.na ? ' · not needed' : ''}</span></div>
+    <div class="ppm-lab"><b>${esc(r.label)}</b><span class="ppm-tag">${esc(cvSecName(r.section))}${r.group ? ' · ' + esc(cvGrpName(r.group)) : ''}${r.na ? ' · not needed' : ''}</span></div>
     <div class="ppm-val">${ctl}</div>
     <div class="ppm-notes">${notes}</div>
     <div class="ppm-who">${av(x.by, 'av-sm')}<span>${esc(whoN)}<br><small>${when}</small></span></div>${conf}</div>`;
@@ -7151,7 +7314,7 @@ function lnPage(i) {
   if (i === 4) {
     const items = [
       ['ti-users-group', 'Four sections', 'Client services, Creative, Production and Post, each with its own lead.'],
-      ['ti-list-check', 'Grouped by phase', 'Every line sits under Planning, Crew, On the day or Wrap.'],
+      ['ti-list-check', 'Grouped by what the work is', 'Every line sits in a clear category, from Dates and location to Crew, Call sheet and safety and Wrap.'],
       ['ti-report-money', 'Quick links', 'Budget, Estimate, Gantt, Deck, Call sheet and Frame.io, one click away.'],
       ['ti-message-circle', 'Notes on every line', 'Context and conversation stay with the work, not in Slack.'],
       ['ti-checklist', 'Progress, section by section', 'Each section fills in as lines get answered, so you can see what is left at a glance.'],
