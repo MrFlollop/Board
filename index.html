@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>🟢 BOARD</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wLk4G3yhElFrzc4d6TnM90PQ3eY06NlvVSfbgiEBMZ0=' 'sha256-SdDTi+G/RklKVCzo9z99xjnHUJNCSjKTaTSwxfzFAOA=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wLk4G3yhElFrzc4d6TnM90PQ3eY06NlvVSfbgiEBMZ0=' 'sha256-vLmwYyYc8zAEevDUCS7qoVGFYrmPhqUqkxWhf5ciQ/E=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
@@ -756,6 +756,8 @@ input[type=color] { width: 40px; height: 32px; padding: 2px; border: 0.5px solid
 .rn-fix { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 0.5px solid var(--color-border-tertiary); }
 .rn-fix:first-child { border-top: 0; }
 .rn-fix > i { color: var(--stp); margin-top: 1px; flex: none; }
+.rn-ver:not(:first-child) { margin-top: 18px; }
+.rn-v.rn-vin { min-width: 0; display: inline-block; margin-left: 8px; font-weight: 500; font-size: 11px; }
 .rn-v { min-width: 38px; font-size: 12px; font-weight: 600; color: var(--color-text-secondary); margin-top: 1px; flex: none; }
 
 /* ---------- mobile ---------- */
@@ -1184,6 +1186,22 @@ h1, h2, h3, h4, .btn, .lbl, .big, .stage-title, .page-title, .brand-name, .brand
 .ppm-ok { color: var(--color-text-success); font-weight: 800; }
 .ppm-conf { grid-column: 2 / -1; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 9px 12px; border-radius: var(--r-md); background: var(--warn-bg); font-size: 12.5px; }
 .ppm-conf b { color: var(--color-text-warning); }
+/* 2.3.2: department filter (Oli) */
+.ppm-dept { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 10px 20px; border-bottom: 0.5px solid var(--color-border-tertiary); background: var(--color-background-secondary); }
+.ppm-dl { font-family: var(--font-head); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--color-text-secondary); margin-right: 4px; }
+.ppm-dp { display: inline-flex; align-items: center; gap: 6px; border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); border-radius: var(--r-pill); padding: 4px 6px 4px 12px; font-size: 12px; font-weight: 700; color: var(--color-text-primary); transition: background .12s, border-color .12s; }
+.ppm-dp.all { padding-right: 12px; }
+.ppm-dp:hover { border-color: var(--stp); }
+.ppm-dp.zero { color: var(--color-text-secondary); }
+.ppm-dn { min-width: 20px; padding: 1px 6px; border-radius: var(--r-pill); background: var(--color-background-tertiary); color: var(--color-text-secondary); font-size: 11px; font-weight: 800; text-align: center; }
+.ppm-dp.on { background: var(--stp); border-color: var(--stp); color: #fff; }
+.ppm-dp.on .ppm-dn { background: rgba(255,255,255,.25); color: #fff; }
+.ppm-cat { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 12px; color: var(--color-text-secondary); }
+.ppm-clear { border: 0; background: none; color: var(--stp); font-size: 12px; font-weight: 700; padding: 4px 6px; }
+.ppm-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; background: var(--color-text-secondary); }
+.ppm-dot.s-client { background: #7C5CFF; } .ppm-dot.s-creative { background: var(--stp); } .ppm-dot.s-production { background: #F08A24; } .ppm-dot.s-post { background: #14A0A0; }
+@media (prefers-reduced-motion: reduce) { .ppm-dp { transition: none; } }
+@media (max-width: 760px) { .ppm-dept { padding: 10px 14px; } .ppm-cat { margin-left: 0; width: 100%; } }
 .ppm-conf-b { display: flex; gap: 6px; margin-left: auto; }
 body.cv-solo #modalScrim { background: var(--color-background-secondary); opacity: 1; }
 @media (max-width: 860px) {
@@ -1325,7 +1343,75 @@ body.cv-solo #modalScrim { background: var(--color-background-secondary); opacit
 .cv-ctl .inp::placeholder, .cv-link .inp::placeholder, .cv-contact .inp::placeholder, .cv-crew .inp::placeholder { color: var(--color-text-danger); opacity: .85; font-weight: 600; }
 .cv-ctl .inp[disabled]::placeholder { color: var(--color-text-secondary); font-weight: 500; }
 .cv-fmt { position: fixed; z-index: 120; display: flex; gap: 2px; padding: 3px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary, var(--color-border-tertiary)); border-radius: var(--r-md); box-shadow: 0 4px 14px rgba(0,0,0,.14); }
+/* 2.3.1 time tracking */
+.tt-btn { display: flex; align-items: center; width: 100%; min-height: 28px; padding: 0 6px; border: 0; background: transparent; border-radius: 6px; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.tt-btn:hover { background: var(--color-background-secondary); }
+.tt-btn.ro { cursor: default; }
+.tt-bar { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; }
+.tt-track { position: relative; flex: 1; min-width: 40px; height: 6px; border-radius: 3px; background: var(--color-background-tertiary, rgba(127,127,127,.18)); overflow: hidden; }
+.tt-bar.big .tt-track { height: 10px; border-radius: 5px; }
+.tt-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: #69D196; }
+.tt-fill.near { background: #F4BF73; }
+.tt-fill.over { background: #E5484D; }
+.tt-band { position: absolute; top: 0; bottom: 0; background: rgba(0,0,0,.28); min-width: 2px; }
+.tt-lbl { flex: none; font-size: 11px; font-weight: 600; color: var(--color-text-secondary); white-space: nowrap; }
+.tt-lbl.over { color: #E5484D; }
+.tt-set { font-size: 12px; color: var(--color-text-secondary); }
+.tt-pop { display: flex; flex-direction: column; gap: 8px; padding: 10px; width: 260px; }
+.tt-pop h5 { margin: 0; font-size: 13px; }
+.tt-pop label { display: flex; flex-direction: column; gap: 4px; }
+.tt-pop .acts { display: flex; justify-content: flex-end; gap: 6px; }
+.tt-when { font-size: 11px; }
+.tt-list { display: flex; flex-direction: column; gap: 6px; padding: 12px 20px; }
+.tt-item { display: grid; grid-template-columns: minmax(200px, 1.3fr) minmax(220px, 2fr) 90px 90px 140px; gap: 14px; align-items: center; padding: 10px 12px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--r-md); background: var(--color-background-primary); }
+.tt-item.over { border-left: 3px solid #E5484D; }
+.tt-nm { display: flex; flex-direction: column; min-width: 0; }
+.tt-nm .muted { font-size: 11px; }
+.tt-open { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; text-align: left; cursor: pointer; color: var(--color-text-primary); }
+.tt-open:hover { text-decoration: underline; }
+.tt-n { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.tt-arch { display: flex; align-items: center; gap: 8px; width: 100%; padding: 0 6px; }
+.tt-dw { flex: 1; margin-left: 12px; max-width: 240px; }
+.cv-linked-s { flex: none; font-size: 10px; }
+.cv-ttl { display: flex; align-items: center; gap: 8px; }
+.cv-ttl .inp { max-width: 200px; }
+.cv-ttl .tt-bar { max-width: 260px; }
+.cv-notew { display: flex; align-items: flex-start; gap: 4px; }
+.cv-notew > .cv-rt { flex: 1; min-width: 0; }
+.cv-notedel { opacity: 0; transition: opacity .15s; }
+.cv-notew:hover .cv-notedel, .cv-notedel:focus { opacity: 1; }
+.cv-del:hover { color: #E5484D; }
+.cv-cfm { display: flex; flex-direction: column; gap: 8px; padding: 10px; max-width: 260px; font-size: 13px; }
+.cv-cfm .acts { display: flex; justify-content: flex-end; gap: 6px; }
+@media (max-width: 860px) { .tt-item { grid-template-columns: 1fr 1fr; } .tt-main { grid-column: 1 / -1; } }
+/* 2.3.1 budget builder */
+.sc-wrap { padding: 14px 20px; display: flex; flex-direction: column; gap: 14px; max-width: 1200px; }
+.sc-top { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(260px, 360px); gap: 14px; align-items: start; }
+.sc-in { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.sc-in > .lbl { grid-column: 1 / -1; }
+.sc-f { display: flex; flex-direction: column; gap: 4px; }
+.sc-f .muted { font-size: 11px; }
+.sc-sum { position: sticky; top: 0; display: flex; flex-direction: column; gap: 6px; }
+.sc-big { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+.sc-big b { font-size: 26px; color: var(--stp); }
+.sc-kv { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.sc-sep { height: 0.5px; background: var(--color-border-tertiary); margin: 4px 0; }
+.sc-tbl { overflow-x: auto; }
+.sc-t { width: 100%; border-collapse: collapse; font-size: 12px; }
+.sc-t th { text-align: left; font-weight: 600; color: var(--color-text-secondary); padding: 6px; border-bottom: 0.5px solid var(--color-border-tertiary); white-space: nowrap; }
+.sc-t td { padding: 3px 6px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.sc-t .num { text-align: right; white-space: nowrap; }
+.sc-t tfoot td { font-weight: 600; border-bottom: 0; padding-top: 8px; }
+.sc-t .sc-n { width: 84px; height: 28px; font-size: 12px; padding: 0 6px; }
+.sc-t tr.sc-zero td { color: var(--color-text-secondary); }
+.sc-t tr.sc-zero .sc-n { opacity: .6; }
+.sc-t tr.sc-ed td:first-child { color: var(--stp); font-weight: 600; }
+.sc-proj { max-width: 320px; }
+@media (max-width: 860px) { .sc-top { grid-template-columns: 1fr; } .sc-in { grid-template-columns: 1fr; } }
 .cv-fmt[hidden] { display: none; }
+.cv-fmt .cv-fmt-url { width: 220px; height: 26px; font-size: 12px; padding: 0 8px; border: 0.5px solid var(--color-border-tertiary); border-radius: 6px; }
+.cv-fmt .cv-fmt-url[hidden] { display: none; }
+.cv-rt a, a.cv-a { color: var(--stp); text-decoration: underline; cursor: pointer; }
 .cv-fmt button { width: 28px; height: 26px; border: 0; background: transparent; border-radius: 6px; font-size: 14px; cursor: pointer; color: var(--color-text-primary); }
 .cv-fmt button:hover { background: var(--color-background-tertiary); }
 .cv-ynrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -1749,6 +1835,8 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
 .cv-linked { border: 0; display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: var(--stp); background: var(--stp-alpha); border-radius: var(--r-pill); padding: 0 7px; line-height: 17px; margin-left: 5px; vertical-align: 1px; white-space: nowrap; cursor: help; font-family: inherit; }
 .cv-hint:empty { display: none; }
 .cv-linked .ti { font-size: 11px; }
+.cv-crewlink { color: var(--stp); }   /* 2.3.1: crew references are pink, like Linked */
+.cv-crewlink i { color: var(--stp); }
 .cv-crewlink { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .cv-crewlink b { font-weight: 800; }
 .cvst-Confirmed { color: var(--color-text-success); } .cvst-Pencilled { color: var(--color-text-warning); } .cvst-Missing { color: var(--color-text-danger); }
@@ -1782,7 +1870,7 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
    index.html and the backend are identical in every environment. Which environment this is comes from the backend (env in its replies).
    config.json may also carry "env" (leave it out for live). It only decides which saved-state keys this browser uses, and it is checked against the backend. ---- */
 let API = '';
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.3.2';
 /* 1.0.0: the launch welcome shows once to each person on their first sign-in at this version. Patch builds (1.0.1 and so on) do not repeat it.
    Change this number when you want a big welcome like this again. */
 const WELCOME_VER = '1.9.0';
@@ -2385,6 +2473,8 @@ function applyBootstrap(d) {
   S.me = d.me; S.people = cleanList(d.people, 'person'); S.depts = cleanList(d.departments, 'department'); S.cfg = Object.assign(S.cfg, d.config);
   applyLabels(S.cfg);
   S.projects = cleanList(d.projects, 'project').map(cleanProject); S.version = d.version; S.canvasOk = !!d.canvas_ok; S.pinsOk = !!d.pins_ok;
+  S.ttOk = !!d.tt_ok; S.scopesOk = !!d.scopes_ok; S.delOk = !!d.del_ok;   /* 2.3.1 */
+  S.estUrl = /^https:\/\/drive\.google\.com\//.test(String(d.estimates_url || '')) ? String(d.estimates_url) : 'https://drive.google.com/drive/folders/1farRitXNjPars-oUxR-7pvyI0PhJ35xw';
   if (d.readonly_key !== undefined) S.adminKey = d.readonly_key;
   S.photosOn = !!d.photos_ok;
   if (S._festReady) { try { applyFest(); } catch (e) {} }
@@ -2415,7 +2505,7 @@ function renderHealthBar() {
 let refreshing = false;
 async function refresh() {
   if (refreshing || S.readonly) return; refreshing = true;
-  try { await chain; const d = await api('bootstrap'); applyBootstrap(d); if (!inflight) setSync('saved'); softRender(); } catch (e) { if (/reach|too long/i.test(e.message)) setSync('offline'); } finally { refreshing = false; }
+  try { await chain; const d = await api('bootstrap'); S._bootData = d; applyBootstrap(d); if (!inflight) setSync('saved'); softRender(); } catch (e) { if (/reach|too long/i.test(e.message)) setSync('offline'); } finally { refreshing = false; }
 }
 function typing() { const a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.closest('.content') && a.type !== 'checkbox'); }
 function softRender() {
@@ -2476,16 +2566,18 @@ const NAV = [
   { id: 'ppm', label: 'PPM Tasks', icon: 'ti-pin', group: 'Tools', team: 1, pins: 1, isNew: NEW_UNTIL },   /* 2.2.0: Bee's idea. Only once the backend knows pins. 2.3.0: top of Tools. */
   { id: 'timeline', label: 'Edit capacity', icon: 'ti-calendar-stats', group: 'Tools' },
   { id: 'pods', label: 'Pod capacity', icon: 'ti-users-group', group: 'Tools', team: 1, beta: 1 },
+  { id: 'tt', label: 'Time tracking', icon: 'ti-clock-hour-4', group: 'Tools', team: 1, beta: 1, tt: 1 },   /* 2.3.1 (Monika) */
+  { id: 'scope', label: 'Budget builder', icon: 'ti-calculator', group: 'Tools', team: 1, beta: 1, scopes: 1 },   /* 2.3.1, from Bryony's scoping sheet */
   { id: 'budgets', label: 'Budgets', icon: 'ti-report-money', group: 'Tools', team: 1, beta: 1 },   /* team:1 = editors and above. Freelancers have no login, so they never see it. */
   { id: 'finance', label: 'Invoicing', icon: 'ti-receipt-pound', group: 'Tools', team: 1 },   /* 1.7.2: moved under Tools */
   { id: 'codes', label: 'Code generator', icon: 'ti-barcode', group: 'Tools', team: 1 },
   { id: 'canvases', label: 'Canvas archive', icon: 'ti-layout-grid', group: 'Tools', isNew: NEW_UNTIL },
   { id: 'settings', label: 'Admin settings', icon: 'ti-settings', admin: true, group: 'Admin' }
 ];
-const TITLES = { mine: 'My projects', pipeline: 'Project board', closeout: 'Out processing', finance: 'Invoicing', archive: 'Archive', timeline: 'Edit capacity', pods: 'Pod capacity (beta)', budgets: 'Budgets (beta)', codes: 'Code generator', canvases: 'Canvas archive', ppm: 'PPM Tasks', settings: 'Admin settings', board: 'Live projects', me: 'My settings' };
+const TITLES = { mine: 'My projects', pipeline: 'Project board', closeout: 'Out processing', finance: 'Invoicing', archive: 'Archive', timeline: 'Edit capacity', pods: 'Pod capacity (beta)', budgets: 'Budgets (beta)', tt: 'Time tracking (beta)', scope: 'Budget builder (beta)', codes: 'Code generator', canvases: 'Canvas archive', ppm: 'PPM Tasks', settings: 'Admin settings', board: 'Live projects', me: 'My settings' };
 const brandName = () => `<span class="brand-name"><span class="brand-main"><span class="brand-dot"></span>BOARD</span></span>`;   /* 1.9.0: out of beta, so the BETA label under the name is gone. Pod capacity and Budgets keep their own beta tags. */
 const brandRow = light => `<span class="brand-row">${logoHTML(light)}${brandName()}</span>`;
-const navOk = n => (!n.admin || isAdmin()) && (!n.team || seesMoney()) && (!n.pins || (S.pinsOk && S.canvasOk));
+const navOk = n => (!n.admin || isAdmin()) && (!n.team || seesMoney()) && (!n.pins || (S.pinsOk && S.canvasOk)) && (!n.tt || S.ttOk) && (!n.scopes || S.scopesOk);
 const navItems = () => NAV.filter(navOk);
 function renderShell() {
   const app = $('#app');
@@ -2619,11 +2711,11 @@ function route() {
 }
 addEventListener('hashchange', route);
 
-const FIXED = { codes: 1, pipeline: 1, mine: 1, timeline: 1, closeout: 1, archive: 1, settings: 1, board: 1, finance: 1, pods: 1, budgets: 1, canvases: 1, ppm: 1 };
+const FIXED = { tt: 1, scope: 1, codes: 1, pipeline: 1, mine: 1, timeline: 1, closeout: 1, archive: 1, settings: 1, board: 1, finance: 1, pods: 1, budgets: 1, canvases: 1, ppm: 1 };
 function renderView() {
   const c = $('#content'); if (!c) return;
   const old = $('#vb'), sx = old ? old.scrollLeft : c.scrollLeft, sy = old ? old.scrollTop : c.scrollTop, same = S._lastView === S.view; S._lastView = S.view;
-  const fn = { mine: viewMine, pipeline: viewPipeline, closeout: viewCloseout, finance: viewFinance, archive: viewArchive, timeline: viewEditCapacity, pods: viewPods, budgets: viewBudgets, codes: viewCodes, canvases: viewCanvases, ppm: viewPpm, settings: viewSettings, board: viewPipeline, me: viewMe }[S.view];
+  const fn = { mine: viewMine, pipeline: viewPipeline, closeout: viewCloseout, finance: viewFinance, archive: viewArchive, timeline: viewEditCapacity, pods: viewPods, budgets: viewBudgets, tt: viewTt, scope: viewScope, codes: viewCodes, canvases: viewCanvases, ppm: viewPpm, settings: viewSettings, board: viewPipeline, me: viewMe }[S.view];
   c.className = 'content' + (FIXED[S.view] ? ' fixed' : '');
   c.innerHTML = fn ? fn() : '';
   musicSync();
@@ -2695,7 +2787,7 @@ ACT.signout = () => signOut();
 ACT.reload = () => hardReload();
 ACT.theme = () => { closePop(); setThemePref(isDark() ? 'light' : 'dark'); };
 ACT.more = el => {
-  const items = NAV.filter(n => (seesMoney() ? ['timeline', 'pods', 'budgets', 'archive', 'codes', 'settings'] : []).includes(n.id) && navOk(n));
+  const items = NAV.filter(n => (seesMoney() ? ['timeline', 'tt', 'scope', 'pods', 'budgets', 'archive', 'codes', 'settings'] : []).includes(n.id) && navOk(n));
   openPop(el, items.map(n => `<button data-act="go" data-v="${n.id}"><i class="ti ${n.icon}"></i>${n.label}${n.beta ? ' (beta)' : navNew(n) ? ' (new)' : ''}</button>`).join('') +
     `<div class="sep"></div><button data-act="theme">${themeBtn()}</button><button data-act="releasenotes"><i class="ti ti-notes"></i>Release notes</button><button data-act="feedback"><i class="ti ti-message-circle"></i>Feedback</button><button data-act="go" data-v="me"><i class="ti ti-settings"></i>My settings</button><button data-act="signout"><i class="ti ti-logout"></i>Sign out</button><div class="sep"></div><div class="tagline tagline-i" style="padding:6px 10px">${LOVE}</div>`);
 };
@@ -2844,9 +2936,15 @@ async function fetchLogin(user, pass) {
 async function loadApp() {
   const quiet = rfxOn();
   $('#app').innerHTML = quiet ? `<div class="skeleton">${brandRow()}<div>Loading</div></div>` : ldHTML();
-  const ld = quiet ? null : ldRun();
+  /* 2.3.1: a canvas popped out into its own window borrows the board (and the canvas, if it is open) from the window that opened it,
+     so it skips the slow first load. It still checks the canvas for changes straight after. */
+  const soloM = /^#\/canvas\/([^/?#]+)/.exec(location.hash || ''); let d = null;
+  if (soloM) { try { const o = window.opener, s = o && o !== window && typeof o.boardShare === 'function' ? JSON.parse(o.boardShare(decodeURIComponent(soloM[1])) || 'null') : null;
+    if (s && s.boot && s.v === APP_VERSION) { d = s.boot; if (s.canvas && s.canvas.rows) cvCache[decodeURIComponent(soloM[1])] = { data: s.canvas, at: Date.now() }; } } catch (e) { d = null; } }
+  const ld = quiet || d ? null : ldRun();
   phRestore();
-  let d; try { d = await api('bootstrap'); } catch (e) { if (ld) ld.stop(); throw e; }
+  if (!d) { try { d = await api('bootstrap'); } catch (e) { if (ld) ld.stop(); throw e; } }
+  S._bootData = d;
   applyBootstrap(d); store.del('board_upd_reloads');
   if (ld) await ld.finish();   /* 1.9.0: the last ticks, then in */
   renderShell();
@@ -2858,6 +2956,7 @@ async function loadApp() {
   const after = () => whatsNew();
   /* 1.9.1: the out of beta celebration (once per person per browser), then the tour. Otherwise the hyperspace arrival for a new version, then what is new. */
   /* 2.1.0: a new version goes straight to the full-screen release notes (hyperspace, the version, then the notes), one moment instead of two. */
+  if (soloM) return;   /* 2.3.1: a popped-out canvas never shows the launch or the release notes over the canvas */
   if (launchDue()) launchOpen(); else after();
 }
 
@@ -2917,6 +3016,22 @@ function forceUpdate(v, tries) {
    The page only ever shows the CURRENT release line (APP_VERSION 1.4.x shows 1.4, and so on), so this list can keep growing without the page getting longer. */
 const FIX_MAX = 160;
 const WHATS_NEW = [
+  ['2.3.2', [
+    ['ti-filter', 'PPM Tasks by department', 'Pills along the top of PPM Tasks show just Client services, Creative, Production or Post production, with a count on each. Pick more than one to combine them, or pick one and narrow it to a category such as Crew. BOARD remembers your choice for you on this computer.', ['Oli']]
+  ]],
+  ['2.3.1', [
+    ['ti-clock-hour-4', 'Time tracking, in one place', 'Every project has a time tracking estimate and time tracked. A bar next to Timeline on the Project board shows one against the other; click it to update both. Tools > Time tracking (beta) lists everything in post production, with when it was last updated. The canvas and the Archive show the same numbers, marked Linked.', ['Monika']],
+    ['ti-calculator', 'Budget builder (beta)', 'Rough out a shoot budget inside a project: pick the size, days and extras, and it builds the costs, the recommended quote and the profit. Copy the costs at the end to paste into an estimate.', ['Bryony']],
+    ['ti-trash', 'Delete lines and notes you added', 'Lines you added to a canvas, and notes, now have a delete button.', ['Oli']],
+    ['ti-link', 'Links in canvas notes', 'A link button sits next to bold and italic (or press Cmd+K), and links in notes open with a click.', ['Emma']],
+    ['ti-hash', 'Your own project code', 'You can now edit your own project code when you set up a project. It still starts with the client code.', ['Emma']],
+    ['ti-users', 'Edit capacity, in a better order', 'Shows Sunday Treat editors first at the top and then freelancers underneath, to help with planning capacity.', ['Oli']],
+    ['ti-checklist', 'Out processing, simpler', 'Referral is gone from Out processing, which may make it faster. On Client Board is now Client Radar, Yes or No, and either answer counts.', ['Kurt']],
+    ['ti-folder', 'Estimates, one click away', 'The Estimate quick link has a button to the Estimates folder.', ['Bryony']],
+    ['ti-app-window', 'Faster canvas pop-out', 'A canvas in its own window opens faster. We are working on a much faster fix.', ['Oli']],
+    ['ti-history', 'Release notes back to 2.0', 'Release notes now go all the way back to 2.0, since the last major ship.', ['Oli']],
+    ['ti-sparkles', 'And a bunch of smaller fixes', 'Canvas categories start folded. Canvases open and save faster, and are now in the nightly backup. New projects start on Estimate pending. The Project board is slimmer: project code, budget, margin and invoicing live in the project and on Invoicing. Linked crew names are pink.']
+  ]],
   ['2.3.0', [
     ['ti-movie', 'Production, rebuilt', 'Crew is grouped by department, and the camera team sits together: DOP, A, B and C camera operators, camera assistant, 1st AC and 2nd AC.', ['Oli']],
     ['ti-users', 'Everyone gets their own status', 'Each crew line has its own Confirmed, Pencilled or Missing, so three camera operators can be at three stages. Add another in one click.', ['Michael']],
@@ -3137,7 +3252,7 @@ const WHATS_NEW = [
 /* The release line is the first two numbers of a version (1.3 for 1.3.2). A feature release is x.x.0 and carries rows, so it always leads.
    Fix releases (x.x.1 and up) are one row per version, newest first, with one line per change. The pop-up and the Release notes button show the same thing. */
 const lineOf = v => String(v).split('-')[0].split('.').slice(0, 2).join('.');
-const isFeature = g => /\.0$/.test(String(g[0]).split('-')[0]) && Array.isArray(g[1]) && Array.isArray(g[1][0]) && /^ti-/.test(String(g[1][0][0]));
+const isFeature = g => Array.isArray(g[1]) && Array.isArray(g[1][0]) && /^ti-/.test(String(g[1][0][0]));
 const isFix = g => !isFeature(g);
 const fixLines = g => typeof g[1] === 'string' ? [[g[1], g[2]]] : (g[1] || []).map(l => typeof l === 'string' ? [l] : l);
 const thanksText = by => {
@@ -3150,31 +3265,31 @@ function lineGroups(line) {
   const main = gs.filter(isFeature), fixes = gs.filter(isFix).sort((a, b) => vcmp(b[0], a[0]));
   return { main, fixes };
 }
+/* 2.3.1: one heading per release line (BOARD 2.3), then every version in it, newest first. Headline rows carry their version.
+   Fixes that sit next to each other share one grey box. */
 function notesBlock(line, seen) {
-  const { main, fixes } = lineGroups(line);
-  const isNew = v => seen && vcmp(v, seen) > 0;
-  /* 1.5.2: no Current or New badges. The version in the title and newest-first order already say what is latest. */
-  const badges = g => '';
-  const rows = g => g[1].map(w => `<div class="row rn-row"><i class="ti ${esc(w[0])}"></i><div><b>${esc(w[1])}</b>${thanksTag(w[3])}<div class="muted">${esc(w[2])}</div></div></div>`).join('');
-  const label = (g, gap) => `<div class="rn-ver lbl"${gap ? ' style="margin-top:14px"' : ''}>Headline features in ${esc(line)}</div>`;
-  const fix = g => `<div class="rn-fix"><span class="rn-v">${esc(g[0])}</span><i class="ti ti-tool"></i><div class="rn-fl">${fixLines(g).map(l => `<div class="muted">${esc(l[0])}${thanksTag(l[1])}</div>`).join('')}</div>${badges(g)}</div>`;
-  /* 1.5.0: fixes and tweaks lead, newest version first, and the big features of the line sit underneath */
-  return (fixes.length ? `<div class="rn-ver lbl">Fixes and tweaks</div><div class="rn-fixes">${fixes.map(fix).join('')}</div>` : '') +
-    main.map(g => label(g, fixes.length) + rows(g)).join('');
+  const gs = WHATS_NEW.filter(g => lineOf(g[0]) === line).sort((a, b) => vcmp(b[0], a[0]));
+  const fixRow = g => `<div class="rn-fix"><span class="rn-v">${esc(g[0])}</span><i class="ti ti-tool"></i><div class="rn-fl">${fixLines(g).map(l => `<div class="muted">${esc(l[0])}${thanksTag(l[1])}</div>`).join('')}</div></div>`;
+  const featRows = g => g[1].map(w => `<div class="row rn-row"><i class="ti ${esc(w[0])}"></i><div><b>${esc(w[1])}</b><span class="rn-v rn-vin">${esc(g[0])}</span>${thanksTag(w[3])}<div class="muted">${esc(w[2])}</div></div></div>`).join('');
+  let out = `<div class="rn-ver lbl">BOARD ${esc(line)}</div>`, run = [];
+  const flush = () => { if (run.length) out += `<div class="rn-fixes">${run.map(fixRow).join('')}</div>`; run = []; };
+  gs.forEach(g => { if (isFeature(g)) { flush(); out += featRows(g); } else run.push(g); });
+  flush();
+  return out;
 }
-/* 2.1.1: the release line before this one (2.0 under 2.1), underneath and in the same scroll, so the last big release is never lost */
-function prevLineBlock(line) {
-  const prev = WHATS_NEW.map(g => lineOf(g[0])).find(l => vcmp(l + '.0', line + '.0') < 0);
-  return prev ? `<div class="rn-prev"><div class="rn-ver lbl">Before that: BOARD ${esc(prev)}</div>${notesBlock(prev, null)}</div>` : '';
+/* every release line of the current major version, newest first: in 2.x that runs from 2.3 back to 2.0 */
+function notesLines() {
+  const major = String(APP_VERSION).split('.')[0], seen = {};
+  return WHATS_NEW.map(g => lineOf(g[0])).filter(l => l.split('.')[0] === major && vcmp(l + '.0', lineOf(APP_VERSION) + '.0') <= 0 && !seen[l] && (seen[l] = 1)).sort((a, b) => vcmp(b + '.0', a + '.0'));
 }
 /* shown once per new build on this browser: the whole of the current release line, with anything new since you last looked tagged New */
 function notesModal(seen, closeLabel, warp, head) {
   const line = lineOf(APP_VERSION);
   if (!WHATS_NEW.some(g => lineOf(g[0]) === line)) return false;
-  const hasFixes = lineGroups(line).fixes.length > 0;
+  /* 2.3.1: all the way back to 2.0, one heading per line. Feedback lives in My settings, so no button here. */
   openModal(`<h3>What's new in BOARD<span class="rn-vpill">v${esc(APP_VERSION)}</span>${pgTag()}</h3>
-    <div class="rn-list">${notesBlock(line, seen)}${prevLineBlock(line)}</div>
-    <div class="actions"><button class="btn btn-plain" data-act="feedback"><i class="ti ti-message-circle"></i>Send feedback</button><button class="btn btn-primary" data-act="closemodal">${closeLabel}</button></div>`, warp ? 'wide hs-in' : 'wide');
+    <div class="rn-list">${notesLines().map(l => notesBlock(l, seen)).join('')}</div>
+    <div class="actions"><button class="btn btn-primary" data-act="closemodal">${closeLabel}</button></div>`, warp ? 'wide hs-in' : 'wide');
   if (warp) warpScrim(head);   /* 1.5.0: the pink hyperspace jump behind the pop-up. Clicking anywhere outside the box closes it. 2.1.0: with the version flying in above it. */
   return true;
 }
@@ -3345,19 +3460,17 @@ document.addEventListener('pointerdown', e => {
 const PIPE_COLS = [
   { k: 'name', l: 'Project', w: 300, min: 140, sticky: 1 },
   { k: 'client', l: 'Client', w: 170 },
-  { k: 'project_code', l: 'Project code', w: 190, priv: 1 },
   { k: 'status', l: 'Status', w: 200 },
   { k: 'lead', l: 'Account', tip: 'Account lead (AL cover shows in front)', w: 100, min: 64, cc: 1 },
   { k: 'creative', l: 'Creative', tip: 'Creative lead', w: 100, min: 64, cc: 1 },
   { k: 'production', l: 'Production', tip: 'Production lead', w: 108, min: 72, cc: 1 },
   { k: 'edit', l: 'Edit', tip: 'Edit lead', w: 100, min: 60, cc: 1 },
   { k: 'timeline', l: 'Timeline', tip: 'Timeline', w: 200, date: 1, cc: 1 },
-  { k: 'budget', l: 'Budget', w: 120, num: 1, priv: 1 },
-  { k: 'margin', l: 'Target PM', tip: 'Target profit margin', w: 120, num: 1, priv: 1 },
-  { k: 'invoicing', l: 'Invoicing', w: 190, priv: 1 },
+  /* 2.3.1: project code, budget, target PM and invoicing are off the board (they live in the project panel, the canvas and Invoicing). Time tracking is on (Monika). */
+  { k: 'tt', l: 'Time tracking', tip: 'Time tracked against the estimate. Click to update.', w: 170, nosort: 1, tt: 1 },
   { k: 'act', l: '', w: 52, min: 52, nosort: 1, noresize: 1 }
 ];
-function pipeCols() { return withFirst(PIPE_COLS.filter(c => (!c.ed || canEdit()) && (!c.priv || seesMoney()))); }
+function pipeCols() { return withFirst(PIPE_COLS.filter(c => (!c.ed || canEdit()) && (!c.priv || seesMoney()) && (!c.tt || (S.ttOk && !S.readonly)))); }
 function pipeVal(p, k) {
   if (LEAD_ROLES.some(r => r[0] === k)) return norm((personById(leadOf(p, k)) || {}).name);
   if (k === 'timeline') return epOf(p).s || '';
@@ -3448,6 +3561,119 @@ function marginCell(p, ed) {
   return ed ? `<div class="pct-wrap"><input type="number" step="any" class="cell-inp num ${marginCls(m)}" data-chg="fin" data-id="${p.id}" data-k="profit_margin" value="${esc(pm0(m))}" placeholder="0"><span>%</span></div>`
     : `<span class="cell-txt num ${marginCls(m)}">${m == null ? '' : esc(pm0(m)) + '%'}</span>`;
 }
+/* ================= 2.3.1 Time tracking (Monika) =================
+   Two values on every project line: tt_est (hours, or a range like 40-60) and tt_used (hours tracked). The server stamps tt_at when either changes.
+   A bar on the Project board, Tools > Time tracking (beta), the project panel, the canvas and the Archive all show the same two numbers. */
+const ttRange = v => {
+  const s = String(v == null ? '' : v).trim().replace(/\s*(hours?|hrs?|h)\s*$/i, '').replace(/\s*(to|–|—)\s*/gi, '-').replace(/\s+/g, '');
+  const m = /^(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?$/.exec(s); if (!m) return null;
+  let a = Number(m[1]), b = m[2] !== undefined ? Number(m[2]) : a; if (b < a) [a, b] = [b, a];
+  return { lo: a, hi: b, text: a === b ? String(a) : a + '-' + b };
+};
+const ttUsed = p => { const n = p && p.tt_used !== '' && p.tt_used != null ? Number(p.tt_used) : NaN; return isNaN(n) ? null : n; };
+const ttHas = p => !!(p && (String(p.tt_est || '').trim() || ttUsed(p) != null));
+const hrs = n => (Math.round(n * 10) / 10).toLocaleString('en-GB') + 'h';
+/* state: ok (under the low end), near (inside the range, or within 10% of a single estimate), over (past the top) */
+function ttState(p) {
+  const r = ttRange(p.tt_est), u = ttUsed(p);
+  if (!r || u == null) return '';
+  if (u > r.hi) return 'over';
+  if (u >= (r.lo === r.hi ? r.hi * 0.9 : r.lo)) return 'near';
+  return 'ok';
+}
+function ttWhen(p) {
+  const at = String(p.tt_at || ''); if (!at) return '';
+  const d = at.slice(0, 10), t = at.slice(11, 16);
+  return d === todayStr() ? 'today' + (t ? ' at ' + t : '') : fdate(d);
+}
+function ttBar(p, opts = {}) {
+  const r = ttRange(p.tt_est), u = ttUsed(p), st = ttState(p);
+  if (!r && u == null) return opts.empty || '';
+  const top = Math.max(r ? r.hi : 0, u || 0, 1) * 1.15;
+  const pct = n => Math.max(0, Math.min(100, n / top * 100)).toFixed(1) + '%';
+  const band = r ? `<i class="tt-band" style="left:${pct(r.lo)};width:${r.hi > r.lo ? `calc(${pct(r.hi)} - ${pct(r.lo)})` : '2px'}"></i>` : '';
+  const fill = u != null ? `<i class="tt-fill ${st}" style="width:${pct(u)}"></i>` : '';
+  const label = `${u != null ? hrs(u) : '?'} / ${r ? r.text + 'h' : 'no estimate'}`;
+  return `<span class="tt-bar${opts.big ? ' big' : ''}"><span class="tt-track">${fill}${band}</span><span class="tt-lbl ${st}">${esc(label)}</span></span>`;
+}
+const ttTip = p => { const r = ttRange(p.tt_est), u = ttUsed(p), w = ttWhen(p);
+  return `Time tracked ${u != null ? hrs(u) : 'not set'} against an estimate of ${r ? r.text + ' hours' : 'not set'}${w ? '. Updated ' + w : ''}.`; };
+function ttCell(p, ed) {
+  if (isProxy(p)) return '<span class="cell-txt num muted">-</span>';
+  const bar = ttBar(p, { empty: ed ? '<span class="tt-set">Add hours</span>' : '' });
+  return ed ? `<button class="tt-btn" data-act="ttpop" data-id="${p.id}" title="${esc(ttTip(p))} Click to update.">${bar}</button>` : (bar ? `<span class="tt-btn ro" title="${esc(ttTip(p))}">${bar}</span>` : '');
+}
+/* the pop-up: just the two values, and when they were last updated */
+ACT.ttpop = el => {
+  const id = el.dataset.id, from = el.dataset.from === 'archive' ? 'archive' : null, p = recordFor(id, from); if (!p || !canEdit()) return;
+  const w = ttWhen(p), by = p.tt_at ? '' : '';
+  openPop(el, `<div class="tt-pop"><h5>${esc(p.name)}</h5>
+    <label><span class="lbl">Time tracking estimate</span><input class="inp" id="ttEst" value="${esc(p.tt_est || '')}" placeholder="Hours, for example 40 or 40-60" autocomplete="off"></label>
+    <label><span class="lbl">Time tracked so far</span><input class="inp" id="ttUsed" inputmode="decimal" value="${esc(ttUsed(p) == null ? '' : ttUsed(p))}" placeholder="Hours" autocomplete="off"></label>
+    <div class="muted tt-when">${w ? 'Last updated ' + esc(w) : 'Not updated yet'}${by}</div>
+    <div class="acts"><button class="btn btn-plain btn-sm" data-act="closepop">Cancel</button><button class="btn btn-primary btn-sm" data-act="ttsave" data-id="${esc(id)}" data-from="${from || ''}">Save</button></div></div>`);
+  const i = $('#ttUsed'); if (i) { i.focus(); i.select(); }
+};
+ACT.closepop = () => closePop();
+function ttSave(id, est, used, from, quiet) {
+  const p = recordFor(id, from); if (!p) return false;
+  est = String(est == null ? '' : est).trim(); used = String(used == null ? '' : used).trim().replace(/\s*(hours?|hrs?|h)\s*$/i, '');
+  const r = est ? ttRange(est) : null;
+  if (est && !r) { toast('Type the estimate in hours, as one number (40) or a range (40-60).', 'err'); return false; }
+  const n = used === '' ? '' : Number(used);
+  if (used !== '' && (isNaN(n) || n < 0)) { toast('Time tracked has to be a number of hours.', 'err'); return false; }
+  const f = {}; const e2 = r ? r.text : '';
+  if (e2 !== String(p.tt_est || '')) f.tt_est = e2;
+  if (String(n) !== String(ttUsed(p) == null ? '' : ttUsed(p))) f.tt_used = n;
+  if (!Object.keys(f).length) return true;
+  const d = new Date(); p.tt_at = todayStr() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  saveFields(id, f, from, true);
+  ttAfter(id, quiet);
+  return true;
+}
+function ttAfter(id, quiet) {
+  if (['pipeline', 'mine', 'tt', 'archive'].includes(S.view) && !(S.canvas && $('#modal.cv'))) rerenderBody();
+  if (S.drawer === id && !quiet) refreshDrawer(true);
+  if (S.canvas && S.canvas.id === id && S.canvas.data) { const p = projectById(id); if (p) cvTtLocal(p); }
+}
+ACT.ttsave = el => {
+  if (ttSave(el.dataset.id, ($('#ttEst') || {}).value, ($('#ttUsed') || {}).value, el.dataset.from || null)) closePop();
+};
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && (e.target.id === 'ttEst' || e.target.id === 'ttUsed')) { e.preventDefault(); const b = $('#pop [data-act="ttsave"]'); if (b) b.click(); } });
+
+/* Tools > Time tracking (beta): everything in post production, one line each */
+S.tt = { q: '', sort: 'state' };
+const ttList = () => S.projects.filter(p => /post/i.test(p.stage || '') && !isProxy(p));
+function viewTt() {
+  return `<div class="toolbar"><div style="font-size:14px;font-weight:800"><i class="ti ti-clock-hour-4"></i> Time tracking <span class="pill pill-beta">Beta</span></div>
+    <div class="search" style="margin-left:8px"><i class="ti ti-search"></i><input class="inp" placeholder="Search by project, client or code" value="${esc(S.tt.q)}" data-inp="tt-q"></div>
+    <select class="sel sel-sm" data-chg="tt-sort">${[['state', 'Most over first'], ['name', 'A to Z'], ['updated', 'Least recently updated']].map(([v, l]) => `<option value="${v}" ${S.tt.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <span class="spacer"></span><span class="muted" style="font-size:12px">Every project in post production. The numbers live on each project line.</span></div>
+    <div id="vb">${ttBody()}</div>`;
+}
+BODY.tt = ttBody;
+function ttBody() {
+  const q = norm(S.tt.q), ed = canEdit();
+  let rows = ttList().filter(p => !q || norm([p.name, p.client, p.project_code].join(' ')).includes(q));
+  if (!rows.length) return `<div class="empty"><i class="ti ti-clock-off"></i>${q ? 'Nothing in post production matches.' : 'Nothing is in post production right now.'}</div>`;
+  const ratio = p => { const r = ttRange(p.tt_est), u = ttUsed(p); return r && u != null ? u / Math.max(r.hi, 0.1) : -1; };
+  if (S.tt.sort === 'name') rows.sort((a, b) => String(a.name).localeCompare(String(b.name), 'en-GB'));
+  else if (S.tt.sort === 'updated') rows.sort((a, b) => String(a.tt_at || '').localeCompare(String(b.tt_at || '')));
+  else rows.sort((a, b) => ratio(b) - ratio(a));
+  const over = rows.filter(p => ttState(p) === 'over').length, none = rows.filter(p => !ttHas(p)).length;
+  return `<div class="note-bar">${rows.length} project${rows.length === 1 ? '' : 's'} in post production${over ? `, ${over} over the estimate` : ''}${none ? `, ${none} with no hours yet` : ''}</div>
+    <div class="tt-list">${rows.map(p => {
+      const lead = personById(p.edit && p.edit[0]) || null, w = ttWhen(p);
+      return `<div class="tt-item ${ttState(p)}"><div class="tt-nm"><button class="tt-open" data-act="open" data-id="${p.id}">${esc(p.name)}</button><span class="muted">${esc(p.client || '')}${lead ? ' · ' + esc(lead.name) : ''} · ${esc(p.stage)}</span></div>
+        <div class="tt-main">${ed ? `<button class="tt-btn" data-act="ttpop" data-id="${p.id}" title="Update the estimate and the time tracked">${ttBar(p, { big: 1, empty: '<span class="tt-set">Add hours</span>' })}</button>` : ttBar(p, { big: 1, empty: '<span class="muted">No hours yet</span>' })}</div>
+        <div class="tt-n"><span class="lbl">Estimate</span><b>${ttRange(p.tt_est) ? esc(ttRange(p.tt_est).text) + 'h' : '-'}</b></div>
+        <div class="tt-n"><span class="lbl">Tracked</span><b>${ttUsed(p) != null ? hrs(ttUsed(p)) : '-'}</b></div>
+        <div class="tt-n tt-w"><span class="lbl">Updated</span><span class="${!p.tt_at ? 'muted' : ''}">${w ? esc(w) : 'Never'}</span></div></div>`;
+    }).join('')}</div><div class="page-end"></div>`;
+}
+INP['tt-q'] = el => { S.tt.q = el.value; rerenderBody(); };
+INP['tt-sort'] = el => { S.tt.sort = el.value; rerenderBody(); };
+
 /* 1.1.0: Client on the board is the same list as the project panel, in a search box. A name that is not in the code sheet shows in amber. */
 function clientBtn(p) {
   const orphan = !!p.client && !!S.clients && !findClient(p.client);
@@ -3473,6 +3699,7 @@ function pipeRow(p, g, cols) {
       case 'status': return td(c, g, labCell(p.status, statusColour(p.status), `data-act="labpick" data-kind="status" data-id="${p.id}"`, ed), 'zp');
       case 'lead': case 'creative': case 'production': case 'edit': return td(c, g, leadCell(p, c.k, ed), 'cc');
       case 'timeline': return td(c, g, timelineCell(p, ed), 'cc');
+      case 'tt': return td(c, g, ttCell(p, ed), 'cc');
       case 'budget': if (isProxy(p)) return td(c, g, '<span class="cell-txt num muted">-</span>'); return td(c, g, ed ? `<input type="text" inputmode="decimal" class="cell-inp num gbp-inp" data-chg="cell" data-id="${p.id}" data-f="budget" value="${esc(fmoney(numOf(p.budget)))}" placeholder="£0">` : `<span class="cell-txt num">${esc(fmoney(p.budget))}</span>`);
       case 'margin': return td(c, g, isProxy(p) ? '<span class="cell-txt num muted">-</span>' : marginCell(p, ed));
       case 'invoicing': { const v = invOf(p); return td(c, g, labCell(v, invColour(v), `data-act="labpick" data-kind="invoicing" data-id="${p.id}"`, ed), 'zp'); }
@@ -3904,7 +4131,9 @@ function ecStages() {
 }
 /* 1.3.0: "Internal editors only" leaves out anyone in the Freelance department */
 const isFreelancer = p => /freelanc/i.test((deptById(p.department) || {}).name || '');
-const ecPeople = () => S.people.filter(p => p.active !== false).filter(p => /post|freelanc/i.test((deptById(p.department) || {}).name || '')).filter(p => !(S.ec.noFreelance && isFreelancer(p)));
+const ecPeople = () => S.people.filter(p => p.active !== false).filter(p => /post|freelanc/i.test((deptById(p.department) || {}).name || '')).filter(p => !(S.ec.noFreelance && isFreelancer(p)))
+  /* 2.3.1: Sunday Treat editors first, A to Z, then freelancers, A to Z */
+  .sort((a, b) => (isFreelancer(a) - isFreelancer(b)) || String(a.name || '').localeCompare(String(b.name || ''), 'en', { sensitivity: 'base' }));
 function ecDayW() {
   const cw = ($('#content') || {}).clientWidth || (innerWidth - 236);
   return Math.max(14, Math.floor((cw - tlLabelW() - 2) / (S.ec.days || 10)));
@@ -4025,8 +4254,8 @@ document.addEventListener('pointerdown', e => {
    0.8.0: invoicing is part of it. The checklist items only unlock once a project is Invoicing complete, Paid or N/A,
    and a project cannot go to the Archive until invoicing and every item are done.
    ================================================================ */
-const coFields = () => S.cfg.closeout_fields || [];
-function coClass(v) { const x = norm(v); if (!x) return ''; if (x === 'stuck') return 'co-bad'; if (x === 'in progress' || x.includes('awaiting')) return 'co-warn'; if (x === 'n/a') return 'co-na'; return 'co-ok'; }
+const coFields = () => (S.cfg.closeout_fields || []).filter(f => f && f[0] !== 'referral');   /* 2.3.1: Referral is off Out processing (Kurt) */
+function coClass(v) { const x = norm(v); if (!x) return ''; if (x === 'stuck') return 'co-bad'; if (x === 'in progress' || x.includes('awaiting')) return 'co-warn'; if (x === 'n/a' || x === 'no') return 'co-na'; return 'co-ok'; }   /* 2.3.1: Client Radar No is an answer, shown grey */
 const coDone = v => { const x = norm(v); return !!x && x !== 'stuck' && x !== 'in progress' && !x.includes('awaiting'); };
 const coOutstanding = p => (invOk(p) ? [] : ['Invoicing']).concat(coFields().filter(([k]) => !coDone(p[k])).map(([, l]) => l));
 const canArchive = p => coOutstanding(p).length === 0;
@@ -4075,7 +4304,7 @@ function stampOut(p, from) { const was = isOutProc(from), is = isOutProc(p.stage
 function coBody() { return `<div id="wtWrap">${wtHTML()}</div><div id="coTable">${S.wt.on ? '' : coTableHTML()}</div>`; }   /* 1.6.0: the table steps aside in Meeting mode */
 /* 1.6.0: every checklist item is a small coloured tick instead of a wide drop-down, so the table fits without sideways scrolling.
    The tick is a real drop-down laid invisibly on top, so clicking it still opens the same choices. */
-const CO_SHORT = { budget_recon: 'Budget', wash_up: 'Wash-up', social: 'Social', referral: 'Referral', on_client_board: 'Client board', vimeo: 'Vimeo', website: 'Website', deck: 'Deck', archive: 'Assets', music_licensing: 'Music' };
+const CO_SHORT = { budget_recon: 'Budget', wash_up: 'Wash-up', social: 'Social', on_client_board: 'Client Radar', vimeo: 'Vimeo', website: 'Website', deck: 'Deck', archive: 'Assets', music_licensing: 'Music' };
 const coShort = (k, l) => CO_SHORT[k] || (String(l).length > 9 ? String(l).slice(0, 8) + '.' : String(l));
 const coChipCls = v => { const c = coClass(v); return c === 'co-ok' ? 'ck-d' : c === 'co-na' ? 'ck-n' : c === 'co-warn' ? 'ck-p' : c === 'co-bad' ? 'ck-s' : 'ck-b'; };
 const coChipIcon = v => ({ 'ck-d': 'ti-check', 'ck-n': 'ti-minus', 'ck-p': 'ti-clock', 'ck-s': 'ti-x', 'ck-b': '' })[coChipCls(v)];
@@ -4236,7 +4465,7 @@ ACT.wtinv = async el => {
 };
 const WT_GROUPS = [
   ['Finance', 'ti-coin', ['budget_recon', 'wash_up'], true],
-  ['Promotion and growth', 'ti-speakerphone', ['social', 'referral', 'on_client_board', 'lead_source'], false],
+  ['Promotion and growth', 'ti-speakerphone', ['social', 'on_client_board', 'lead_source'], false],
   ['Delivery and assets', 'ti-movie', ['vimeo', 'website', 'deck', 'archive', 'music_licensing'], false]
 ];
 /* 1.3.1: every project in Out processing that is finished (invoicing sorted and every item answered), so they can all go to the Archive together */
@@ -4693,6 +4922,7 @@ function cvShelf() {
   }).join('') +
   (pop ? `<div class="cv-pop" role="dialog" aria-label="${pop.edit ? 'Change' : 'Add'} the ${esc(pop.l)} link"><h5>${pop.edit ? 'Change' : 'Add'} the ${esc(pop.l)} link</h5><p>${pop.edit ? 'Paste a new link, or remove it.' : 'Paste the link.'} BOARD saves it on this project's canvas, so everyone sees it here.</p>
     ${pop.k === 'd_slack_canvas' && cvRow('d_slack_channel') ? `<input class="inp" id="cvSlackCh" placeholder="Slack channel name, for example #acme-launch" value="${esc((cvRow('d_slack_channel') || {}).value || '')}" autocomplete="off" style="margin-bottom:6px">` : ''}
+    ${pop.k === 't_project_estimate' ? `<a class="btn btn-plain btn-sm cv-estbtn" href="${esc(S.estUrl)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:6px"><i class="ti ti-folder"></i>Open the Estimates folder</a>` : ''}
     <input class="inp" id="cvLinkIn" placeholder="Paste the ${esc(pop.l)} link" autocomplete="off" value="${pop.edit ? esc((cvRow(pop.k) || {}).value || '') : ''}"><div class="acts">${pop.edit ? '<button class="btn btn-plain btn-sm" data-act="cv-qdel" style="margin-right:auto;color:var(--color-text-danger)"><i class="ti ti-trash"></i>Remove</button>' : ''}<button class="btn btn-plain btn-sm" data-act="cv-qx">Cancel</button><button class="btn btn-primary btn-sm" data-act="cv-qsave">Save link</button></div></div>` : '');
 }
 ACT['cv-qadd'] = el => { S.canvas.linkPop = { k: el.dataset.k, l: el.dataset.l, edit: !!el.dataset.edit }; cvShelf(); const i = $('#cvLinkIn'); if (i) { i.focus(); i.select(); } };
@@ -4768,7 +4998,10 @@ ACT['cv-rail'] = el => { S.canvas.rail = el.dataset.s; S.canvas.q = ''; { const 
 document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === 'f' || e.key === 'F')) { const qi = $('#modal.cv #cvQ'); if (qi) { e.preventDefault(); qi.focus(); qi.select(); } } });
 INP['cv-q'] = el => { S.canvas.q = el.value; cvPane(); const b = $$('.cv-rb, .cv-lead'); b.forEach(x => x.classList.toggle('on', !S.canvas.q && x.dataset.s === S.canvas.rail)); };
 /* 1.7.4: text boxes hold light formatting as plain text: **bold** and *italic*. The sheet keeps the markers, the page shows the formatting. */
+/* 2.3.1: links. [text](https://...) and bare https:// addresses become links. Only http, https and mailto, and never a quote in the address. */
 const cvRich = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/\[([^\]\n]{1,300})\]\(((?:https?:\/\/|mailto:)[^\s)"'<>]{1,1000})\)/gi, '<a class="cv-a" href="$2" target="_blank" rel="noopener">$1</a>')
+  .replace(/(^|[\s(])(https?:\/\/[^\s)"'<>]{2,1000})/gi, '$1<a class="cv-a" href="$2" target="_blank" rel="noopener">$2</a>')
   .replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s](?:[^*\n]*[^*\s])?)\*/g, '<i>$1</i>').replace(/\n/g, '<br>');
 function cvRichText(el) {
   let out = '';
@@ -4776,6 +5009,10 @@ function cvRichText(el) {
     if (c.nodeType === 3) { out += c.nodeValue.replace(/ /g, ' '); return; }
     if (c.nodeType !== 1) return;
     const t = c.tagName; if (t === 'BR') { out += '\n'; return; }
+    if (t === 'A') {   /* 2.3.1: a link is kept as [text](address); a link whose text is its address stays a plain address */
+      const h = String(c.getAttribute('href') || '').trim(), tx = String(c.textContent || '').replace(/[\[\]\n]/g, ' ').trim();
+      if (/^(https?:\/\/|mailto:)[^\s"'<>]+$/i.test(h)) { out += (!tx || tx === h) ? h : '[' + tx + '](' + h.replace(/\)/g, '%29') + ')'; return; }
+    }
     const st = c.style || {}, b = t === 'B' || t === 'STRONG' || st.fontWeight === 'bold' || Number(st.fontWeight) >= 600, i = t === 'I' || t === 'EM' || st.fontStyle === 'italic';
     if ((t === 'DIV' || t === 'P') && out && !out.endsWith('\n')) out += '\n';
     if (b) out += '**'; if (i) out += '*';
@@ -4787,13 +5024,34 @@ function cvRichText(el) {
 }
 const cvAlso = (r, sec) => { const a = String(r.also || '').split(',').map(x => x.trim()); return a.includes(sec) ? 'rw' : (a.includes(sec + ':ro') ? 'ro' : ''); };
 const cvSecName = k => (CV_SECS.find(x => x[0] === k) || [])[1] || k;
-const cvNoteEd = (key, i, text, ro) => `<div class="cv-rt cv-rt-note${ro ? ' ro' : ''}" contenteditable="${ro ? 'false' : 'true'}" role="textbox" aria-multiline="true" aria-label="Note" data-ph="Write a note" data-rt="note" data-k="${esc(key)}" data-i="${i}">${cvRich(text)}</div>`;
+const cvNoteEd = (key, i, text, ro) => `<div class="cv-notew"><div class="cv-rt cv-rt-note${ro ? ' ro' : ''}" contenteditable="${ro ? 'false' : 'true'}" role="textbox" aria-multiline="true" aria-label="Note" data-ph="Write a note" data-rt="note" data-k="${esc(key)}" data-i="${i}">${cvRich(text)}</div>${ro || i === 'new' ? '' : `<button type="button" class="icon-btn cv-notedel" data-act="cv-notedel" data-k="${esc(key)}" data-i="${i}" title="Delete this note"><i class="ti ti-trash"></i></button>`}</div>`;   /* 2.3.1: notes can be deleted */
+const CV_TT = { d_tt_est: 'est', d_tt_used: 'used' };
+/* 2.3.1: after a time tracking change, the two canvas lines show the new numbers straight away (the server copies them in on the next sync) */
+function cvTtLocal(p) {
+  const rows = (S.canvas.data && S.canvas.data.rows) || [];
+  rows.forEach(r => {
+    if (!CV_TT[r.key]) return;
+    r.value = CV_TT[r.key] === 'est' ? (String(p.tt_est || '').trim() ? String(p.tt_est).trim() + ' hours' : '') : (ttUsed(p) == null ? '' : ttUsed(p) + ' hours');
+    const el = $(`.cv-row[data-row="${r.key}"]`), a = document.activeElement;
+    if (el && !(a && el.contains(a))) cvRowRefresh(r.key);
+  });
+}
+INP['cv-tt'] = el => {
+  const id = S.canvas.id, p = projectById(id); if (!p || !canEdit()) return;
+  const w = el.dataset.w, est = w === 'est' ? el.value : p.tt_est, used = w === 'used' ? el.value : (ttUsed(p) == null ? '' : ttUsed(p));
+  if (!ttSave(id, est, used, null, true)) el.value = w === 'est' ? (p.tt_est || '') : (ttUsed(p) == null ? '' : ttUsed(p));
+  else cvTtLocal(p);
+};
 function cvRowHTML(r, ro) {
   const c = S.canvas, k = esc(r.key), mir = !c.q && c.rail && r.section !== c.rail ? cvAlso(r, c.rail) : '', rro = ro || mir === 'ro' || !!r._tmp || cvTiedOff(r), d = rro ? 'disabled' : '', u = cvUrl(r.value), empty = String(r.value || '').trim() === '';
   const notes = r.notes || [], composing = !!c.noteNew[r.key];
   let ctl;
   switch (r.kind) {
-    case 'auto': ctl = `<div class="cv-auto">${r.value ? esc(r.value) : '<span class="muted">Not set on the board</span>'}</div>`; break;
+    case 'auto': if (CV_TT[r.key] && S.ttOk) {   /* 2.3.1: time tracking lives on the project line; typing here changes it there */
+      const p = projectById(c.id) || {}, w = CV_TT[r.key], val = w === 'est' ? (p.tt_est || '') : (ttUsed(p) == null ? '' : ttUsed(p));
+      ctl = `<div class="cv-ttl"><input class="inp cv-ttin" data-chg="cv-tt" data-w="${w}" value="${esc(val)}" placeholder="${w === 'est' ? 'Hours, or a range like 40-60' : 'Hours so far'}" ${ro || !canEdit() || isProxy(p) ? 'disabled' : ''}><span class="muted">hours</span>${w === 'used' && ttHas(p) ? ttBar(p) : ''}</div>`; break;
+    }
+    ctl = `<div class="cv-auto">${r.value ? esc(r.value) : '<span class="muted">Not set on the board</span>'}</div>`; break;
     case 'yn': case 'prog': {
       const opts = r.kind === 'yn' ? [['Yes', 'good'], ['No', 'no'], ['Outstanding', 'warn']] : [['Done', 'good'], ['Outstanding', 'warn']];
       ctl = `<div class="cv-ynrow"><div class="cv-seg" role="group" aria-label="${esc(r.label)}">${opts.map(([o, tone]) => `<button type="button" class="${r.value === o ? 'on ' + tone : ''}" data-act="cv-pick" data-k="${k}" data-v="${o}" ${d}>${o}</button>`).join('')}</div>${empty ? '<span class="cv-miss"><i class="ti ti-alert-circle"></i>Missing</span>' : ''}</div>`; break;
@@ -4817,7 +5075,7 @@ function cvRowHTML(r, ro) {
   /* tiny line under the label: where a shared line lives, and where to edit it */
   const alsoNames = String(r.also || '').split(',').map(x => x.trim().replace(/:ro$/, '')).filter(Boolean).map(cvSecName);
   /* 2.3.0: a line shared between sections just says Linked. Hover (or tap) for where it lives. */
-  const lkTip = mir === 'ro' ? `Linked. Lives in ${cvSecName(r.section)}. Edit it there.` : mir ? `Linked. Lives in ${cvSecName(r.section)}. Edit it here or there.` : alsoNames.length ? `Linked. Also shows in ${alsoNames.join(', ')}.` : '';
+  const lkTip = CV_TT[r.key] && S.ttOk ? 'Linked to the project line. A change here changes it on the Project board and in the project panel too.' : mir === 'ro' ? `Linked. Lives in ${cvSecName(r.section)}. Edit it there.` : mir ? `Linked. Lives in ${cvSecName(r.section)}. Edit it here or there.` : alsoNames.length ? `Linked. Also shows in ${alsoNames.join(', ')}.` : '';
   const linked = lkTip ? `<button type="button" class="cv-linked" data-act="cv-linked" data-tip="${esc(lkTip)}" title="${esc(lkTip)}"><i class="ti ${mir === 'ro' ? 'ti-lock' : 'ti-link'}"></i>Linked</button>` : '';
   /* 2.3.0: who is on the crew line a briefing or a What we need answer is about */
   const crewInfo = ck => { const cr = cvRow(ck); if (!cr || cr.na) return ''; const st = cr.status || 'Missing'; return `<span class="cv-tiny cv-crewlink"><i class="ti ti-link"></i>${esc(cr.label)}: ${esc(cr.value || 'nobody yet')} <b class="cvst-${esc(st)}">${esc(st)}</b></span>`; };
@@ -4834,7 +5092,7 @@ function cvRowHTML(r, ro) {
   const pinBy = pin ? firstName((personById(pin.by) || {}).name || '') : '';
   const pinBtn = S.pinsOk && r.kind !== 'auto' && r.section !== 'details' ? `<button type="button" class="cv-pin${pin ? ' on' : ''}" data-act="cv-pin" data-k="${k}" aria-pressed="${pin ? 'true' : 'false'}" title="${pin ? `Pinned to PPM Tasks${pinBy ? ' by ' + esc(pinBy) : ''}. Click to unpin.` : 'Pin to PPM Tasks'}" ${ro ? 'disabled' : ''}><i class="ti ${pin ? 'ti-pinned' : 'ti-pin'}"></i></button>` : '';
   return `<div class="cv-row${pin ? ' cv-pinned' : ''}${off ? ' cv-off' : ''}" data-row="${k}" ${tip ? `title="${esc(tip)}"` : ''}><div class="cv-lab"><b>${pinBtn}${esc(r.label)}${tags}</b>${r.hint || linked ? `<span class="cv-hint">${esc(r.hint || '')}${linked}</span>` : ''}${pin ? `<span class="cv-tiny cv-pinby"><i class="ti ti-pinned"></i>On PPM Tasks${pinBy ? ', pinned by ' + esc(pinBy) : ''}</span>` : ''}${tiny}</div><div class="cv-ctl">${ctl}</div>
-    <div class="cv-act">${addBtn}${dupBtn}${hideBtn}</div>${noteBlock}</div>`;
+    <div class="cv-act">${addBtn}${dupBtn}${hideBtn}${r.added && !rro && !mir && !r._tmp && S.delOk ? `<button class="icon-btn cv-del" data-act="cv-del" data-k="${k}" title="Delete this line"><i class="ti ti-trash"></i></button>` : ''}</div>${noteBlock}</div>`;
 }
 function cvNaHTML(rows, ro) {
   if (!rows.length) return '';
@@ -4871,7 +5129,7 @@ function cvPane() {
     order.forEach(g => {
       const gr = all.filter(r => r.section !== k && grpOf(r) === g).concat(rows.filter(r => cvTop(r.group) === g));
       if (!gr.length && g !== 'Crew') return;
-      const ad = S.canvas.adding, closed = !!fold[k + ':' + g] && !(ad && ad.section === k && cvTop(ad.group) === g);
+      const ad = S.canvas.adding, closed = !!fold[k + ':' + g] && !(ad && ad.section === k && cvTop(ad.group) === g) && !String(S.canvas.q || '').trim();
       const live = gr.filter(r => r.kind !== 'auto' && !cvTiedOff(r)), gf = live.filter(cvDone).length;
       const btn = ro ? '' : g === 'Crew' ? `<button class="btn btn-ghost btn-sm" data-act="cv-addopen" data-s="production" data-g="Crew"><i class="ti ti-plus"></i>Add crew role</button>`
         : g === 'Contacts' ? `<button class="btn btn-ghost btn-sm" data-act="cv-addcontact"><i class="ti ti-plus"></i>Add contact</button>`
@@ -4891,11 +5149,15 @@ function cvPane() {
 }
 /* 2.3.0: folded categories, kept in this browser for each canvas */
 const cvFoldKey = () => String((S.canvas.data && S.canvas.data.code) || S.canvas.id || '');
-const cvFold = () => ((S.ui.cvFold || {})[cvFoldKey()]) || {};
+/* 2.3.1: categories start folded. This browser remembers the ones you open, per canvas (cvOpen), instead of the ones you fold. */
+const cvFold = () => { const open = ((S.ui.cvOpen || {})[cvFoldKey()]) || {}; return new Proxy({}, { get: (t, k) => open[k] ? 0 : 1 }); };
+function cvOpenSet(keys, open) {
+  const ck = cvFoldKey(); S.ui.cvOpen = S.ui.cvOpen || {}; const f = S.ui.cvOpen[ck] = S.ui.cvOpen[ck] || {};
+  keys.forEach(key => { if (open) f[key] = 1; else delete f[key]; });
+  if (!Object.keys(f).length) delete S.ui.cvOpen[ck];
+}
 function cvFoldSet(keys, shut) {
-  const ck = cvFoldKey(); S.ui.cvFold = S.ui.cvFold || {}; const f = S.ui.cvFold[ck] = S.ui.cvFold[ck] || {};
-  keys.forEach(key => { if (shut) f[key] = 1; else delete f[key]; });
-  if (!Object.keys(f).length) delete S.ui.cvFold[ck];
+  cvOpenSet(keys, !shut);
   saveUI(); const sc = $('#cvPane'), y = sc ? sc.scrollTop : 0; cvPane(); const s2 = $('#cvPane'); if (s2) s2.scrollTop = y;
 }
 ACT['cv-fold'] = el => { const key = S.canvas.rail + ':' + el.dataset.g; cvFoldSet([key], !cvFold()[key]); };
@@ -4992,16 +5254,43 @@ ACT['cv-addcontact'] = async () => {
   if (!canEdit()) { blockedEditToast(); return; }
   try {
     const res = await write('canvas_add', { id: S.canvas.id, section: 'client', group: 'Contacts', kind: 'contact', label: '' });
-    const r = res.row; r._base = ''; r._pend = 0; r.notes = r.notes || []; S.canvas.data.rows.push(r); cvPane(); cvRail();
+    const r = res.row; r._base = ''; r._pend = 0; r.notes = r.notes || []; S.canvas.data.rows.push(r); cvOpenSet(['client:Contacts'], true); saveUI(); cvPane(); cvRail();
     const el = $(`.cv-row[data-row="${r.key}"]`); if (el) { el.scrollIntoView({ block: 'center' }); const i = $('input', el); if (i) i.focus(); }
   } catch (e) {}
 };
 /* 1.7.4: bold and italic. A small bar appears over the box you are typing in. Ctrl or Cmd + B and I work too. */
 function cvFmtBar() {
   let b = $('#cvFmt');
-  if (!b) { b = document.createElement('div'); b.id = 'cvFmt'; b.className = 'cv-fmt'; b.hidden = true; b.innerHTML = '<button type="button" data-fmt="bold" title="Bold (Cmd or Ctrl + B)"><b>B</b></button><button type="button" data-fmt="italic" title="Italic (Cmd or Ctrl + I)"><i>I</i></button>'; document.body.appendChild(b); }
+  if (!b) { b = document.createElement('div'); b.id = 'cvFmt'; b.className = 'cv-fmt'; b.hidden = true; b.innerHTML = '<button type="button" data-fmt="bold" title="Bold (Cmd or Ctrl + B)"><b>B</b></button><button type="button" data-fmt="italic" title="Italic (Cmd or Ctrl + I)"><i>I</i></button><button type="button" data-fmt="link" title="Link (Cmd or Ctrl + K)"><i class="ti ti-link"></i></button><input id="cvFmtUrl" class="cv-fmt-url" type="text" placeholder="Paste a link, then Enter" hidden>'; document.body.appendChild(b); }
   return b;
 }
+/* 2.3.1: the link button (Emma). Select some words and press it (or Cmd + K), paste the address and press Enter. With nothing selected the address itself goes in. */
+let cvLinkSel = null, cvLinkEl = null;
+function cvLinkOpen(el) {
+  const sel = getSelection(); cvLinkSel = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null; cvLinkEl = el;
+  const b = cvFmtBar(), f = $('#cvFmtUrl'); b.hidden = false; f.hidden = false; f.value = ''; f.focus();
+}
+function cvLinkApply(url) {
+  const el = cvLinkEl, f = $('#cvFmtUrl'); if (f) f.hidden = true;
+  cvLinkEl = null; if (!el || !document.body.contains(el)) return;
+  url = String(url || '').trim().replace(/["'<>\s]/g, '');
+  if (url && !/^(https?:\/\/|mailto:)/i.test(url)) url = 'https://' + url.replace(/^\/+/, '');
+  el.focus();
+  if (cvLinkSel) { const s = getSelection(); s.removeAllRanges(); s.addRange(cvLinkSel); }
+  if (url) { if (cvLinkSel && !cvLinkSel.collapsed) document.execCommand('createLink', false, url); else document.execCommand('insertHTML', false, `<a href="${esc(url)}">${esc(url)}</a>&nbsp;`); }
+  cvLinkSel = null;
+}
+document.addEventListener('keydown', e => {
+  if (!e.target || e.target.id !== 'cvFmtUrl') return;
+  if (e.key === 'Enter') { e.preventDefault(); cvLinkApply(e.target.value); }
+  else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cvLinkApply(''); }
+}, true);
+/* a link in a note opens in a new tab with one click, even while the note is open for typing */
+document.addEventListener('click', e => {
+  const a = e.target && e.target.closest ? e.target.closest('.cv-rt a, a.cv-a') : null; if (!a) return;
+  const h = String(a.getAttribute('href') || ''); if (!/^(https?:\/\/|mailto:)/i.test(h)) return;
+  e.preventDefault(); e.stopPropagation(); window.open(h, '_blank', 'noopener');
+}, true);
 function cvRichCommit(el) {
   if (el.classList.contains('ro')) return;
   const k = el.dataset.k, r = cvRow(k); if (!r) return;
@@ -5015,7 +5304,10 @@ function cvRichCommit(el) {
   if (wasNew) {
     S.canvas.noteNew[k] = false;
     if (same || !list.length) cvRowRefresh(k);
-    else { el.dataset.i = String(list.length - 1); const b = $('.cv-addnote', row); if (b) b.disabled = false; }
+    else {
+      el.dataset.i = String(list.length - 1); const b = $('.cv-addnote', row); if (b) b.disabled = false;
+      const w = el.closest('.cv-notew'); if (w && !w.querySelector('.cv-notedel')) w.insertAdjacentHTML('beforeend', `<button type="button" class="icon-btn cv-notedel" data-act="cv-notedel" data-k="${esc(k)}" data-i="${el.dataset.i}" title="Delete this note"><i class="ti ti-trash"></i></button>`);   /* 2.3.1 */
+    }
   } else if (list.length < prev.length) cvRowRefresh(k);
 }
 document.addEventListener('focusin', e => {
@@ -5025,12 +5317,18 @@ document.addEventListener('focusin', e => {
 });
 document.addEventListener('focusout', e => {
   const el = e.target && e.target.closest ? e.target.closest('.cv-rt') : null; if (!el) return;
-  setTimeout(() => { const b = $('#cvFmt'), a = document.activeElement; if (b && !(a && a.closest && a.closest('.cv-rt'))) b.hidden = true; }, 0);
+  setTimeout(() => { const b = $('#cvFmt'), a = document.activeElement; if (b && !(a && a.closest && (a.closest('.cv-rt') || a.closest('#cvFmt')))) b.hidden = true; }, 0);
   cvRichCommit(el);
+});
+document.addEventListener('focusout', e => {
+  if (!e.target || e.target.id !== 'cvFmtUrl') return;
+  setTimeout(() => { const a = document.activeElement; if (a && a.closest && a.closest('#cvFmt')) return; e.target.hidden = true; cvLinkEl = null; cvLinkSel = null; if (!(a && a.closest && a.closest('.cv-rt'))) { const b = $('#cvFmt'); if (b) b.hidden = true; } }, 0);
 });
 document.addEventListener('mousedown', e => {
   const f = e.target && e.target.closest ? e.target.closest('#cvFmt button') : null; if (!f) return;
-  e.preventDefault(); document.execCommand(f.dataset.fmt, false, null);
+  e.preventDefault();
+  if (f.dataset.fmt === 'link') { const el = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.cv-rt') : null; if (el) cvLinkOpen(el); return; }
+  document.execCommand(f.dataset.fmt, false, null);
 });
 document.addEventListener('paste', e => {
   const el = e.target && e.target.closest ? e.target.closest('.cv-rt') : null; if (!el || el.classList.contains('ro')) return;
@@ -5039,8 +5337,37 @@ document.addEventListener('paste', e => {
 document.addEventListener('keydown', e => {
   const el = e.target && e.target.closest ? e.target.closest('.cv-rt') : null; if (!el || el.classList.contains('ro')) return;
   if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); document.execCommand('insertLineBreak'); }
+  else if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') { e.preventDefault(); cvLinkOpen(el); }
   else if (e.key === 'Escape') { e.stopPropagation(); el.blur(); }
 }, true);
+/* 2.3.1: delete a line someone added, and delete a note. Both ask first, in a small box by the button, so the canvas stays open. */
+function cvConfirm(anchor, msg, ok) {
+  return new Promise(res => {
+    let done = false; const fin = v => { if (done) return; done = true; closePop(); res(v); };
+    const p = openPop(anchor, `<div class="cv-cfm"><div>${esc(msg)}</div><div class="acts"><button type="button" class="btn btn-plain btn-sm" data-r="0">Cancel</button><button type="button" class="btn btn-danger btn-sm" data-r="1">${esc(ok)}</button></div></div>`);
+    p.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { e.stopPropagation(); fin(b.dataset.r === '1'); } });
+    const away = e => { if (!p.contains(e.target)) { document.removeEventListener('mousedown', away, true); fin(false); } };
+    setTimeout(() => document.addEventListener('mousedown', away, true), 0);
+    const b1 = p.querySelector('[data-r="1"]'); if (b1) b1.focus();
+  });
+}
+ACT['cv-del'] = async el => {
+  const k = el.dataset.k, r = cvRow(k), id = S.canvas.id; if (!r || !r.added || !canEdit()) return;
+  if (!await cvConfirm(el, `Delete "${r.label}"? Its answer and notes go with it.`, 'Delete')) return;
+  const rows = S.canvas.data.rows, i = rows.indexOf(r); if (i < 0) return;
+  rows.splice(i, 1); cvPane(); cvRail(); cvStatus('Saving');
+  try { await write('canvas_del', { id, key: k }); if (S.canvas.id === id) cvStatus('Deleted'); }
+  catch (e) { if (S.canvas.id === id && S.canvas.data && !S.canvas.data.rows.includes(r)) { S.canvas.data.rows.splice(Math.min(i, S.canvas.data.rows.length), 0, r); cvPane(); cvRail(); cvStatus('Not deleted', true); } }
+};
+ACT['cv-notedel'] = async el => {
+  const k = el.dataset.k, i = el.dataset.i, r = cvRow(k); if (!r || !canEdit()) return;
+  if (!await cvConfirm(el, 'Delete this note?', 'Delete')) return;
+  const row = $(`.cv-row[data-row="${k}"]`);
+  const list = row ? $$('.cv-rt[data-rt="note"]', row).filter(e => e.dataset.i !== String(i) && e.dataset.i !== 'new').map(e => cvRichText(e)).filter(t => t.trim() !== '')
+    : (r.notes || []).filter((_, j) => String(j) !== String(i));
+  S.canvas.noteNew[k] = false;
+  cvSave(k, { notes: list }); cvRowRefresh(k);
+};
 ACT['cv-na'] = async el => {
   const k = el.dataset.k, r = cvRow(k), on = el.dataset.on === '1'; if (!r) return;
   if (!canEdit()) { blockedEditToast(); return; }
@@ -5070,6 +5397,7 @@ async function cvAddLine(section, group, kind, label) {
   const a = { section, group };
   const id = S.canvas.id, rows = S.canvas.data.rows;   /* rows: where the stand-in goes */
   const tmp = { key: 'x_tmp' + (++cvTmpN), section: a.section, group: a.group, kind, label, value: '', status: '', notes: [], added: true, _tmp: true, _base: '', _pend: 1 };
+  if (cvTop(a.group)) { cvOpenSet([a.section + ':' + cvTop(a.group)], true); saveUI(); }   /* 2.3.1: categories start folded, so the one you add to opens */
   rows.push(tmp); cvPane(); cvRail();
   const el0 = $(`.cv-row[data-row="${tmp.key}"]`); if (el0) el0.scrollIntoView({ block: 'center' });
   cvStatus('Saving');
@@ -5217,7 +5545,8 @@ ACT.poddel = async el => {
    ================================================================ */
 const ARCH_COLS = [
   { k: 'name', l: 'Project', w: 300, min: 140, sticky: 1 }, { k: 'client', l: 'Client', w: 190 }, { k: 'fy', l: 'Year', w: 110 },
-  { k: 'archive', l: 'Archived', w: 150, date: 1 }, { k: 'invoicing', l: 'Invoicing', w: 190 }, { k: 'size_location', l: 'Size + Location', w: 240 }, { k: 'progress', l: 'Out processing', w: 140 }
+  { k: 'archive', l: 'Archived', w: 150, date: 1 }, { k: 'invoicing', l: 'Invoicing', w: 190 }, { k: 'size_location', l: 'Size + Location', w: 240 }, { k: 'progress', l: 'Out processing', w: 140 },
+  { k: 'tt', l: 'Time tracking', tip: 'Linked to the project line. Change it in the project panel.', w: 210, nosort: 1 }   /* 2.3.1 */
 ];
 function viewArchive() {
   const a = S.ar;
@@ -5244,7 +5573,8 @@ function arBody() {
       return `<tr class="prow rowlink" data-act="open" data-id="${r.id}" data-from="archive">${cols.map(c => td(c, g, ({
         name: `<span class="cell-txt nm-txt">${esc(r.name)}</span>`, client: `<span class="cell-txt">${esc(r.client)}</span>`, fy: `<span class="cell-txt">${esc(r.fy)}</span>`,
         archive: `<span class="cell-txt">${esc(r.archive)}</span>`, size_location: `<span class="cell-txt">${esc(r.size_location)}</span>`, progress: `<span class="muted" style="font-size:11px;padding:0 7px">${done}/${F.length}</span>`,
-        invoicing: labCell(normInv(r.invoicing), invColour(normInv(r.invoicing)), '', false, 'Not set')
+        invoicing: labCell(normInv(r.invoicing), invColour(normInv(r.invoicing)), '', false, 'Not set'),
+        tt: ttHas(r) ? `<span class="tt-arch" title="${esc(ttTip(r))}">${ttBar(r)}<span class="cv-linked cv-linked-s"><i class="ti ti-link"></i>Linked</span></span>` : ''
       })[c.k], c.k === 'invoicing' ? 'zp' : '')).join('')}</tr>`;
     }) +
     (a.rows.length < a.total ? `<div style="padding:16px 20px;position:sticky;left:0"><button class="btn btn-plain" data-act="armore">${a.loading ? 'Loading' : 'Load more'}</button></div>` : '') +
@@ -5320,7 +5650,7 @@ BODY.codes = codesBody;
    Pins are shared by the whole team (each shows who pinned it), with "Pinned by me" for your own list. Values and notes typed here save
    straight to that project's canvas through canvas_set, with the same check as the canvas: if someone else changed the value since this list
    was loaded, nothing is overwritten and you choose whose version stays. */
-S.ppm = { q: '', mine: false, hideDone: false, data: null, loading: false, err: '', at: 0, conf: {}, saved: {} };
+S.ppm = { q: '', mine: false, hideDone: false, dep: [], cat: '', fFor: '', data: null, loading: false, err: '', at: 0, conf: {}, saved: {} };
 const ppmKey = (id, k) => id + '|' + k;
 const ppmDone = r => r.na || (r.kind === 'yn' ? (r.value === 'Yes' || r.value === 'No') : r.kind === 'prog' ? r.value === 'Done' : r.kind === 'crew' ? r.status === 'Confirmed' : false);
 const ppmPlain = v => String(v == null ? '' : v).replace(/\*+/g, '').replace(/\s+/g, ' ').trim();
@@ -5347,8 +5677,30 @@ async function ppmLoad(quiet) {
 /* while the list is open it checks for other people's changes every minute, but never while you are typing or a save is on its way */
 setInterval(() => { if (S.view === 'ppm' && !document.hidden && S.me && !ppmBusy()) ppmLoad(true); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.view === 'ppm' && S.me && Date.now() - S.ppm.at > 20000 && !ppmBusy()) ppmLoad(true); });
+/* 2.3.2: the department filter (Oli). Saved for each person in this browser, with their other preferences. */
+const PPM_DEPS = () => CV_SECS.map(x => x[0]);
+function ppmFilterLoad() {
+  const m = S.ppm, me = S.me && S.me.id ? S.me.id : '';
+  if (m.fFor === me) return;
+  const pr = prefs(), ok = PPM_DEPS();
+  m.fFor = me; m.dep = String(pr.ppmdep || '').split(',').filter(k => ok.includes(k)); m.cat = m.dep.length === 1 ? String(pr.ppmcat || '') : '';
+}
+function ppmFilterSave() { const m = S.ppm; prefSet('ppmdep', m.dep.join(',')); prefSet('ppmcat', m.dep.length === 1 ? m.cat : ''); }
+const ppmCat = r => cvTop(r.group) || 'Other';
+function ppmDeptBar(base) {
+  const m = S.ppm, one = m.dep.length === 1 ? m.dep[0] : '';
+  const cnt = k => base.filter(x => x.row.section === k).length;
+  let cats = one ? uniq(base.filter(x => x.row.section === one).map(x => ppmCat(x.row))).sort() : [];
+  if (m.cat && !cats.includes(m.cat)) cats = cats.concat(m.cat);
+  return `<div class="ppm-dept" role="group" aria-label="Departments"><span class="ppm-dl">Department</span>
+    <button type="button" class="ppm-dp all${m.dep.length ? '' : ' on'}" data-act="ppm-dep" data-d="" aria-pressed="${m.dep.length ? 'false' : 'true'}">All</button>`
+    + CV_SECS.map(([k, n]) => { const c = cnt(k), on = m.dep.includes(k); return `<button type="button" class="ppm-dp${on ? ' on' : ''}${c ? '' : ' zero'}" data-act="ppm-dep" data-d="${k}" aria-pressed="${on}">${esc(n)}<span class="ppm-dn">${c}</span></button>`; }).join('')
+    + (one ? `<label class="ppm-cat">Category <select class="sel sel-sm" data-chg="ppm-cat"><option value="">All categories</option>${cats.map(c => `<option ${c === m.cat ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>` : '')
+    + (m.dep.length ? `<button type="button" class="ppm-clear" data-act="ppm-dep" data-d="">Clear</button>` : '') + `</div>`;
+}
 function viewPpm() {
   const m = S.ppm;
+  ppmFilterLoad();
   if (!m.data || Date.now() - m.at > 20000) setTimeout(() => ppmLoad(!!m.data), 0);
   return `<div class="toolbar"><div style="font-size:14px;font-weight:800"><i class="ti ti-pin"></i> PPM Tasks</div>
     <div class="seg ppm-who" role="group" aria-label="Whose pins"><button data-act="ppm-who" data-m="0" class="${m.mine ? '' : 'on'}">Everyone's pins</button><button data-act="ppm-who" data-m="1" class="${m.mine ? 'on' : ''}">Pinned by me</button></div>
@@ -5366,13 +5718,20 @@ function ppmBody() {
     return m.err ? `<div class="empty"><i class="ti ti-alert-triangle"></i>${esc(m.err)}<div><button class="btn btn-ghost btn-sm" data-act="ppm-refresh">Try again</button></div></div>`
       : `<div class="pad"><div class="ppm-wait"><span class="spin"></span>Gathering every pinned task from the canvases</div></div>`;
   }
+  ppmFilterLoad();
   const q = norm(m.q), me = S.me && S.me.id, byP = {};
   const secIx = k => { const i = CV_SECS.findIndex(x => x[0] === k); return i < 0 ? 99 : i; };
-  d.pins.forEach(x => {
-    const p = projectById(x.id); if (!p) return;
-    if (m.mine && x.by !== me) return;
-    if (m.hideDone && ppmDone(x.row) && !x.row._pend) return;
-    if (q && !norm([x.row.label, x.row.value, x.row.status, (x.row.notes || []).join(' '), x.row.group, p.name, p.client, (d.projects[x.id] || {}).code].join(' ')).includes(q)) return;
+  const base = d.pins.filter(x => {
+    const p = projectById(x.id); if (!p) return false;
+    if (m.mine && x.by !== me) return false;
+    if (m.hideDone && ppmDone(x.row) && !x.row._pend) return false;
+    if (q && !norm([x.row.label, x.row.value, x.row.status, (x.row.notes || []).join(' '), x.row.group, p.name, p.client, (d.projects[x.id] || {}).code].join(' ')).includes(q)) return false;
+    return true;
+  });
+  const bar = d.pins.length ? ppmDeptBar(base) : '';
+  base.forEach(x => {
+    if (m.dep.length && !m.dep.includes(x.row.section)) return;
+    if (m.cat && m.dep.length === 1 && ppmCat(x.row) !== m.cat) return;
     (byP[x.id] = byP[x.id] || []).push(x);
   });
   const ids = Object.keys(byP).sort((a, b) => byName(projectById(a), projectById(b)));
@@ -5381,11 +5740,13 @@ function ppmBody() {
   const errs = Object.keys(d.projects).filter(id => d.projects[id].error && projectById(id));
   const errNote = errs.length ? `<div class="note-bar">Could not read the canvas for ${errs.map(id => esc(projectById(id).name)).join(', ')}. Its pinned tasks will show when it can be read again.</div>` : '';
   if (!ids.length) {
+    const dn = m.dep.map(k => (CV_SECS.find(x => x[0] === k) || [k, k])[1]).join(' or ');
     const why = !d.pins.length ? 'Nothing is pinned yet. Open a project canvas and click the pin to the left of any task to put it here.'
-      : m.mine ? 'You have not pinned anything yet. Switch to Everyone’s pins to see the team’s list.' : 'Nothing pinned matches.';
-    return errNote + `<div class="empty"><i class="ti ti-pin"></i>${why}</div>`;
+      : m.mine && !base.length && !q && !m.hideDone ? 'You have not pinned anything yet. Switch to Everyone’s pins to see the team’s list.'
+      : m.dep.length && base.length ? `Nothing pinned in ${esc(dn)}${m.cat ? ', ' + esc(m.cat) + ',' : ''} matches. <div><button class="btn btn-ghost btn-sm" data-act="ppm-dep" data-d="">Show all departments</button></div>` : 'Nothing pinned matches.';
+    return bar + errNote + `<div class="empty"><i class="ti ${m.dep.length && base.length ? 'ti-filter-off' : 'ti-pin'}"></i>${why}</div>`;
   }
-  return errNote + `<div class="pad ppm">` + ids.map(id => ppmProjHTML(id, byP[id].sort((a, b) => secIx(a.row.section) - secIx(b.row.section)))).join('') + `<div class="page-end"></div></div>`;
+  return bar + errNote + `<div class="pad ppm">` + ids.map(id => ppmProjHTML(id, byP[id].sort((a, b) => secIx(a.row.section) - secIx(b.row.section)))).join('') + `<div class="page-end"></div></div>`;
 }
 function ppmProjHTML(id, list) {
   const p = projectById(id), info = (S.ppm.data.projects || {})[id] || {}, ppm = ppmPlain(info.ppm);
@@ -5424,7 +5785,7 @@ function ppmRowHTML(x) {
     return `<div class="ppm-conf" role="alert"><span><b>${esc(tn)} changed this</b> to “${esc(ppmPlain(cf.theirs) || 'nothing')}” while you were editing, so yours (“${esc(ppmPlain(cf.mine) || 'nothing')}”) was not saved.</span><span class="ppm-conf-b"><button class="btn btn-ghost btn-sm" data-act="ppm-keep" data-w="theirs" ${at}>Keep ${esc(tn)}'s</button><button class="btn btn-primary btn-sm" data-act="ppm-keep" data-w="mine" ${at} ${d}>Save mine</button></span></div>`; })() : '';
   return `<div class="ppm-r${ppmDone(r) ? ' done' : ''}" data-pr="${esc(fk)}">
     <button type="button" class="cv-pin on" data-act="ppm-unpin" ${at} title="Unpin from PPM Tasks" aria-label="Unpin ${esc(r.label)}" ${d}><i class="ti ti-pinned"></i></button>
-    <div class="ppm-lab"><b>${esc(r.label)}</b><span class="ppm-tag">${esc(cvSecName(r.section))}${r.group ? ' · ' + esc(cvGrpName(r.group)) : ''}${r.na ? ' · not needed' : ''}</span></div>
+    <div class="ppm-lab"><b>${esc(r.label)}</b><span class="ppm-tag"><span class="ppm-dot s-${esc(r.section)}"></span>${esc(cvSecName(r.section))}${r.group ? ' · ' + esc(cvGrpName(r.group)) : ''}${r.na ? ' · not needed' : ''}</span></div>
     <div class="ppm-val">${ctl}</div>
     <div class="ppm-notes">${notes}</div>
     <div class="ppm-who">${av(x.by, 'av-sm')}<span>${esc(whoN)}<br><small>${when}</small></span></div>${conf}</div>`;
@@ -5477,6 +5838,12 @@ ACT['ppm-keep'] = el => {
   ppmRowRefresh(id, k);
 };
 ACT['ppm-who'] = el => { S.ppm.mine = el.dataset.m === '1'; $$('.ppm-who button').forEach(b => b.classList.toggle('on', b === el)); ppmPaint(); };
+ACT['ppm-dep'] = el => {
+  const m = S.ppm, k = el.dataset.d || ''; ppmFilterLoad();
+  m.dep = !k ? [] : m.dep.includes(k) ? m.dep.filter(x => x !== k) : PPM_DEPS().filter(x => x === k || m.dep.includes(x));
+  m.cat = ''; ppmFilterSave(); ppmPaint();
+};
+INP['ppm-cat'] = el => { S.ppm.cat = el.value; ppmFilterSave(); ppmPaint(); };
 ACT['ppm-refresh'] = () => { S.ppm.at = 0; if (!S.ppm.data) ppmPaint(); ppmLoad(false); };
 ACT['ppm-open'] = el => { if (canEditBase()) openCanvas(el.dataset.id); };
 ACT['ppm-unpin'] = el => { if (el.disabled) return; pinWrite(el.dataset.id, el.dataset.k, false); };
@@ -5518,6 +5885,14 @@ ACT['cv-pop'] = el => {
   if (!w) { toast('Your browser blocked the new window. Allow pop-ups for BOARD and try again.', 'err'); return; }
   try { w.focus(); } catch (e) {}
 };
+/* 2.3.1: what a popped-out canvas window borrows from this one (same browser, same person) */
+window.boardShare = id => {
+  try {
+    const live = S.canvas && S.canvas.id === id && S.canvas.data ? S.canvas.data : null, hit = cvCache[id];
+    const cv = live || (hit && hit.data && Date.now() - hit.at < CV_FRESH ? hit.data : null);
+    return JSON.stringify({ v: APP_VERSION, boot: S._bootData || null, canvas: cv && cv.rows ? cv : null });
+  } catch (e) { return ''; }
+};
 function cvSoloOpen(id) {
   S.solo = id; document.body.classList.add('cv-solo');
   if (!S.view || S.view === 'canvas') S.view = 'pipeline';
@@ -5528,6 +5903,200 @@ function cvSoloOpen(id) {
   if (!(S.canvas.id === id && $('#modal.cv'))) { S.canvas.full = true; openCanvas(id); }
 }
 function cvSoloEnd() { S.solo = null; document.body.classList.remove('cv-solo'); }
+
+/* ================= 2.3.1 Budget builder (beta), from Bryony's scoping sheet =================
+   Pick the shoot size, days and extras, and it builds a rough cost, the recommended quote and the profit, line by line.
+   Rates and quantities can be changed on any line, or a line can be given a fixed amount. One saved budget per project (Scopes tab).
+   Nothing here changes the project's Budget field. Copy costs puts the lines on the clipboard as a table, to paste into an estimate. */
+const SC_TIERS = ['Small', 'Medium', 'Large'];
+/* [item, category, fee type, [small, medium, large rate], [small, medium, large qty], on set, rule] */
+const SC_LINES = [
+  ['Location / studio hire', 'Location & Kit', 'Buy-out', [1500, 2500, 5000], [1, 1, 1], 0, 'loc'],
+  ['Equipment hire', 'Location & Kit', 'Shoot day', [0, 1500, 2000], [1, 1, 1], 0],
+  ['Director', 'Crew & Talent', 'Shoot day', [900, 1000, 1250], [1, 1, 1], 1],
+  ['Producer / production manager', 'Crew & Talent', 'Shoot day', [400, 450, 450], [1, 1, 1], 1],
+  ['Camera operator (inc. kit)', 'Crew & Talent', 'Shoot day', [850, 850, 850], [1, 1, 1], 1],
+  ['Camera operator (B-cam)', 'Crew & Talent', 'Shoot day', [600, 600, 600], [0, 1, 2], 1],
+  ['Camera assistant', 'Crew & Talent', 'Shoot day', [250, 250, 250], [0, 1, 1], 1],
+  ['Photographer', 'Crew & Talent', 'Shoot day', [900, 900, 900], [1, 1, 1], 1, 'photo'],
+  ['Gaffer', 'Crew & Talent', 'Shoot day', [650, 650, 650], [0, 1, 1], 1],
+  ['Gaffer - spark', 'Crew & Talent', 'Shoot day', [450, 450, 450], [0, 0, 1], 1],
+  ['Sound recordist', 'Crew & Talent', 'Shoot day', [800, 800, 800], [1, 1, 1], 1],
+  ['Runner', 'Crew & Talent', 'Shoot day', [160, 160, 160], [1, 1, 2], 1],
+  ['Runner (work experience travel)', 'Crew & Talent', 'Shoot day', [60, 60, 60], [0, 1, 1], 1],
+  ['Art director', 'Art & Wardrobe', 'Prep day', [200, 200, 200], [0, 1, 1], 0, 'art'],
+  ['Art director assistant', 'Art & Wardrobe', 'Shoot day', [300, 300, 300], [0, 0, 1], 1, 'art'],
+  ['Art department: props and transport', 'Art & Wardrobe', 'Other', [500, 500, 900], [1, 1, 1], 0, 'art'],
+  ['Actor / model', 'Crew & Talent', 'Shoot day', [250, 400, 500], [1, 2, 3], 1, 'actors'],
+  ['Costume: stylist (prep)', 'Art & Wardrobe', 'Prep day', [150, 150, 150], [0, 1, 1], 0],
+  ['Costume: stylist (shoot)', 'Art & Wardrobe', 'Shoot day', [350, 350, 350], [0, 1, 1], 1],
+  ['Costume: clothing', 'Art & Wardrobe', 'Other', [500, 500, 500], [0, 1, 1], 0],
+  ['Makeup artist', 'Crew & Talent', 'Shoot day', [400, 400, 400], [0, 1, 1], 1],
+  ['Food stylist (prep)', 'Art & Wardrobe', 'Prep day', [350, 350, 350], [0, 0, 0], 0],
+  ['Food stylist (shoot)', 'Art & Wardrobe', 'Shoot day', [500, 500, 500], [0, 0, 0], 1],
+  ['Catering', 'Logistics & Catering', 'Shoot day', [150, 350, 700], [1, 1, 1], 0],
+  ['Travel - other', 'Logistics & Catering', 'Other', [100, 200, 250], [1, 1, 1], 0],
+  ['Hotels', 'Logistics & Catering', 'Overnight / head', [120, 120, 120], [1, 1, 1], 0, 'hotel'],
+  ['Flights', 'Logistics & Catering', 'Flights / head', [250, 250, 250], [1, 1, 1], 0, 'flight'],
+  ['Insurance and visas', 'Logistics & Catering', 'Other', [0, 0, 0], [1, 1, 1], 0],
+  ['UK unit transport (outside London)', 'Logistics & Catering', 'UK travel / day', [350, 350, 350], [1, 1, 1], 0, 'uk']
+];
+const SC_CATS = ['Location & Kit', 'Crew & Talent', 'Art & Wardrobe', 'Logistics & Catering'];
+const scDefaults = () => ({ v: 1, in: { tier: 'Small', loc: 'Yes', shoot: 1, prep: 0, actors: 'Tier default', art: 'No', photo: 'No', guests: 0, uk: 'No', nights: 0, flights: 'No', margin: 75 }, ln: {} });
+S.scope = { id: '', data: scDefaults(), loading: false, saving: false, dirty: false, at: '', by: '', list: null };
+const scNum = (v, lo, hi) => { const n = Number(v); return isNaN(n) ? lo : Math.max(lo, Math.min(hi, n)); };
+/* the sums, exactly as the sheet does them */
+function scCalc(data) {
+  const I = Object.assign(scDefaults().in, (data && data.in) || {}), ti = Math.max(0, SC_TIERS.indexOf(I.tier)), ln = (data && data.ln) || {};
+  const shoot = scNum(I.shoot, 0, 60), prep = scNum(I.prep, 0, 60), nights = scNum(I.nights, 0, 60), guests = scNum(I.guests, 0, 500), margin = scNum(I.margin, 0, 95) / 100;
+  const yes = v => v === 'Yes';
+  const base = SC_LINES.map((L, i) => {
+    let q = L[4][ti];
+    if (L[6] === 'loc' && !yes(I.loc)) q = 0;
+    if (L[6] === 'photo' && !yes(I.photo)) q = 0;
+    if (L[6] === 'art' && !yes(I.art)) q = 0;
+    if (L[6] === 'actors' && I.actors !== 'Tier default') q = scNum(I.actors, 0, 50);
+    const o = ln[i] || {};
+    if (o.q !== undefined && o.q !== '' && !isNaN(Number(o.q))) q = Number(o.q);
+    const rate = o.r !== undefined && o.r !== '' && !isNaN(Number(o.r)) ? Number(o.r) : L[3][ti];
+    return { i, L, q, rate, o };
+  });
+  const head = base.filter(x => x.L[5]).reduce((a, x) => a + x.q, 0), onSet = head + guests;
+  const lines = base.map(x => {
+    const rule = x.L[6], o = x.o; let q = x.q, mult = 1;
+    if (rule === 'hotel') { if (o.q === undefined || o.q === '') q = nights > 0 ? onSet : 0; mult = nights; }
+    else if (rule === 'flight') { if (o.q === undefined || o.q === '') q = yes(I.flights) ? onSet : 0; }
+    else if (rule === 'uk') { if (o.q === undefined || o.q === '') q = yes(I.uk) ? 1 : 0; mult = shoot + prep; }
+    else if (x.L[2] === 'Shoot day') mult = shoot;
+    else if (x.L[2] === 'Prep day') mult = prep;
+    const formula = q * x.rate * mult, fixed = o.f !== undefined && o.f !== '' && !isNaN(Number(o.f)) ? Number(o.f) : null;
+    return { i: x.i, item: x.L[0], cat: x.L[1], fee: x.L[2], q, rate: x.rate, mult, formula, fixed, total: fixed != null ? fixed : formula, edited: o.q !== undefined && o.q !== '' || o.r !== undefined && o.r !== '' || fixed != null };
+  });
+  const cost = lines.reduce((a, l) => a + l.total, 0), quote = margin < 1 ? cost / (1 - margin) : cost;
+  const cats = SC_CATS.map(c => [c, lines.filter(l => l.cat === c).reduce((a, l) => a + l.total, 0)]);
+  return { I, lines, head, onSet, cost, quote, profit: quote - cost, vat: quote * 1.2, cats, days: shoot + prep, margin };
+}
+const scGbp = n => '£' + (Math.round(n * 100) / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const scProjects = () => S.projects.filter(p => !isProxy(p)).slice().sort((a, b) => String(a.name).localeCompare(String(b.name), 'en-GB'));
+function viewScope() {
+  const s = S.scope;
+  if (s.list === null && !s.listLoading) scList();
+  return `<div class="toolbar"><div style="font-size:14px;font-weight:800"><i class="ti ti-calculator"></i> Budget builder <span class="pill pill-beta">Beta</span></div>
+    <select class="sel sel-sm sc-proj" data-chg="sc-proj"><option value="">Choose a project</option>${scProjects().map(p => `<option value="${esc(p.id)}" ${s.id === p.id ? 'selected' : ''}>${esc(p.name)}${p.client ? ' · ' + esc(p.client) : ''}${(s.list || []).some(x => x.project === p.id) ? ' (saved)' : ''}</option>`).join('')}</select>
+    <span class="spacer"></span><span class="muted" id="scState" style="font-size:12px">${scStateText()}</span>
+    <button class="btn btn-plain btn-sm" data-act="sc-reset" title="Back to the standard rates and quantities"><i class="ti ti-restore"></i>Reset</button>
+    <button class="btn btn-plain btn-sm" data-act="sc-copy"><i class="ti ti-copy"></i>Copy costs</button>
+    <button class="btn btn-primary btn-sm" data-act="sc-save" ${s.id && canEdit() ? '' : 'disabled'} title="${s.id ? 'Save this rough budget on the project' : 'Choose a project to save to'}"><i class="ti ti-device-floppy"></i>Save</button></div>
+    <div id="vb">${scopeBody()}</div>`;
+}
+BODY.scope = scopeBody;
+function scStateText() {
+  const s = S.scope;
+  if (s.loading) return 'Loading';
+  if (s.saving) return 'Saving';
+  if (!s.id) return 'Not saved to a project';
+  if (s.dirty) return 'Changes not saved';
+  return s.at ? 'Saved ' + esc(s.at) + (s.by ? ' by ' + esc(firstName((personById(s.by) || {}).name || '')) : '') : 'Nothing saved yet';
+}
+function scopeBody() {
+  const s = S.scope, R = scCalc(s.data), I = R.I;
+  const sel = (k, opts, lbl, hint) => `<label class="sc-f"><span class="lbl">${lbl}</span><select class="sel" data-chg="sc-in" data-k="${k}">${opts.map(o => `<option ${String(I[k]) === String(o) ? 'selected' : ''}>${o}</option>`).join('')}</select>${hint ? `<span class="muted">${hint}</span>` : ''}</label>`;
+  const num = (k, lbl, lo, hi, hint) => `<label class="sc-f"><span class="lbl">${lbl}</span><input class="inp" type="number" min="${lo}" max="${hi}" step="1" data-chg="sc-in" data-k="${k}" value="${esc(I[k])}">${hint ? `<span class="muted">${hint}</span>` : ''}</label>`;
+  const yn = ['Yes', 'No'], range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const inputs = `<div class="panel sc-in"><div class="lbl" style="margin-bottom:10px">Scoping</div>
+    ${sel('tier', SC_TIERS, 'Shoot size')}${sel('loc', yn, 'Location hire needed?')}
+    ${sel('shoot', range(1, 10), 'Shoot days')}${sel('prep', range(0, 10), 'Prep or pre-light days')}
+    ${sel('actors', ['Tier default'].concat(range(0, 10)), 'Actors or models', 'Tier default is 1, 2 or 3')}
+    ${sel('art', yn, 'Art department needed?')}${sel('photo', yn, 'Photography needed?')}
+    ${num('guests', 'Extra client or agency guests on set', 0, 100, 'Counted for hotels and flights')}
+    ${sel('uk', yn, 'UK travel outside London?', '£350 a day unit transport')}${sel('nights', range(0, 14), 'Overnight nights')}${sel('flights', yn, 'Flights needed?')}
+    ${num('margin', 'Target profit margin (%)', 0, 95)}</div>`;
+  const sum = `<div class="panel sc-sum">
+    <div class="sc-big"><span class="lbl">Recommended client quote (ex VAT)</span><b>${scGbp(R.quote)}</b><span class="muted">${scGbp(R.vat)} inc VAT</span></div>
+    <div class="sc-kv"><span>Total external production cost</span><b>${scGbp(R.cost)}</b></div>
+    <div class="sc-kv"><span>Target agency profit</span><b>${scGbp(R.profit)}</b></div>
+    <div class="sc-sep"></div>
+    ${R.cats.map(([c, v]) => `<div class="sc-kv"><span>${esc(c)}</span><span>${scGbp(v)}</span></div>`).join('')}
+    <div class="sc-sep"></div>
+    <div class="sc-kv muted"><span>Crew and talent on set</span><span>${R.head}</span></div>
+    <div class="sc-kv muted"><span>People on set with guests</span><span>${R.onSet}</span></div>
+    <div class="sc-kv muted"><span>Shoot and prep days</span><span>${R.days}</span></div>
+    ${!s.id ? `<div class="muted" style="font-size:11px;margin-top:10px">Choose a project above to save this budget on it.</div>` : ''}</div>`;
+  const rows = R.lines.map(l => `<tr class="${l.total ? '' : 'sc-zero'}${l.edited ? ' sc-ed' : ''}"><td>${esc(l.item)}</td><td class="muted">${esc(l.cat)}</td><td class="muted">${esc(l.fee)}</td>
+    <td><input class="inp sc-n" type="number" step="any" min="0" data-chg="sc-ln" data-i="${l.i}" data-w="q" value="${esc(l.q)}"></td>
+    <td><input class="inp sc-n" type="number" step="any" min="0" data-chg="sc-ln" data-i="${l.i}" data-w="r" value="${esc(l.rate)}"></td>
+    <td class="muted num">${l.mult === 1 ? '' : '× ' + l.mult}</td>
+    <td><input class="inp sc-n" type="number" step="any" min="0" data-chg="sc-ln" data-i="${l.i}" data-w="f" value="${l.fixed == null ? '' : esc(l.fixed)}" placeholder="-"></td>
+    <td class="num"><b>${scGbp(l.total)}</b></td></tr>`).join('');
+  const table = `<div class="panel sc-tbl"><div class="row" style="margin-bottom:8px"><span class="lbl">Lines</span><span class="muted" style="font-size:11px">Change a quantity or rate, or type a fixed amount to replace the line total. Changed lines show in pink.</span></div>
+    <table class="sc-t"><thead><tr><th>Item</th><th>Category</th><th>Fee</th><th>Qty</th><th>Rate (£)</th><th>Days</th><th>Fixed (£)</th><th class="num">Total</th></tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td colspan="7">Total external production cost (ex VAT)</td><td class="num"><b>${scGbp(R.cost)}</b></td></tr></tfoot></table></div>`;
+  return `<div class="sc-wrap"><div class="callout beta"><i class="ti ti-flask"></i><div>A rough budget from Bryony's scoping sheet, to get to a quote quickly. It does not change the project's Budget. Rates are the standard ones from the sheet.</div></div>
+    <div class="sc-top">${inputs}${sum}</div>${table}</div><div class="page-end"></div>`;
+}
+function scRedraw() { const st = $('#scState'); if (st) st.innerHTML = scStateText(); rerenderBody(); }
+function scDirty() { S.scope.dirty = true; scRedraw(); }
+INP['sc-in'] = el => {
+  const k = el.dataset.k, d = S.scope.data; let v = el.value;
+  if (['shoot', 'prep', 'nights', 'guests', 'margin'].includes(k)) v = scNum(v, 0, k === 'margin' ? 95 : k === 'guests' ? 500 : 60);
+  d.in[k] = v; scDirty();
+};
+INP['sc-ln'] = el => {
+  const i = el.dataset.i, w = el.dataset.w, d = S.scope.data, v = String(el.value).trim(), L = SC_LINES[i]; if (!L) return;
+  const o = d.ln[i] = d.ln[i] || {};
+  const R = scCalc(Object.assign({}, d, { ln: Object.assign({}, d.ln, { [i]: Object.assign({}, o, { [w]: undefined }) }) })).lines[i];
+  /* a value that matches what the sheet would give is not stored as a change */
+  if (v === '' || (w === 'q' && Number(v) === R.q) || (w === 'r' && Number(v) === R.rate)) delete o[w]; else o[w] = Math.max(0, Number(v) || 0);
+  if (!Object.keys(o).length) delete d.ln[i];
+  scDirty();
+};
+async function scList() {
+  const s = S.scope; s.listLoading = true;
+  try { const r = await api('scope_get', {}); s.list = r.list || []; } catch (e) { s.list = []; }
+  s.listLoading = false; if (S.view === 'scope') renderView();
+}
+INP['sc-proj'] = async el => {
+  const s = S.scope, id = el.value;
+  if (s.dirty && s.id && !await confirmBox('This budget has changes that are not saved. Switch project anyway?', 'Switch', true, 'Unsaved changes')) { el.value = s.id; return; }
+  s.id = id; s.dirty = false; s.at = ''; s.by = '';
+  if (!id) { s.data = scDefaults(); renderView(); return; }
+  s.loading = true; renderView();
+  try {
+    const r = await api('scope_get', { id });
+    if (S.scope.id !== id) return;
+    s.data = r.scope && r.scope.data && r.scope.data.in ? Object.assign(scDefaults(), r.scope.data, { in: Object.assign(scDefaults().in, r.scope.data.in), ln: r.scope.data.ln || {} }) : scDefaults();
+    s.at = r.scope ? r.scope.at : ''; s.by = r.scope ? r.scope.by : '';
+  } catch (e) { s.data = scDefaults(); }
+  s.loading = false; renderView();
+};
+ACT['sc-save'] = async () => {
+  const s = S.scope; if (!s.id || s.saving || !canEdit()) return;
+  const R = scCalc(s.data); s.saving = true; scRedraw();
+  try {
+    const r = await write('scope_save', { id: s.id, data: s.data, cost: Math.round(R.cost * 100) / 100, quote: Math.round(R.quote * 100) / 100 });
+    s.dirty = false; s.at = r.at; s.by = r.by;
+    if (s.list && !s.list.some(x => x.project === s.id)) s.list.push({ project: s.id });
+    toast('Rough budget saved on ' + ((projectById(s.id) || {}).name || 'the project'));
+  } catch (e) {}
+  s.saving = false; renderView();
+};
+ACT['sc-reset'] = async () => {
+  const s = S.scope;
+  if (!await confirmBox('Put every rate and quantity back to the standard ones, and the scoping back to a small one day shoot?', 'Reset', true, 'Reset the budget')) return;
+  s.data = scDefaults(); s.dirty = !!s.id; renderView();
+};
+/* tab separated, so it pastes into a sheet as columns. Only the lines with a cost. */
+function scTSV(R, name) {
+  const out = [['Item', 'Category', 'Fee', 'Qty', 'Rate', 'Days', 'Total'].join('\t')];
+  R.lines.filter(l => l.total).forEach(l => out.push([l.item, l.cat, l.fee, l.fixed != null ? '' : l.q, l.fixed != null ? '' : l.rate.toFixed(2), l.mult === 1 ? '' : l.mult, l.total.toFixed(2)].join('\t')));
+  out.push('');
+  out.push(['Total external production cost (ex VAT)', '', '', '', '', '', R.cost.toFixed(2)].join('\t'));
+  out.push(['Target profit margin', '', '', '', '', '', Math.round(R.margin * 100) + '%'].join('\t'));
+  out.push(['Recommended client quote (ex VAT)', '', '', '', '', '', R.quote.toFixed(2)].join('\t'));
+  out.push(['Inc VAT', '', '', '', '', '', R.vat.toFixed(2)].join('\t'));
+  return (name ? name + '\n' : '') + out.join('\n');
+}
+ACT['sc-copy'] = () => { const s = S.scope, R = scCalc(s.data); copyText(scTSV(R, (projectById(s.id) || {}).name || ''), 'Costs copied. Paste them into a sheet or an estimate.'); };
 
 /* ================= Canvas archive (Tools; built as Project canvases in 1.9.3, renamed and flattened to an A-to-Z list in 1.9.4) =================
    A quick way to jump straight to any live project's canvas, searchable by name, client or code. */
@@ -5694,11 +6263,11 @@ ACT.cgcopy = async () => {
 const pendingSave = {}, flushers = {}, saveTimers = {};
 function recordFor(id, from) { if (id === DRAFT) return S.draft; return from === 'archive' ? S.ar.rows.find(x => x.id === id) : projectById(id); }
 function setDrawerSync(t) { const e = $('#dsync'); if (e) e.textContent = t; }
-const bgRefresh = debounce(() => { if (['pipeline', 'timeline', 'closeout', 'mine', 'archive', 'finance', 'pods'].includes(S.view) && !typing()) { rerenderBody(); } }, 250);
+const bgRefresh = debounce(() => { if (['pipeline', 'timeline', 'closeout', 'mine', 'archive', 'finance', 'pods', 'tt'].includes(S.view) && !typing()) { rerenderBody(); } }, 250);
 
 /* 1.7.0: a new project's code is built as you type the client and name. The server builds the real one when it is added. */
 function draftCodeSync(d) {
-  if (isProxy(d)) return;
+  if (isProxy(d) || d.codeEdited) return;   /* 2.3.1: a code typed by hand is kept (Emma) */
   d.project_code = genCode(d.client_code, d.name);
   const dr = $('#drawer'), i = dr && $('[data-f="project_code"]', dr); if (i) i.value = d.project_code;
 }
@@ -5712,7 +6281,10 @@ async function ensureCode(p, back) {
 function saveFields(id, fields, from, immediate) {
   const p = recordFor(id, from); if (!p) return;
   if (!canEdit()) { blockedEditToast(); return; }
-  if (p === S.draft) { Object.assign(p, fields); draftCodeSync(p); draftUpdate(); return Promise.resolve(); }
+  if (p === S.draft) {
+    if (fields.project_code !== undefined) { fields.project_code = String(fields.project_code || '').trim(); p.codeEdited = !!fields.project_code && fields.project_code !== genCode(p.client_code, p.name); }
+    Object.assign(p, fields); draftCodeSync(p); draftUpdate(); return Promise.resolve();
+  }
   Object.assign(p, fields);
   const key = (from === 'archive' ? 'a:' : 'p:') + id;
   pendingSave[key] = Object.assign(pendingSave[key] || {}, fields);
@@ -5720,7 +6292,7 @@ function saveFields(id, fields, from, immediate) {
   const run = () => {
     const f = pendingSave[key]; delete pendingSave[key]; delete flushers[key]; if (!f) return Promise.resolve();
     const pr = write('project_save', { id, fields: f, from: from === 'archive' ? 'archive' : undefined }).then(res => {
-      const r = recordFor(id, from); if (r && res.project) ['fy', 'updated_at', 'updated_by', 'created_at', 'out_at'].forEach(k => { if (res.project[k] !== undefined) r[k] = res.project[k]; });
+      const r = recordFor(id, from); if (r && res.project) ['fy', 'updated_at', 'updated_by', 'created_at', 'out_at', 'tt_est', 'tt_used', 'tt_at'].forEach(k => { if (res.project[k] !== undefined) r[k] = res.project[k]; });
       /* 1.2.0: the server moved it (failed or cancelled), so take its answer for the stage and the N/A answers */
       if (r && res.moved && res.project) { Object.assign(r, cleanProject(res.project)); rerenderBody(); if (S.drawer === id) refreshDrawer(true); }
       setDrawerSync('Saved');
@@ -5787,7 +6359,7 @@ function drawerHTML(p, arch) {
       <div class="field"><span class="lbl">Client${isDraft ? ' <span class="req">*</span>' : ''}</span>${clientSelect(p, dis)}</div>
       <div class="field"><span class="lbl">Client code</span><input class="inp" value="${esc(prox ? PROXY : p.client_code)}" disabled placeholder="Fills in from the client"></div>
     </div>
-    ${basic ? '' : `<div class="field"><span class="lbl">Project code${!isDraft && codeLocked(p) ? ' <i class="ti ti-lock" title="Locked once set. Ask a super admin to change it."></i>' : ''}</span><div class="row"><input class="inp" data-inp="pf" data-f="project_code" value="${esc(prox ? PROXY : p.project_code)}" ${prox || isDraft || codeLocked(p) ? 'disabled' : dis} placeholder="${isDraft ? 'Builds from the client and name' : 'CLIENT_ProjectTitle'}">${ro || prox || isDraft || hasCode(p) ? '' : `<button class="btn btn-ghost btn-sm" data-act="genpc" title="Build from client code and name">Generate</button>`}${!prox && String(p.project_code || '').trim() ? `<button class="btn btn-ghost btn-sm" type="button" data-act="copycode" data-code="${esc(String(p.project_code).trim())}" data-label="Copy"><i class="ti ti-copy"></i>Copy</button>` : ''}${canProxy && !prox ? `<button class="btn btn-ghost btn-sm" data-act="mkproxy" title="A stand-in line with no invoicing">Make proxy</button>` : ''}${canProxy && prox ? `<button class="btn btn-ghost btn-sm" data-act="unproxy">Undo proxy</button>` : ''}</div></div>
+    ${basic ? '' : `<div class="field"><span class="lbl">Project code${!isDraft && codeLocked(p) ? ' <i class="ti ti-lock" title="Locked once set. Ask a super admin to change it."></i>' : ''}</span><div class="row"><input class="inp" data-inp="pf" data-f="project_code" value="${esc(prox ? PROXY : p.project_code)}" ${prox || (!isDraft && codeLocked(p)) ? 'disabled' : dis} placeholder="${isDraft ? 'Builds from the client and name, or type your own' : 'CLIENT_ProjectTitle'}" ${isDraft ? 'title="Starts with the client code, like CLIENT_ProjectName. Clear it to build it again from the name."' : ''}>${ro || prox || isDraft || hasCode(p) ? '' : `<button class="btn btn-ghost btn-sm" data-act="genpc" title="Build from client code and name">Generate</button>`}${!prox && String(p.project_code || '').trim() ? `<button class="btn btn-ghost btn-sm" type="button" data-act="copycode" data-code="${esc(String(p.project_code).trim())}" data-label="Copy"><i class="ti ti-copy"></i>Copy</button>` : ''}${canProxy && !prox ? `<button class="btn btn-ghost btn-sm" data-act="mkproxy" title="A stand-in line with no invoicing">Make proxy</button>` : ''}${canProxy && prox ? `<button class="btn btn-ghost btn-sm" data-act="unproxy">Undo proxy</button>` : ''}</div></div>
     ${prox ? `<div class="proxy-banner"><i class="ti ti-stack-2"></i><div><b>Proxy line.</b> Codes are PROXY, and budget, target PM and invoicing are locked. Out processing works as normal, and the invoicing gate is waived.${canProxy ? ` <button class="btn btn-ghost btn-sm" data-act="unproxy" style="margin-top:6px">Make standard project</button>` : ''}</div></div>` : ''}`}
     <div class="grid2">
       ${arch ? `<div class="field"><span class="lbl">Year</span><input class="inp" value="${esc(p.fy)}" disabled></div>` : `<div class="field"><span class="lbl">Stage</span><select class="sel" data-chg="pf-stage" ${dis}>${optList(S.cfg.stages, p.stage)}</select></div>`}
@@ -5807,6 +6379,10 @@ function drawerHTML(p, arch) {
     <div class="grid2"><div class="field"><span class="lbl">Budget (£)</span>${prox ? `<input class="inp" value="-" disabled>` : `<input type="text" inputmode="decimal" class="inp gbp-inp" data-inp="pf" data-f="budget" value="${esc(fmoney(numOf(p.budget)))}" placeholder="£0" ${dis}>`}</div>
       ${arch ? '' : `<div class="field"><span class="lbl">Target PM (%)</span>${prox ? `<input class="inp" value="-" disabled>` : `<input type="number" step="any" class="inp" data-chg="pf-fin" data-k="profit_margin" value="${esc(pm0(m))}" ${dis}>`}</div>`}</div>
     <div class="field"><span class="lbl">Invoicing</span>${prox ? `<div class="lab-cell lab-lock" style="background:${PROXY_BG}"><i class="ti ti-lock"></i><span>Proxy</span></div>` : `<select class="sel" data-chg="pf-fin" data-k="invoicing" ${dis}>${optList(invPick(), invV, '-')}</select>`}</div>
+    ${isDraft || prox || !S.ttOk ? '' : `<div class="sec-title"><span class="lbl">Time tracking</span>${ttHas(p) ? `<span class="tt-dw">${ttBar(p)}</span>` : ''}</div>
+    <div class="grid2"><div class="field"><span class="lbl">Estimate (hours)</span><input class="inp" data-chg="pf-tt" data-w="est" value="${esc(p.tt_est || '')}" placeholder="40, or 40-60" ${dis}></div>
+      <div class="field"><span class="lbl">Time tracked (hours)</span><input class="inp" inputmode="decimal" data-chg="pf-tt" data-w="used" value="${esc(ttUsed(p) == null ? '' : ttUsed(p))}" placeholder="0" ${dis}></div></div>
+    <div class="muted" style="font-size:11px;margin-top:-4px">${p.tt_at ? 'Last updated ' + esc(ttWhen(p)) + '. ' : ''}Shows on the Project board, Time tracking and the canvas.</div>`}
     <div class="field"><span class="lbl">Notes</span><textarea class="txt" data-inp="pf" data-f="notes" maxlength="5000" ${dis}>${esc(p.notes)}</textarea></div>
     ${isDraft ? '' : `<div class="sec-title"><span class="lbl">Out processing</span></div>
     <div class="grid2">${F.filter(([k]) => k !== 'lead_source').map(([k, l]) => { const list = (opts[k] || []).slice(); if (p[k] && !list.includes(p[k])) list.push(p[k]); return `<div class="field"><span class="lbl">${esc(l)}</span><select class="sel ${coClass(p[k])}" data-chg="pf" data-f="${esc(k)}" ${dis}>${coOptions(list, p[k], !arch && !invOk(p))}</select></div>`; }).join('')}</div>
@@ -5865,6 +6441,11 @@ INP.pf = async el => {
   if (el.tagName === 'SELECT' && /^(budget_recon|social|vimeo|website|deck|wash_up|referral|on_client_board|music_licensing|archive)$/.test(f)) el.className = 'sel ' + coClass(el.value);
   if (el.tagName === 'SELECT' && !textual) { const b = $('[data-act="archive"]', $('#drawer')); if (b && p) { b.classList.toggle('is-locked', !canArchive(p)); const ic = $('i', b); if (ic) ic.className = 'ti ' + (canArchive(p) ? 'ti-archive' : 'ti-lock'); } }
   if (S.view === 'closeout') coAfterChange(id);
+};
+INP['pf-tt'] = el => {   /* 2.3.1 */
+  const id = S.drawer, from = S.drawerFrom, d = $('#drawer'); if (!id || !d) return;
+  const est = ($('[data-chg="pf-tt"][data-w="est"]', d) || {}).value, used = ($('[data-chg="pf-tt"][data-w="used"]', d) || {}).value;
+  if (!ttSave(id, est, used, from === 'archive' ? 'archive' : null, true)) { const p = recordFor(id, from); if (p) el.value = el.dataset.w === 'est' ? (p.tt_est || '') : (ttUsed(p) == null ? '' : ttUsed(p)); }
 };
 INP['pf-stage'] = el => { if (S.drawerFrom === 'archive') return; if (S.draft && S.drawer === DRAFT) { S.draft.stage = el.value; return; } moveProject(S.drawer, el.value); };
 INP['pf-ep'] = el => {
@@ -6046,6 +6627,10 @@ ACT.newproject = () => {
 ACT.draftadd = async () => {
   const d = S.draft; if (!d || !canEdit() || S._adding) return;
   const miss = draftMissing(d); if (miss.length) { toast('Still needed: ' + joinList(miss), 'err'); return; }
+  /* 2.3.1: a typed code must start with the client code (the server checks this too) */
+  const tc = String(d.project_code || '').trim(), cc = String(d.client_code || '').trim();
+  if (tc && !isProxy(d) && cc && (tc.toUpperCase().indexOf(cc.toUpperCase() + '_') !== 0 || tc.length <= cc.length + 1)) { toast('The project code has to start with the client code, like ' + cc + '_ProjectName.', 'err'); return; }
+  if (tc && /[\[\]*?:\/\\\s]/.test(tc)) { toast('A project code cannot contain spaces or any of [ ] * ? : / \\', 'err'); return; }
   S._adding = true; const btn = $('#draftAdd'); if (btn) btn.disabled = true; setDrawerSync('Adding');
   const w = workStart($('#drawer'), { text: 'Adding ' + (String(d.name).trim() || 'the project') + ' to the board', icon: 'ti-plus' });
   const fields = {};
