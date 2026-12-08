@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>🟢 BOARD</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wLk4G3yhElFrzc4d6TnM90PQ3eY06NlvVSfbgiEBMZ0=' 'sha256-vLmwYyYc8zAEevDUCS7qoVGFYrmPhqUqkxWhf5ciQ/E=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wLk4G3yhElFrzc4d6TnM90PQ3eY06NlvVSfbgiEBMZ0=' 'sha256-ZFSBEF5aTY2ZW8Y4t0bfA4yky41xSsLEJYHfocOzPw0=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
@@ -601,6 +601,7 @@ input[type=color] { width: 40px; height: 32px; padding: 2px; border: 0.5px solid
 .sort-chip button { border: 0; background: transparent; color: inherit; width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; padding: 0; }
 .note-bar { padding: 8px 20px; font-size: 12px; color: var(--color-text-secondary); background: var(--color-background-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); position: sticky; left: 0; }
 .page-end { height: 40px; }
+.am-k { font-size: 9.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .7; margin-left: 4px; }
 .pct-good { color: var(--color-text-success); } .pct-mid { color: var(--color-text-warning); } .pct-low { color: var(--color-text-danger); }
 .av-lead { --s: 28px; }
 .tv td.cc .av, .tv td.cc .cell-btn { margin: 0 auto; }
@@ -757,6 +758,12 @@ input[type=color] { width: 40px; height: 32px; padding: 2px; border: 0.5px solid
 .rn-fix:first-child { border-top: 0; }
 .rn-fix > i { color: var(--stp); margin-top: 1px; flex: none; }
 .rn-ver:not(:first-child) { margin-top: 18px; }
+/* 2.4.0: one block per version, a line between each, and the day it shipped (Oli) */
+.rn-rel { display: flex; flex-direction: column; gap: 10px; }
+.rn-rel + .rn-rel { border-top: 1px solid var(--color-border-secondary, var(--color-border-tertiary)); padding-top: 16px; margin-top: 16px; }
+.rn-rel > .rn-ver { margin-top: 0; }
+.rn-ver::after { display: none; }
+.rn-date { font-weight: 500; font-size: 11px; letter-spacing: 0; text-transform: none; color: var(--color-text-secondary); margin-left: auto; }
 .rn-v.rn-vin { min-width: 0; display: inline-block; margin-left: 8px; font-weight: 500; font-size: 11px; }
 .rn-v { min-width: 38px; font-size: 12px; font-weight: 600; color: var(--color-text-secondary); margin-top: 1px; flex: none; }
 
@@ -1870,7 +1877,7 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
    index.html and the backend are identical in every environment. Which environment this is comes from the backend (env in its replies).
    config.json may also carry "env" (leave it out for live). It only decides which saved-state keys this browser uses, and it is checked against the backend. ---- */
 let API = '';
-const APP_VERSION = '2.3.2';
+const APP_VERSION = '2.4.0';
 /* 1.0.0: the launch welcome shows once to each person on their first sign-in at this version. Patch builds (1.0.1 and so on) do not repeat it.
    Change this number when you want a big welcome like this again. */
 const WELCOME_VER = '1.9.0';
@@ -2728,13 +2735,15 @@ function renderView() {
 function setVW() { const vb = $('#vb'); if (vb) vb.style.setProperty('--vw', vb.clientWidth + 'px'); }
 function afterRender() {
   setVW();
+  if (S.view === 'ppm') { ppmGrowAll(); requestAnimationFrame(ppmGrowAll); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.view === 'ppm') ppmGrowAll(); }); }   /* 2.4.0: the first paint of PPM Tasks grows its boxes too (Oli) */
   if (S.view === 'archive' && !S.ar.loaded && !S.ar.loading) loadArchive(true);
   if (S.view === 'budgets') budLoad();
+  if ((S.view === 'pipeline' || S.view === 'board') && seesMoney() && !S.bud._tried) { S.bud._tried = true; budLoad(); }
   if (S.view === 'codes') { if (!S.clients) loadClients(); else refreshClients(); updateCodeOut(); if (S.codes.tab === 'clients' && isAdmin() && !S.ar.loaded && !S.ar.loading) loadArchive(true); }
   if (S.view === 'settings') settingsAfter();
   if ((S.view === 'pipeline' || S.view === 'mine') && seesMoney() && !S.clients && !S._clientsTried) { S._clientsTried = true; loadClients(); }
 }
-addEventListener('resize', debounce(() => { if (!$('#vb')) return; setVW(); if (S.view === 'timeline' && !S.dragging) { rerenderBody(); setVW(); } }, 150));
+addEventListener('resize', debounce(() => { if (!$('#vb')) return; setVW(); if (S.view === 'ppm') ppmGrowAll(); if (S.view === 'timeline' && !S.dragging) { rerenderBody(); setVW(); } }, 150));
 
 /* ---------------- global events ---------------- */
 const ACT = {}, INP = {};
@@ -3016,6 +3025,12 @@ function forceUpdate(v, tries) {
    The page only ever shows the CURRENT release line (APP_VERSION 1.4.x shows 1.4, and so on), so this list can keep growing without the page getting longer. */
 const FIX_MAX = 160;
 const WHATS_NEW = [
+  ['2.4.0', [
+    ['ti-percentage', 'Margin, back on the board', 'The Project board has a Margin column again, and the canvas shows the same. It is the actual margin, read from the project’s budget tab: the forecast while the job runs, the final margin once the tab is ticked. Green at or above the tab’s target. Internal only, and the budget sheet stays the place to change it.', ['Oli', 'Bee']],
+    ['ti-table', 'Reads the new budget template', 'BOARD now reads budget tabs in the new template: the project code in G1, Target PM and Forecast PM along the top, and the Estimated and Invoiced totals.', ['Bee']],
+    ['ti-hash', 'Change a project code', 'Editors can change a project code from Project settings with the Change button. The canvas moves with it. Change the code at the top of the budget tab to match.', ['Emma', 'Gully']],
+    ['ti-sparkles', 'And some smaller fixes', 'PPM Tasks: Value is now called Answer, and answer and note boxes show all their text as soon as the list opens. Cmd+F (Ctrl+F on Windows) jumps to the search box on the Project board and the other lists; press it again for your browser’s own find. Release notes have one heading per version, with the day it shipped and a line between each. Serious headshots stay serious.', ['Oli', 'Gully']]
+  ]],
   ['2.3.2', [
     ['ti-filter', 'PPM Tasks by department', 'Pills along the top of PPM Tasks show just Client services, Creative, Production or Post production, with a count on each. Pick more than one to combine them, or pick one and narrow it to a category such as Crew. BOARD remembers your choice for you on this computer.', ['Oli']]
   ]],
@@ -3265,17 +3280,16 @@ function lineGroups(line) {
   const main = gs.filter(isFeature), fixes = gs.filter(isFix).sort((a, b) => vcmp(b[0], a[0]));
   return { main, fixes };
 }
-/* 2.3.1: one heading per release line (BOARD 2.3), then every version in it, newest first. Headline rows carry their version.
-   Fixes that sit next to each other share one grey box. */
+/* 2.4.0: the day each version shipped, shown next to its heading (Oli). Add the new version here with its release notes. */
+const RN_DATES = { '2.4.0': '2026-12-08', '2.3.2': '2026-12-08', '2.3.1': '2026-12-07', '2.3.0': '2026-12-03', '2.2.0': '2026-12-03', '2.1.4': '2026-12-02', '2.1.3': '2026-12-02', '2.1.2': '2026-12-02', '2.1.1': '2026-12-02', '2.1.0': '2026-12-02', '2.0.0': '2026-12-01' };
+const rnDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d); return m ? `${Number(m[3])} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m[2]) - 1]} ${m[1]}` : ''; };
+/* 2.4.0: one heading per version (BOARD 2.3.2, BOARD 2.3.1 ...), newest first, each with its own headlines or fixes (Oli).
+   The page still runs back through every release line of the current major version (notesLines). */
 function notesBlock(line, seen) {
   const gs = WHATS_NEW.filter(g => lineOf(g[0]) === line).sort((a, b) => vcmp(b[0], a[0]));
-  const fixRow = g => `<div class="rn-fix"><span class="rn-v">${esc(g[0])}</span><i class="ti ti-tool"></i><div class="rn-fl">${fixLines(g).map(l => `<div class="muted">${esc(l[0])}${thanksTag(l[1])}</div>`).join('')}</div></div>`;
-  const featRows = g => g[1].map(w => `<div class="row rn-row"><i class="ti ${esc(w[0])}"></i><div><b>${esc(w[1])}</b><span class="rn-v rn-vin">${esc(g[0])}</span>${thanksTag(w[3])}<div class="muted">${esc(w[2])}</div></div></div>`).join('');
-  let out = `<div class="rn-ver lbl">BOARD ${esc(line)}</div>`, run = [];
-  const flush = () => { if (run.length) out += `<div class="rn-fixes">${run.map(fixRow).join('')}</div>`; run = []; };
-  gs.forEach(g => { if (isFeature(g)) { flush(); out += featRows(g); } else run.push(g); });
-  flush();
-  return out;
+  const fixRows = g => `<div class="rn-fixes">${fixLines(g).map(l => `<div class="rn-fix"><i class="ti ti-tool"></i><div class="rn-fl"><div class="muted">${esc(l[0])}${thanksTag(l[1])}</div></div></div>`).join('')}</div>`;
+  const featRows = g => g[1].map(w => `<div class="row rn-row"><i class="ti ${esc(w[0])}"></i><div><b>${esc(w[1])}</b>${thanksTag(w[3])}<div class="muted">${esc(w[2])}</div></div></div>`).join('');
+  return gs.map(g => `<div class="rn-rel"><div class="rn-ver lbl">BOARD ${esc(g[0])}${RN_DATES[g[0]] ? `<span class="rn-date">${esc(rnDate(RN_DATES[g[0]]))}</span>` : ''}</div>` + (isFeature(g) ? featRows(g) : fixRows(g)) + `</div>`).join('');
 }
 /* every release line of the current major version, newest first: in 2.x that runs from 2.3 back to 2.0 */
 function notesLines() {
@@ -3351,7 +3365,7 @@ ACT.bootsignin = () => { clearTimeout(bootRetryT); S.token = null; S.me = null; 
    ================================================================ */
 
 const BODY = {};
-function rerenderBody() { const fn = BODY[S.view], vb = $('#vb'); if (fn && vb) { vb.innerHTML = fn(); setVW(); } }
+function rerenderBody() { const fn = BODY[S.view], vb = $('#vb'); if (fn && vb) { vb.innerHTML = fn(); setVW(); if (S.view === 'ppm') ppmGrowAll(); } }   /* 2.4.0: PPM boxes always fit their text */
 const optList = (items, cur, blank) => (blank != null ? `<option value="">${esc(blank)}</option>` : '') + items.map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
 const personOpts = (cur, blank, list) => (blank != null ? `<option value="">${esc(blank)}</option>` : '') + (list || activePeople()).map(p => `<option value="${p.id}"${p.id === cur ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
 
@@ -3365,7 +3379,8 @@ function matches(p) {
 const hasCode = p => !!String(p.project_code || '').trim();
 /* 1.7.0: codes build themselves. A code is needed from Pre Production onwards and is locked once set (only a super admin can change one). */
 const codeStage = s => isPreStage(s) || isPostStage(s);
-const codeLocked = p => hasCode(p) && !isProxy(p) && !isSuper();
+/* 2.4.0: a set code is never typed over in place (each keystroke would save and rename the canvas). Editors and up change it with the Change button, which saves once. */
+const codeLocked = p => hasCode(p) && !isProxy(p);
 
 /* ================================================================
    Table engine: coloured stage banners (collapsible), click-to-sort, resizable columns
@@ -3468,6 +3483,8 @@ const PIPE_COLS = [
   { k: 'timeline', l: 'Timeline', tip: 'Timeline', w: 200, date: 1, cc: 1 },
   /* 2.3.1: project code, budget, target PM and invoicing are off the board (they live in the project panel, the canvas and Invoicing). Time tracking is on (Monika). */
   { k: 'tt', l: 'Time tracking', tip: 'Time tracked against the estimate. Click to update.', w: 170, nosort: 1, tt: 1 },
+  /* 2.4.0: actual profit margin is back on the board (Oli), read from the budget sheet by project code. Never the target. */
+  { k: 'am', l: 'Margin', tip: 'Actual profit margin, read from the budget sheet. Final once the budget tab is ticked, forecast before that. Internal only.', w: 104, min: 80, priv: 1 },
   { k: 'act', l: '', w: 52, min: 52, nosort: 1, noresize: 1 }
 ];
 function pipeCols() { return withFirst(PIPE_COLS.filter(c => (!c.ed || canEdit()) && (!c.priv || seesMoney()) && (!c.tt || (S.ttOk && !S.readonly)))); }
@@ -3476,6 +3493,7 @@ function pipeVal(p, k) {
   if (k === 'timeline') return epOf(p).s || '';
   if (k === 'budget') return numOf(p.budget);
   if (k === 'margin') return marginOf(p);
+  if (k === 'am') { const a = actualMargin(p); return a ? a.v : null; }
   if (k === 'invoicing') { const v = invOf(p); if (!v) return ''; const i = INV_LABELS.indexOf(v); return i < 0 ? 99 : i + 1; }
   if (k === 'status') { const i = STATUSES.indexOf(p.status); return p.status ? (i < 0 ? 99 : i + 1) : ''; }
   return norm(p[k]);
@@ -3555,6 +3573,29 @@ function timelineCell(p, ed) {
   const txt = st ? st.text : range, cls = st ? st.cls : '', why = st && st.why ? st.why : '';
   if (ed) return `<button class="tl-pill${range ? '' : ' none'}${cls ? ' ' + cls : ''}" data-act="rpopen" data-id="${p.id}" title="${why ? esc(why) + ' ' : ''}${isFeedback(p) ? 'Set when feedback is due' : 'Set the timeline'}">${txt ? esc(txt) : 'Set dates'}</button>`;
   return range ? `<span class="tl-pill${cls ? ' ' + cls : ''}"${why ? ` title="${esc(why)}"` : ''}>${esc(txt)}</span>` : '';
+}
+/* 2.4.0: actual margin. The budget tab with the same project code (G1 on Bee's TEMPLATE 2.0) gives it.
+   Final margin once the tab is ticked as done, otherwise the forecast. Coloured against the tab's own target. Read only: the budget sheet stays the source. */
+function actualMargin(p) {
+  if (!p || isProxy(p) || !seesMoney()) return null;
+  const r = cvBudgetRow(p); if (!r) return null;
+  const n = v => (v == null || v === '' || isNaN(Number(v)) ? null : Number(v));
+  const fin = n(r.pm_final), est = n(r.pm_est), tg = n(r.target_pm);
+  if (r.marked === 'done' && fin != null) return { v: fin, kind: 'final', target: tg, r };
+  if (est != null) return { v: est, kind: 'forecast', target: tg, r };
+  return null;
+}
+const amCls = a => (!a || a.target == null ? '' : a.v >= a.target ? 'pct-good' : a.v >= a.target - 5 ? 'pct-mid' : 'pct-low');
+const amTip = a => `${a.kind === 'final' ? 'Final margin' : 'Forecast margin'} from the budget tab "${a.r.title || a.r.tab || ''}"${a.target != null ? ', target ' + pm0(a.target) + '%' : ''}. Read only.`;
+function amCell(p) {
+  const a = actualMargin(p);
+  if (!a) return `<span class="cell-txt num muted" title="${S.bud && S.bud.loaded ? 'No budget tab with this project code yet' : 'Reading the budget sheet'}"></span>`;
+  return `<span class="cell-txt num am ${amCls(a)}" title="${esc(amTip(a))}">${esc(pm0(a.v))}%<small class="am-k">${a.kind === 'final' ? 'final' : 'fcst'}</small></span>`;
+}
+function budAfter() {
+  /* 2.4.0: the board and an open canvas show the margin as soon as the budgets arrive */
+  if (S.view === 'pipeline' || S.view === 'board') { if ($('#vb') && !typing()) rerenderBody(); }
+  const h = $('#modal.cv .cv-head2'); if (h && S.canvas && S.canvas.data) { const t = document.createElement('div'); t.innerHTML = cvHead(S.canvas.data, cvProject()); if (t.firstElementChild) h.replaceWith(t.firstElementChild); }
 }
 function marginCell(p, ed) {
   const m = marginOf(p);
@@ -3695,11 +3736,12 @@ function pipeRow(p, g, cols) {
     switch (c.k) {
       case 'name': return td(c, g, ed ? `<div class="nm-wrap"><button class="icon-btn nm-mv" data-act="movemenu" data-id="${p.id}" title="Move to a different stage by hand"><i class="ti ti-dots-vertical"></i></button><input class="cell-inp nm-inp" readonly data-act="open" data-canvas="1" data-chg="cell" data-id="${p.id}" data-f="name" value="${esc(p.name)}" placeholder="Project name" title="Click to open the project canvas. Use the pencil to rename."><button class="icon-btn nm-ed" data-act="rename" data-id="${p.id}" title="Rename"><i class="ti ti-pencil"></i></button></div>` : `<span class="cell-txt nm-txt" data-act="open" data-canvas="1" data-id="${p.id}" style="cursor:pointer">${esc(p.name)}</span>`);
       case 'client': return td(c, g, ed ? clientBtn(p) : `<span class="cell-txt">${esc(p.client)}</span>`);
-      case 'project_code': return td(c, g, isProxy(p) ? `<span class="cell-txt proxy-code">${PROXY}</span>` : `<div class="pc-wrap">${ed && !codeLocked(p) ? `<input class="cell-inp" data-chg="cell" data-id="${p.id}" data-f="project_code" value="${esc(p.project_code)}" placeholder="Builds itself">` : `<span class="cell-txt" title="${codeLocked(p) ? 'Locked once set. Ask a super admin to change it.' : ''}">${esc(p.project_code)}</span>`}${copyBtn(p.project_code)}</div>`, 'pcode');
+      case 'project_code': return td(c, g, isProxy(p) ? `<span class="cell-txt proxy-code">${PROXY}</span>` : `<div class="pc-wrap">${ed && !codeLocked(p) ? `<input class="cell-inp" data-chg="cell" data-id="${p.id}" data-f="project_code" value="${esc(p.project_code)}" placeholder="Builds itself">` : `<span class="cell-txt" title="${codeLocked(p) ? 'Change it from Project settings.' : ''}">${esc(p.project_code)}</span>`}${copyBtn(p.project_code)}</div>`, 'pcode');
       case 'status': return td(c, g, labCell(p.status, statusColour(p.status), `data-act="labpick" data-kind="status" data-id="${p.id}"`, ed), 'zp');
       case 'lead': case 'creative': case 'production': case 'edit': return td(c, g, leadCell(p, c.k, ed), 'cc');
       case 'timeline': return td(c, g, timelineCell(p, ed), 'cc');
       case 'tt': return td(c, g, ttCell(p, ed), 'cc');
+      case 'am': return td(c, g, isProxy(p) ? '' : amCell(p));
       case 'budget': if (isProxy(p)) return td(c, g, '<span class="cell-txt num muted">-</span>'); return td(c, g, ed ? `<input type="text" inputmode="decimal" class="cell-inp num gbp-inp" data-chg="cell" data-id="${p.id}" data-f="budget" value="${esc(fmoney(numOf(p.budget)))}" placeholder="£0">` : `<span class="cell-txt num">${esc(fmoney(p.budget))}</span>`);
       case 'margin': return td(c, g, isProxy(p) ? '<span class="cell-txt num muted">-</span>' : marginCell(p, ed));
       case 'invoicing': { const v = invOf(p); return td(c, g, labCell(v, invColour(v), `data-act="labpick" data-kind="invoicing" data-id="${p.id}"`, ed), 'zp'); }
@@ -4645,7 +4687,7 @@ async function budLoad() {
   const b = S.bud; if (b.loading || b.loaded) return;
   b.loading = true; b.err = '';
   try { budApply(await api('budgets_list')); b.loaded = true; } catch (e) { b.err = e.message; }
-  finally { b.loading = false; if (S.view === 'budgets') { const y = $('#budYear'); if (y) y.innerHTML = optList(b.years, b.year); rerenderBody(); budMeta(); } }
+  finally { b.loading = false; if (S.view === 'budgets') { const y = $('#budYear'); if (y) y.innerHTML = optList(b.years, b.year); rerenderBody(); budMeta(); } else budAfter(); }
 }
 function viewBudgets() {
   const b = S.bud;
@@ -4858,11 +4900,12 @@ function cvPollStart() {
   }, 30000);
 }
 function cvHead(d, p, tools) {
-  const bud = p ? numOf(p.budget) : null, pm = p ? marginOf(p) : null, full = !!S.canvas.full;
+  const bud = p ? numOf(p.budget) : null, am = p ? actualMargin(p) : null, full = !!S.canvas.full;
+  if (p && seesMoney() && S.bud && !S.bud._tried) { S.bud._tried = true; setTimeout(budLoad, 0); }   /* 2.4.0: actual margin needs the budgets */
   /* 2.3.0: Budget and Profit margin can be changed here, with the pencil. They save to the project line, exactly as Project settings does. */
   const ed = canEdit() && p && !isProxy(p), pen = k => ed ? `<button class="cv-copy cv-money-ed" data-act="cv-money" data-k="${k}" title="Change the ${k === 'budget' ? 'budget' : 'profit margin'}" aria-label="Change the ${k === 'budget' ? 'budget' : 'profit margin'}"><i class="ti ti-pencil"></i></button>` : '';
   const money = seesMoney() && p ? `<div class="cv-hc" title="From the project line. Internal only."><span class="k">Budget</span><span class="v sm">${bud != null ? gbp.format(bud) : '<small>Not set</small>'}${pen('budget')}</span></div>
-    <div class="cv-hc" title="From the project line. Internal only."><span class="k">Profit margin</span><span class="v sm">${pm != null ? esc(String(pm)) + '%' : '<small>Not set</small>'}${pen('profit_margin')}</span></div>` : '';
+    <div class="cv-hc" title="${am ? esc(amTip(am)) : 'Read from the budget sheet by project code. Internal only.'}"><span class="k">Margin${am ? ` <small class="am-k">${am.kind === 'final' ? 'final' : 'forecast'}</small>` : ''}</span><span class="v sm">${am ? `<span class="${amCls(am)}">${esc(pm0(am.v))}%</span>` : `<small>${S.bud && S.bud.loaded ? 'No budget tab yet' : 'Reading budgets'}</small>`}</span></div>` : '';
   return `<div class="cv-head2"><div class="cv-eyebrow"><i class="ti ti-layout-list"></i>Project canvas</div>
     <div class="cv-hc"><span class="k">Project</span><span class="v">${esc(p ? p.name : '')}</span></div>
     <div class="cv-hc"><span class="k">Client</span><span class="v">${esc(p ? p.client : '')}</span></div>
@@ -4995,7 +5038,15 @@ function cvRail() {
 ACT['cv-rail'] = el => { S.canvas.rail = el.dataset.s; S.canvas.q = ''; { const qi = $('#cvQ'); if (qi) qi.value = ''; } S.canvas.adding = null;
   $$('#cvRail .cv-rb').forEach(b => b.classList.toggle('on', b.dataset.s === S.canvas.rail)); cvPane(); const p = $('#cvPane'); if (p) p.scrollTop = 0; };
 /* 2.1.0: Cmd+F (Ctrl+F) inside a canvas jumps to its search box */
-document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === 'f' || e.key === 'F')) { const qi = $('#modal.cv #cvQ'); if (qi) { e.preventDefault(); qi.focus(); qi.select(); } } });
+document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === 'f' || e.key === 'F')) { const qi = $('#modal.cv #cvQ'); if (qi && document.activeElement !== qi) { e.preventDefault(); qi.focus(); qi.select(); } } });   /* 2.4.0: a second press gives the browser's own find */
+/* 2.4.0: Cmd+F (Ctrl+F) on the Project board and the other lists jumps to that page's search box. Press it again, with the box already in use, for the browser's own find (Gully). */
+document.addEventListener('keydown', e => {
+  if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || (e.key !== 'f' && e.key !== 'F')) return;
+  if (!S.me || $('#modal') || S.drawer || $('#launch')) return;
+  const qi = $('#content .toolbar .search input');
+  if (!qi || qi.offsetParent === null || document.activeElement === qi) return;
+  e.preventDefault(); closePop(); qi.focus(); qi.select();
+});
 INP['cv-q'] = el => { S.canvas.q = el.value; cvPane(); const b = $$('.cv-rb, .cv-lead'); b.forEach(x => x.classList.toggle('on', !S.canvas.q && x.dataset.s === S.canvas.rail)); };
 /* 1.7.4: text boxes hold light formatting as plain text: **bold** and *italic*. The sheet keeps the markers, the page shows the formatting. */
 /* 2.3.1: links. [text](https://...) and bare https:// addresses become links. Only http, https and mailto, and never a quote in the address. */
@@ -5753,7 +5804,7 @@ function ppmProjHTML(id, list) {
   return `<section class="ppm-p"><div class="ppm-ph">${info.code ? `<span class="ppm-code">${esc(info.code)}</span>` : ''}<button type="button" class="ppm-title" data-act="ppm-open" data-id="${esc(id)}" title="Open the canvas">${esc(p.name)}</button>
     <span class="ppm-meta">${esc(p.client || '')}${ppm ? ` · PPM ${esc(ppm.length > 40 ? ppm.slice(0, 40) + '…' : ppm)}` : ''} · ${list.length} pinned</span>
     <div class="ppm-acts"><button class="btn btn-ghost btn-sm" data-act="ppm-open" data-id="${esc(id)}"><i class="ti ti-layout-list"></i>Open canvas</button><button class="btn btn-ghost btn-sm" data-act="cv-pop" data-id="${esc(id)}" title="Open the canvas in a new window"><i class="ti ti-app-window"></i>New window</button></div></div>
-    <div class="ppm-h" aria-hidden="true"><span></span><span>Task</span><span>Value</span><span>Notes</span><span>Pinned</span></div>
+    <div class="ppm-h" aria-hidden="true"><span></span><span>Task</span><span>Answer</span><span>Notes</span><span>Pinned</span></div>
     ${list.map(ppmRowHTML).join('')}</section>`;
 }
 function ppmRowHTML(x) {
@@ -6359,7 +6410,7 @@ function drawerHTML(p, arch) {
       <div class="field"><span class="lbl">Client${isDraft ? ' <span class="req">*</span>' : ''}</span>${clientSelect(p, dis)}</div>
       <div class="field"><span class="lbl">Client code</span><input class="inp" value="${esc(prox ? PROXY : p.client_code)}" disabled placeholder="Fills in from the client"></div>
     </div>
-    ${basic ? '' : `<div class="field"><span class="lbl">Project code${!isDraft && codeLocked(p) ? ' <i class="ti ti-lock" title="Locked once set. Ask a super admin to change it."></i>' : ''}</span><div class="row"><input class="inp" data-inp="pf" data-f="project_code" value="${esc(prox ? PROXY : p.project_code)}" ${prox || (!isDraft && codeLocked(p)) ? 'disabled' : dis} placeholder="${isDraft ? 'Builds from the client and name, or type your own' : 'CLIENT_ProjectTitle'}" ${isDraft ? 'title="Starts with the client code, like CLIENT_ProjectName. Clear it to build it again from the name."' : ''}>${ro || prox || isDraft || hasCode(p) ? '' : `<button class="btn btn-ghost btn-sm" data-act="genpc" title="Build from client code and name">Generate</button>`}${!prox && String(p.project_code || '').trim() ? `<button class="btn btn-ghost btn-sm" type="button" data-act="copycode" data-code="${esc(String(p.project_code).trim())}" data-label="Copy"><i class="ti ti-copy"></i>Copy</button>` : ''}${canProxy && !prox ? `<button class="btn btn-ghost btn-sm" data-act="mkproxy" title="A stand-in line with no invoicing">Make proxy</button>` : ''}${canProxy && prox ? `<button class="btn btn-ghost btn-sm" data-act="unproxy">Undo proxy</button>` : ''}</div></div>
+    ${basic ? '' : `<div class="field"><span class="lbl">Project code${!isDraft && codeLocked(p) && !canEdit() ? ' <i class="ti ti-lock" title="Editors and admins can change it."></i>' : ''}</span><div class="row"><input class="inp" data-inp="pf" data-f="project_code" value="${esc(prox ? PROXY : p.project_code)}" ${prox || (!isDraft && codeLocked(p)) ? 'disabled' : dis} placeholder="${isDraft ? 'Builds from the client and name, or type your own' : 'CLIENT_ProjectTitle'}" ${isDraft ? 'title="Starts with the client code, like CLIENT_ProjectName. Clear it to build it again from the name."' : ''}>${ro || prox || isDraft || hasCode(p) ? '' : `<button class="btn btn-ghost btn-sm" data-act="genpc" title="Build from client code and name">Generate</button>`}${!ro && !prox && !isDraft && hasCode(p) && canEdit() ? `<button class="btn btn-ghost btn-sm" type="button" data-act="pc-change" title="Change the project code. The canvas moves with it."><i class="ti ti-pencil"></i>Change</button>` : ''}${!prox && String(p.project_code || '').trim() ? `<button class="btn btn-ghost btn-sm" type="button" data-act="copycode" data-code="${esc(String(p.project_code).trim())}" data-label="Copy"><i class="ti ti-copy"></i>Copy</button>` : ''}${canProxy && !prox ? `<button class="btn btn-ghost btn-sm" data-act="mkproxy" title="A stand-in line with no invoicing">Make proxy</button>` : ''}${canProxy && prox ? `<button class="btn btn-ghost btn-sm" data-act="unproxy">Undo proxy</button>` : ''}</div></div>
     ${prox ? `<div class="proxy-banner"><i class="ti ti-stack-2"></i><div><b>Proxy line.</b> Codes are PROXY, and budget, target PM and invoicing are locked. Out processing works as normal, and the invoicing gate is waived.${canProxy ? ` <button class="btn btn-ghost btn-sm" data-act="unproxy" style="margin-top:6px">Make standard project</button>` : ''}</div></div>` : ''}`}
     <div class="grid2">
       ${arch ? `<div class="field"><span class="lbl">Year</span><input class="inp" value="${esc(p.fy)}" disabled></div>` : `<div class="field"><span class="lbl">Stage</span><select class="sel" data-chg="pf-stage" ${dis}>${optList(S.cfg.stages, p.stage)}</select></div>`}
@@ -6472,6 +6523,30 @@ ACT['pf-lead'] = el => {
   const role = el.dataset.role, pid = el.dataset.pid, p = recordFor(S.drawer, S.drawerFrom);
   setRoleIds(S.drawer, role, [pid].concat(roleIds(p, role).filter(x => x !== pid)), S.drawerFrom); refreshDrawer(true);
 };
+/* 2.4.0: change a project code (editors and up; Emma, Gully, Oli). Saves once, then the server renames the canvas tab to match. */
+ACT['pc-change'] = el => {
+  const id = S.drawer, p = id && recordFor(id, S.drawerFrom); if (!p || !canEdit()) return;
+  openPop(el, `<div class="cv-mpop pc-pop"><div class="lbl grp-lbl">New project code</div><div class="cv-mrow"><input class="inp" id="pcNewIn" value="${esc(String(p.project_code || '').trim())}" spellcheck="false" autocomplete="off" aria-label="New project code"><button class="btn btn-primary btn-sm" data-act="pc-save">Save</button></div><div class="pop-empty">Starts with the client code, like ${esc(p.client_code || 'CLIENT')}_ProjectName. The canvas moves with it. Change the code in the budget sheet (G1) by hand.</div></div>`);
+  const i = $('#pcNewIn'); if (i) { i.focus(); i.select(); }
+};
+ACT['pc-save'] = async () => {
+  const i = $('#pcNewIn'), id = S.drawer, from = S.drawerFrom, p = id && recordFor(id, from); if (!i || !p) return;
+  const old = String(p.project_code || '').trim(), v = i.value.trim();
+  if (!v) { toast('Type the new code.', 'err'); i.focus(); return; }
+  if (/[\[\]*?:\/\\\s]/.test(v) || v.length > 80) { toast('A project code cannot contain spaces or any of [ ] * ? : / \\ , and has to be 80 characters or fewer.', 'err'); i.focus(); return; }
+  if (v === old) { closePop(); return; }
+  closePop();
+  try {
+    const res = await saveFields(id, { project_code: v }, from, true);
+    const r = recordFor(id, from); if (r && res && res.project && res.project.project_code) r.project_code = res.project.project_code;
+    toast(String(p.canvas || '') === '1' ? 'Project code changed. The canvas moved with it.' : 'Project code changed.');
+  } catch (e) {
+    const r = recordFor(id, from); if (r) r.project_code = old;
+  }
+  if (S.drawer === id) refreshDrawer(true);
+  if ($('#vb')) rerenderBody();
+};
+document.addEventListener('keydown', e => { if (e.target && e.target.id === 'pcNewIn' && e.key === 'Enter') { e.preventDefault(); ACT['pc-save'](); } });
 ACT.mkproxy = async () => {
   const p = recordFor(S.drawer, S.drawerFrom); if (!p || !canEdit() || S.drawerFrom === 'archive' || isProxy(p)) return;
   const hasMoney = (p.budget !== '' && p.budget != null) || (p.profit_margin !== '' && p.profit_margin != null);
@@ -7060,9 +7135,9 @@ function phApply() {
     if (has) el.classList.add('has-ph', phCls(id));
   });
 }
-function phStore() { try { const j = JSON.stringify({ p: S.photos, v: S.phV }); if (j.length < 3000000) sstore.set('board_ph', j); } catch (e) {} }
+function phStore() { try { const j = JSON.stringify({ p: S.photos, v: S.phV }); if (j.length < 3000000) sstore.set('board_ph2', j); } catch (e) {} }
 function phRestore() {
-  const j = jparse(sstore.get('board_ph'), null); if (!j || !j.p) return;
+  const j = jparse(sstore.get('board_ph2'), null); if (!j || !j.p) return;
   Object.keys(j.p).forEach(id => { if (okId(id) && PH_OK.test(j.p[id])) { S.photos[id] = j.p[id]; S.phV[id] = j.v && j.v[id]; } });
   phPaint();
 }
@@ -7078,7 +7153,8 @@ async function loadHeadshots(force) {
     const want = shots.filter(s => !S.photos[s.id] || S.phV[s.id] !== s.v);
     for (let i = 0; i < want.length; i += 8) {
       const grp = want.slice(i, i + 8), r = await api('headshot_get', { ids: grp.map(s => s.id) }, 60000);
-      grp.forEach(s => { const u = r.photos && r.photos[s.id]; if (PH_OK.test(u || '')) { S.photos[s.id] = u; S.phV[s.id] = s.v; changed = true; } });
+      /* 2.4.0: a stand-in FUN photo (the serious one could not be sent) is shown but asked for again next time, so the serious one takes over when it can */
+      grp.forEach(s => { const u = r.photos && r.photos[s.id]; if (PH_OK.test(u || '')) { S.photos[s.id] = u; S.phV[s.id] = r.fb && r.fb[s.id] ? 'fb' : s.v; changed = true; } });
       phPaint(); phApply();
     }
     if (changed) { phPaint(); phApply(); phStore(); if (S.view === 'me') softRender(); }
