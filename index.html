@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>🟢 BOARD</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wLk4G3yhElFrzc4d6TnM90PQ3eY06NlvVSfbgiEBMZ0=' 'sha256-ZFSBEF5aTY2ZW8Y4t0bfA4yky41xSsLEJYHfocOzPw0=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wLk4G3yhElFrzc4d6TnM90PQ3eY06NlvVSfbgiEBMZ0=' 'sha256-uugE+jRa5wJtxw17c76Ryye0eu4LgfwnGVMXL3I4QzA=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data:; media-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
@@ -1479,6 +1479,12 @@ html[data-rfx] #festCorner *, html[data-rfx] .ld *, html[data-rfx] .cv-tk *, htm
 html[data-rfx] .ld .ldc, html[data-rfx] .ld .ldc path, html[data-rfx] .ld-ring .fg, html[data-rfx] .tki .tkc, html[data-rfx] .tki .tkc path, html[data-rfx] .tkb { transition: none !important; }
 /* the sign-in loading screen */
 .skeleton.ld { gap: 18px; }
+/* 2.4.1: loading in hyperspace */
+.ld-hs, .ld-pre { position: relative; overflow: hidden; background: #1A0A16; }
+.ld-pre { color: rgba(255,255,255,.7); }
+.ld-hs .ld-card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 18px; background: var(--color-background-primary, #fff); color: var(--color-text-primary); border-radius: 16px; padding: 26px 30px 24px; box-shadow: 0 0 0 1px rgba(255,80,190,.35), 0 0 60px rgba(255,80,190,.35), 0 20px 60px rgba(0,0,0,.45); animation: hs-rise .7s cubic-bezier(.2,.9,.3,1.1) .3s both; }
+:root[data-env="playground"] .ld-hs, :root[data-env="playground"] .ld-pre { background: #0F0A1E; }
+:root[data-env="playground"] .ld-hs .ld-card { box-shadow: 0 0 0 1px rgba(139,92,246,.4), 0 0 60px rgba(139,92,246,.35), 0 20px 60px rgba(0,0,0,.45); }
 .ld-ring { width: 56px; height: 56px; }
 .ld-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .ld-ring circle { fill: none; stroke-width: 5; }
@@ -1865,7 +1871,7 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
 </style>
 </head>
 <body>
-<div id="app"><div class="skeleton"><div>Loading BOARD</div><div class="sk-stuck">Still loading? Reload the page. If it never loads, index.html was changed after it was built: upload it again exactly as supplied.</div></div></div>
+<div id="app"><div class="skeleton ld-pre"><div>Loading BOARD</div><div class="sk-stuck">Still loading? Reload the page. If it never loads, index.html was changed after it was built: upload it again exactly as supplied.</div></div></div>
 <script>
 (function () {
 'use strict';
@@ -1877,7 +1883,7 @@ html[data-rfx] .ln-f, html[data-rfx] .ln-stage > *, html[data-rfx] .ln-stat, htm
    index.html and the backend are identical in every environment. Which environment this is comes from the backend (env in its replies).
    config.json may also carry "env" (leave it out for live). It only decides which saved-state keys this browser uses, and it is checked against the backend. ---- */
 let API = '';
-const APP_VERSION = '2.4.0';
+const APP_VERSION = '2.4.1';
 /* 1.0.0: the launch welcome shows once to each person on their first sign-in at this version. Patch builds (1.0.1 and so on) do not repeat it.
    Change this number when you want a big welcome like this again. */
 const WELCOME_VER = '1.9.0';
@@ -2950,6 +2956,8 @@ async function loadApp() {
   const soloM = /^#\/canvas\/([^/?#]+)/.exec(location.hash || ''); let d = null;
   if (soloM) { try { const o = window.opener, s = o && o !== window && typeof o.boardShare === 'function' ? JSON.parse(o.boardShare(decodeURIComponent(soloM[1])) || 'null') : null;
     if (s && s.boot && s.v === APP_VERSION) { d = s.boot; if (s.canvas && s.canvas.rows) cvCache[decodeURIComponent(soloM[1])] = { data: s.canvas, at: Date.now() }; } } catch (e) { d = null; } }
+  /* 2.4.1: the hyperspace plays behind the loading steps while BOARD signs you in, instead of a plain white screen (Oli) */
+  if (!quiet) { const hs = $('#app .ld-hs'); if (hs) hyperspace(hs, { jump: true }); }
   const ld = quiet || d ? null : ldRun();
   phRestore();
   if (!d) { try { d = await api('bootstrap'); } catch (e) { if (ld) ld.stop(); throw e; } }
@@ -3025,6 +3033,9 @@ function forceUpdate(v, tries) {
    The page only ever shows the CURRENT release line (APP_VERSION 1.4.x shows 1.4, and so on), so this list can keep growing without the page getting longer. */
 const FIX_MAX = 160;
 const WHATS_NEW = [
+  ['2.4.1', [
+    ['Signing in now plays the hyperspace while BOARD loads, instead of a white screen.', ['Oli']]
+  ]],
   ['2.4.0', [
     ['ti-percentage', 'Margin, back on the board', 'The Project board has a Margin column again, and the canvas shows the same. It is the actual margin, read from the project’s budget tab: the forecast while the job runs, the final margin once the tab is ticked. Green at or above the tab’s target. Internal only, and the budget sheet stays the place to change it.', ['Oli', 'Bee']],
     ['ti-table', 'Reads the new budget template', 'BOARD now reads budget tabs in the new template: the project code in G1, Target PM and Forecast PM along the top, and the Estimated and Invoiced totals.', ['Bee']],
@@ -3281,7 +3292,7 @@ function lineGroups(line) {
   return { main, fixes };
 }
 /* 2.4.0: the day each version shipped, shown next to its heading (Oli). Add the new version here with its release notes. */
-const RN_DATES = { '2.4.0': '2026-12-08', '2.3.2': '2026-12-08', '2.3.1': '2026-12-07', '2.3.0': '2026-12-03', '2.2.0': '2026-12-03', '2.1.4': '2026-12-02', '2.1.3': '2026-12-02', '2.1.2': '2026-12-02', '2.1.1': '2026-12-02', '2.1.0': '2026-12-02', '2.0.0': '2026-12-01' };
+const RN_DATES = { '2.4.1': '2026-12-08', '2.4.0': '2026-12-08', '2.3.2': '2026-12-08', '2.3.1': '2026-12-07', '2.3.0': '2026-12-03', '2.2.0': '2026-12-03', '2.1.4': '2026-12-02', '2.1.3': '2026-12-02', '2.1.2': '2026-12-02', '2.1.1': '2026-12-02', '2.1.0': '2026-12-02', '2.0.0': '2026-12-01' };
 const rnDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d); return m ? `${Number(m[3])} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m[2]) - 1]} ${m[1]}` : ''; };
 /* 2.4.0: one heading per version (BOARD 2.3.2, BOARD 2.3.1 ...), newest first, each with its own headlines or fixes (Oli).
    The page still runs back through every release line of the current major version (notesLines). */
@@ -7779,7 +7790,7 @@ try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', 
    With Reduce effects on, the plain "Loading" screen is used instead. */
 const tkSleep = ms => new Promise(r => setTimeout(r, ms));
 const LD_STEPS = ['Signed in', 'Fetching your projects', 'Meeting the team', 'Getting everything ready'];
-const ldHTML = () => `<div class="skeleton ld">${brandRow()}<div class="ld-ring" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="ldPk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC2EA"/><stop offset=".45" stop-color="#FF50BE"/><stop offset="1" stop-color="#C4208F"/></linearGradient></defs><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" cx="32" cy="32" r="28" pathLength="100"/></svg></div><ul class="ld-steps" aria-live="polite">${LD_STEPS.map(l => `<li data-st="wait"><span class="ldc"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.4 3.4L15 7"/></svg></span>${l}</li>`).join('')}</ul></div>`;
+const ldHTML = () => `<div class="skeleton ld ld-hs"><div class="ld-card">${brandRow()}<div class="ld-ring" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="ldPk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC2EA"/><stop offset=".45" stop-color="#FF50BE"/><stop offset="1" stop-color="#C4208F"/></linearGradient></defs><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" cx="32" cy="32" r="28" pathLength="100"/></svg></div><ul class="ld-steps" aria-live="polite">${LD_STEPS.map(l => `<li data-st="wait"><span class="ldc"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.4 3.4L15 7"/></svg></span>${l}</li>`).join('')}</ul></div></div>`;
 function ldRun() {
   const root = $('#app .ld'); if (!root) return { async finish() {}, stop() {} };
   const items = $$('.ld-steps li', root), ring = $('.ld-ring .fg', root), t0 = Date.now();
